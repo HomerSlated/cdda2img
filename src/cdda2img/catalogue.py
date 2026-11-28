@@ -608,3 +608,62 @@ def _register_impl(  # noqa: C901
         print(f"   Catalogue: registered {artist} — {album} ({rbi_path.name})")
     finally:
         conn.close()
+
+
+def synthesised_mcn_container(mcn: str, disc_id: str) -> Path | None:
+    """The catalogued container that shows *mcn* on a disc with *disc_id* was
+    made from a barcode by this program, not read from a disc; else ``None``.
+
+    kgr, 2026-11-28: an MCN synthesised before that day "never truly existed",
+    and a CD-R burned from such a container carries it; when we know that, it is
+    ignored. Known means: a container in the catalogue with the same MCN and the
+    same MusicBrainz disc ID whose PROV says ``mcn_source=barcode_derived``. That
+    container is our rip of the pressed disc, which carried no MCN, so a copy of
+    that disc carrying this MCN got it from our burn. Anything less (no
+    catalogue, a moved file, a different disc ID) is not knowing, and the MCN
+    stands as a faithful copy. Read-only: no catalogue is created."""
+    import sqlite3
+
+    from cdda2img.cdrdao_reader import parsed_to_rbi_disc
+    from cdda2img.container import _parse_provenance, read_header
+    from cdda2img.mb_lookup import disc_id_from_rbi
+    from cdda2img.rbi_format import BLOCK_TYPE_PROV, BLOCK_TYPE_TOC
+    from cdda2img.toc_parser import parse_toc
+
+    enabled, cfg_path, _policy = _get_catalogue_config()
+    db_path = cfg_path or catalogue_db_path()
+    if not enabled or not db_path.exists():
+        return None
+    try:
+        with contextlib.closing(
+            sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        ) as conn:
+            rows = conn.execute(
+                "SELECT file_path FROM catalogue WHERE mcn = ?", (mcn,)
+            ).fetchall()
+    except sqlite3.Error as exc:
+        log.warning("Catalogue not readable for the MCN check: %s", exc)
+        return None
+    for (file_path,) in rows:
+        path = Path(file_path)
+        try:
+            header = read_header(path)
+            toc_e = header.find_block(BLOCK_TYPE_TOC)
+            prov_e = header.find_block(BLOCK_TYPE_PROV)
+            if toc_e is None or prov_e is None:
+                continue
+            with path.open("rb") as f:
+                f.seek(prov_e.offset)
+                prov = _parse_provenance(f.read(prov_e.length))
+                if prov.get("mcn_source") != "barcode_derived":
+                    continue
+                f.seek(toc_e.offset)
+                ours = disc_id_from_rbi(
+                    parsed_to_rbi_disc(parse_toc(f.read(toc_e.length)))
+                )
+        except (OSError, ValueError) as exc:
+            log.debug("MCN check skipped %s: %s", path, exc)
+            continue
+        if ours == disc_id:
+            return path
+    return None

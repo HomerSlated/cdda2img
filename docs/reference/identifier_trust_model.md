@@ -58,6 +58,10 @@ and last-resort use, nothing more.
 > but … can be used for scoring". A difference is never evidence against (the second
 > Tracy disc), so the Unit-G veto stays gone, and fuzzy matching stays refused. An
 > MCN read from a CD-R counts too: it may be the pressed disc's, faithfully copied.
+> Unless we know we made it: a CD-R's MCN is ignored when the catalogue holds a
+> container of the same disc ID with that MCN and `mcn_source=barcode_derived`
+> (`catalogue.synthesised_mcn_container`, PROV `mcn_ignored`; kgr: "it never truly
+> existed to begin with").
 > The text below is the 2026-06-29 decision, kept as history.
 
 The §1 direction is adopted **and tightened**. Two refinements settle it:

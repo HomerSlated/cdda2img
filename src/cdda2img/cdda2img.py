@@ -4416,6 +4416,31 @@ def _require_accuraterip_answer(tracks: list, reachable: bool, cddb_id: int) -> 
         )
 
 
+def _ignore_our_synthesised_mcn(disc: RBIDisc, provenance: dict[str, str]) -> None:
+    """A CD-R's MCN that we know this program made from a barcode is ignored: it
+    is not scored, not claimed and not archived (kgr, 2026-11-28: "it never truly
+    existed to begin with"). Known only from the catalogue
+    (:func:`catalogue.synthesised_mcn_container`); otherwise the MCN is taken as
+    a faithful copy of the pressed disc's. PROV ``mcn_ignored``."""
+    from cdda2img.catalogue import synthesised_mcn_container
+    from cdda2img.mb_lookup import disc_id_from_rbi
+
+    disc_id = disc_id_from_rbi(disc)
+    source = (
+        synthesised_mcn_container(disc.catalog, disc_id)
+        if disc.catalog and disc_id
+        else None
+    )
+    if source is None:
+        return
+    provenance["mcn_ignored"] = f"synthesised:{source.name}"
+    print(
+        f"  MCN {disc.catalog} ignored: {source.name} records that it was made"
+        " from the barcode, not read from a disc."
+    )
+    disc.catalog = None
+
+
 def _require_media_decision(kind: str, evidence: str, override: str | None) -> None:
     """Refuse a disc whose type needs the user's word (kgr, 2026-11-21).
 
@@ -8465,6 +8490,8 @@ def rip_image(  # noqa: C901
             reason, details = _total_miss_message(provenance)
             raise RipAborted(EXIT_INVESTIGATE, reason, details, provenance)
         _require_every_track_verified(ar_verify.tracks, recovery_outcomes, provenance)
+        if media.kind == "recordable" and disc.catalog:
+            _ignore_our_synthesised_mcn(disc, provenance)
         rbi_path = _finalize_import(
             disc,
             temp.pcm_file,

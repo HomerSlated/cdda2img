@@ -732,3 +732,89 @@ def test_show_record_not_found_shows_unknown_original(tmp_path, capsys):
     out = capsys.readouterr().out
     assert "Original:      Unknown, unknown release (unknown year)" in out
     assert "(1983)" in out
+
+
+# ---- an MCN this program made from a barcode (kgr, 2026-11-28) --------------------------
+
+
+def _mcn_container(tmp_path, name: str, mcn_source: str, frames: int = 300):
+    from cdda2img.container import build_container
+    from cdda2img.rbi_format import RBIDisc, RBITocEntry
+    from cdda2img.toc import generate_toc
+
+    disc = RBIDisc(
+        album="A",
+        artist="B",
+        catalog="0731451700729",
+        tracks=[RBITocEntry(1, "One", "B", start_frame=0, duration_frames=frames)],
+    )
+    pcm = tmp_path / f"{name}.pcm"
+    pcm.write_bytes(b"\x00" * (2352 * frames))
+    rbi = tmp_path / f"{name}.rbi"
+    prov = {"mcn_source": mcn_source}
+    build_container(pcm, generate_toc(disc), disc, rbi, prov_data=prov, quiet=True)
+    return rbi, disc
+
+
+@pytest.fixture
+def mcn_catalogue(tmp_path, monkeypatch):
+    from cdda2img import catalogue
+
+    db = tmp_path / "cat.db"
+    monkeypatch.setattr(catalogue, "_get_catalogue_config", lambda: (True, db, "add"))
+    return db
+
+
+@pytest.mark.parametrize(
+    ("source", "known"), [("barcode_derived", True), ("disc", False)]
+)
+def test_an_mcn_we_made_is_known_by_mcn_and_disc_id(
+    tmp_path, mcn_catalogue, source, known
+) -> None:
+    from cdda2img import catalogue
+    from cdda2img.mb_lookup import disc_id_from_rbi
+
+    rbi, disc = _mcn_container(tmp_path, "gold", source)
+    catalogue.register_rbi(rbi, catalogue_path=mcn_catalogue, duplicate_policy="add")
+    found = catalogue.synthesised_mcn_container("0731451700729", disc_id_from_rbi(disc))
+    assert (found == rbi) is known
+
+
+def test_another_disc_with_that_mcn_is_not_known(tmp_path, mcn_catalogue) -> None:
+    """Same MCN, different disc ID: a real pressing may carry the very digits we
+    once made from its barcode, so this is not knowing."""
+    from cdda2img import catalogue
+    from cdda2img.mb_lookup import disc_id_from_rbi
+
+    rbi, _disc = _mcn_container(tmp_path, "gold", "barcode_derived")
+    catalogue.register_rbi(rbi, catalogue_path=mcn_catalogue, duplicate_policy="add")
+    _other, other = _mcn_container(tmp_path, "other", "disc", frames=450)
+    assert (
+        catalogue.synthesised_mcn_container("0731451700729", disc_id_from_rbi(other))
+        is None
+    )
+
+
+def test_a_moved_container_or_no_catalogue_is_not_knowing(tmp_path, mcn_catalogue):
+    from cdda2img import catalogue
+    from cdda2img.mb_lookup import disc_id_from_rbi
+
+    disc_id = "x"
+    assert catalogue.synthesised_mcn_container("0731451700729", disc_id) is None
+    rbi, disc = _mcn_container(tmp_path, "gold", "barcode_derived")
+    disc_id = disc_id_from_rbi(disc)
+    catalogue.register_rbi(rbi, catalogue_path=mcn_catalogue, duplicate_policy="add")
+    rbi.rename(tmp_path / "moved.rbi")
+    assert catalogue.synthesised_mcn_container("0731451700729", disc_id) is None
+
+
+def test_a_cd_r_rip_ignores_an_mcn_we_made(tmp_path, mcn_catalogue) -> None:
+    from cdda2img import catalogue
+    from cdda2img import cdda2img as app
+
+    rbi, disc = _mcn_container(tmp_path, "gold", "barcode_derived")
+    catalogue.register_rbi(rbi, catalogue_path=mcn_catalogue, duplicate_policy="add")
+    prov: dict[str, str] = {}
+    app._ignore_our_synthesised_mcn(disc, prov)
+    assert disc.catalog is None
+    assert prov["mcn_ignored"] == "synthesised:gold.rbi"
