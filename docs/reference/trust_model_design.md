@@ -1631,6 +1631,23 @@ and track positions itself (`meta=releases+tracks`), which would remove that cos
 **Measure its completeness first**: the MusicBrainz embedded list it would replace was
 silently capped at 25 (N3), and a short list reads exactly like a genuine miss.
 
+**Measured 2026-11-28** (`tools/acoustid_completeness.py`, files whose tags name the
+release, so the measurement can fail): AcoustID's `meta=recordings releases` against
+MusicBrainz's paged browse of the same recording, compared as **sets**, not counts.
+
+- *Night and Day* (9) and *The Platinum Collection* (57): **64 of 64 recordings
+  identical**, 8 to 199 releases each (45 distinct sizes, so no ceiling), the tagged
+  release present every time. Three lists of exactly 25 (N3's number) and two of 199
+  were checked against MusicBrainz's own `release-count`: genuine.
+- Two Bowie files carry recording IDs MusicBrainz has since **merged** (18231e58 →
+  99687c53 *Golden Years*, 68b3fa32 → 41ba491f *The Drowned Girl*). AcoustID returns
+  the current ID, whose list is complete and holds the tagged release; MusicBrainz
+  answers the old ID by redirect. A tag's recording ID can be stale; AcoustID's is
+  current.
+
+So AcoustID's lists can replace the browse in step 3 (one AcoustID request per file
+instead of one or more MusicBrainz requests per recording). Not built: kgr's call.
+
 ### 14.7 Container and PROV
 
 - `mb_identified_via` gains `file_search` (step 2) and `fingerprints` (step 3), beside
@@ -1819,3 +1836,61 @@ box's title, with the album it holds as the disc title. The same run named a con
 "…1969/1974_disc1.rbi", a path into a missing directory; derived output names now replace
 a path separator with "-". And `create`'s confidence line named its evidence `mb_disc_id`
 though no disc ID was looked up: it is `file_match` now.
+
+### 14.13 One album per input, and a release split into folders (PROPOSED, 2026-11-28)
+
+kgr's rulings: no batching or recursion across albums ("the code needed to prevent OOM
+and overflows with huge datasets is a project in itself"; beets is the template if it is
+ever done); **`create` aborts when the input holds tracks from more than one album**,
+an album being a **release group**; and recursion **is** needed for one multi-disc
+release whose discs sit in subfolders:
+
+    David Bowie/The Platinum Collection/Disc 1/01 Foo.flac
+    David Bowie/The Platinum Collection/Disc 2/14 Bar.flac
+    David Bowie/The Platinum Collection/Disc 3/22 Foobar.flac
+
+"We'll need to be very careful about how we handle that recursion, so we don't get
+overwhelmed with potentially hundreds of layers deep, or cyclic recursion via symlinks."
+
+**A. More than one album (abort, exit 1: fix the input).** Two checks, cheapest first:
+
+1. *Before any fingerprint*, from tags only: the files' `musicbrainz_releasegroupid`
+   tags name two or more groups. (Two `musicbrainz_albumid` values in ONE group are
+   two editions of one album, not two albums: not refused here; the file match decides.)
+   A folder of a thousand mixed files aborts at the cost of reading tags.
+2. *After the file match*, when a release was chosen and some files are left out
+   (tier B): a left-out file whose recording (its `musicbrainz_trackid` tag, else its
+   AcoustID recordings) appears on **no release of the chosen release group** belongs
+   to another album, and the run aborts naming it. A left-out file whose recording IS
+   on another release of the group (a bonus track of another edition) keeps today's
+   behaviour: offered, with the warning that it will be excluded. The release groups
+   of a recording come from the same lists step 3 already fetches, so this costs no
+   further request (§14.6's measurement decides whether those lists can come from
+   AcoustID).
+
+When no release is identified at all, the check cannot run; today's rule stands
+(`--auto` aborts, interactive asks at the end).
+
+**B. Recursion into one release's subfolders.** The input stays ONE directory; its
+subdirectories are read, not processed separately.
+
+- **Directory symlinks are not followed** (`os.walk(followlinks=False)`): no cycle is
+  possible, and there is nothing to track. A symlinked *file* is read, once: files are
+  de-duplicated by `(st_dev, st_ino)`, so a link beside its target is one track.
+- **Depth cap: 2 levels below the input** (`Album/Disc 1/…`, and one more for
+  `Album/CD1/Audio/…`-style rips). Deeper files abort the run, never silently skipped:
+  a partial input would make a container that is a false record.
+- **Size caps, checked while walking, before any file is opened:** 50 directories and
+  999 audio files (99 tracks × 10 discs, the largest release `create` could lay out
+  whole). Exceeding either aborts with the count, before tags are read, so pointing
+  `create` at a library root costs a directory walk and stops.
+- Hidden files and directories are skipped, as today; non-audio files are ignored
+  (cover art in each disc folder is common).
+- **Order is not taken from folder names**: file and folder names are corroboration
+  only (§14, kgr 2026-11-28). The discs and track order come from tags
+  (`discnumber`, `tracknumber`), else from the matched release, exactly as for one flat
+  folder; check A then guarantees every folder belongs to the one album.
+- PROV: `input_layout=flat|folders:<n>` (the number of directories that held audio).
+
+**Not proposed:** following directory symlinks with a visited set (more to get wrong,
+for no case kgr has); per-folder identification (that is batching across albums).
