@@ -1,10 +1,13 @@
 # Design proposal — per-field trust model (OPT-4 + Structural C1/C2)
 
-Status: **DRAFT — under review, no code yet.** §5 records two scope decisions, but the
-self-review in **§7 (2026-06-17)** reopens them: it finds the §2.1 trust model
-self-contradictory, argues C1/C2 should ship *before* OPT-4, and questions whether the
-full rewrite earns its keep at all. Treat §7 as the live debate; §2–§4 are the original
-proposal, annotated where §7 supersedes them.
+Status (corrected 2026-11-28): **the resolver is BUILT** (B-1…B-6, June 2026, §11:
+`resolver_adapter.py` is the sole Layer-2 committer in `_run_metadata_lookups` since
+B-4, with the Discogs > MusicBrainz catalogue inversion since B-6). Outstanding: B-7
+(per-field alternatives in the menu, `Resolution` into the confidence score) and the
+§11.5 traceability remainder (TODO.md, OPT-4). §12-§14 (Discogs master, field
+matching, loose files) are later work in this document. The text below this line, to
+§7, is the June proposal and its review, kept as history; this line said "DRAFT, no
+code yet" until 2026-11-28.
 Date: 2026-06-17.
 
 This proposal unifies three open items that are all symptoms of one root cause:
