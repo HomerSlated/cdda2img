@@ -190,8 +190,9 @@ def trust_for(source: Source, field: Field, pipeline: str) -> Trust:
     Baseline at :data:`_BASELINE_TRUST`; network sources at distinct descending
     levels in today's call order (see :data:`_REPRODUCE_META_TRUST`). The **one**
     per-field override is B-6's catalogue correction (:data:`_FIELD_TRUST_OVERRIDE`):
-    Discogs outranks MB for ``catalog_number`` / ``label`` / ``country``. Everything
-    else is the reproduce-today map.
+    Discogs outranks MB for ``catalog_number`` and ``label`` (not ``country``, which
+    :data:`_CATALOGUE_FIELDS` leaves out deliberately; see the module docstring).
+    Everything else is the reproduce-today map.
 
     *pipeline* is unused: B-6 dropped the per-pipeline baseline-overwrite rule (its
     "CD-Text is poor" premise was overturned), so the CD-Text/disc-baked baseline is

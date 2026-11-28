@@ -1706,7 +1706,7 @@ larger gain is every file's releases, and their groups, at no further cost, whic
 ### 14.10 As built (2026-11-27)
 
 - **Order of work in `create`**: transcode every file, fingerprint every file
-  (`acoustid_lookup.fingerprint_recordings`, AcoustID only), read the tags
+  (`acoustid_lookup.fingerprint_recordings`, AcoustID only; since 2026-11-28 `fingerprint_releases`, which also returns each recording's releases), read the tags
   (`metadata.read_file_tracks`, `files_order`), fetch the release the tags name
   (`mb_lookup.release_media`, every medium), classify (`file_match.py`), and only when
   that release is not in tier A gather more (`cdda2img._gather_candidates`); then choose,

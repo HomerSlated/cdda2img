@@ -150,3 +150,43 @@ def test_the_duration_gate_counts_the_next_tracks_pre_gap() -> None:
         ],
     )
     assert o._r3_reject_reason(meta_far, disc) == "durations"
+
+
+# ---- a fallback's original release is judged (audit F4, 2026-11-28) -----------------
+
+
+def _fallback_disc(n: int) -> RBIDisc:
+    disc = RBIDisc(
+        album="A",
+        artist="B",
+        tracks=[
+            RBITocEntry(k, f"T{k}", "B", start_frame=k * 15000, duration_frames=15000)
+            for k in range(1, n + 1)
+        ],
+    )
+    disc.mb_release_group_id = (
+        "rg"  # the fallback kept the group, stripped the pressing
+    )
+    return disc
+
+
+def _fallback_meta(n: int) -> DiscMeta:
+    return DiscMeta(
+        album="A",
+        artist="B",
+        mb_release_group_id="rg",
+        tracks=[TrackMeta(number=k, title=f"T{k}") for k in range(1, n + 1)],
+    )
+
+
+def test_a_stripped_fallback_is_judged_against_its_own_release() -> None:
+    """Before: no pressing id meant no check at all, whatever the fallback matched."""
+    disc = _fallback_disc(10)
+    assert o._rg_path_reject_reason(disc, _fallback_meta(12)) == "track_count"
+    assert o._rg_path_reject_reason(disc, _fallback_meta(10)) is None  # control
+
+
+def test_with_nothing_to_judge_the_group_s_answer_stands() -> None:
+    disc = _fallback_disc(10)
+    assert o._rg_path_reject_reason(disc, None) is None
+    assert o._rg_path_reject_reason(disc, DiscMeta(album="A")) is None  # no tracks

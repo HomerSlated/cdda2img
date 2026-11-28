@@ -1578,11 +1578,10 @@ def _resolve_multimatch(
 
     ``_disambiguate_by_isrcs`` only returns a candidate that is the *strict,
     unique* high scorer at >= _MIN_ISRC_AGREE agreeing per-track ISRCs —
-    recording-identity evidence that cannot tie. The on-disc MCN is **not** used
-    here: it is archival only, never a disambiguator (identifier_trust_model.md
-    §1a). Barcode-level pressing selection is handled inside the lexicographic
-    rung's ``barcode_plurality`` key (candidate barcodes among themselves), not
-    by matching the cross-namespace MCN.
+    recording-identity evidence that cannot tie. The on-disc MCN is not used
+    here: since 2026-11-28 (kgr) it scores the lexicographic ladder instead (the
+    ``mcn`` rung, :func:`_select_release_lexicographic`, exact or a shared run of
+    digits, never a veto; identifier_trust_model.md §1a).
     """
     winner = _disambiguate_by_isrcs(matches, disc)
     if winner is not None:
@@ -1656,6 +1655,10 @@ class MBPrepopResult(NamedTuple):
     # strip. Never merged as pressing provenance; it is one of the two votes
     # ``cdda2img._identify_digital_release`` checks (with the duration match).
     tally_release_id: str | None = None
+    #: The release a fallback matched (the stage-7 duration match), with its
+    #: pressing id stripped: what the original release is judged against when the
+    #: disc claims no pressing (audit F4, 2026-11-28). The ISRC tally's is ``meta``.
+    fallback_meta: DiscMeta | None = None
 
 
 def _prepop_zero_match(
@@ -1969,9 +1972,9 @@ def _prepop_multimatch(
     # but it IS a real change for the no-human-in-the-loop path.
     #
     # The full consistent set feeds the plurality release-group: the on-disc MCN
-    # no longer narrows the candidates (identifier_trust_model.md §1a — the MCN is
-    # archival, never a disambiguator). Pressing selection within the RG rests on
-    # the candidates' own barcodes via the lexicographic rung.
+    # never narrows the candidates or vetoes one. Within the group it scores the
+    # lexicographic ladder's first rung (`mcn`, kgr 2026-11-28; §1a), ahead of the
+    # candidates' own barcodes (`barcode_plurality`).
     # Album by plurality release-group; on an even RG split fall through to
     # barcode plurality (§10.3 barcode_plurality as an RG-tiebreak — user-approved
     # 2026-07-09). Only fires on positive barcode evidence; otherwise still bails.

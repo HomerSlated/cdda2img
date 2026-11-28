@@ -33,12 +33,12 @@ def _stub_tags(monkeypatch: pytest.MonkeyPatch, per_file: list[dict]) -> list[Pa
 def test_one_release_named_by_every_file(monkeypatch: pytest.MonkeyPatch) -> None:
     tags = {"musicbrainz_albumid": [RID.upper()], "discnumber": ["2/2"]}
     paths = _stub_tags(monkeypatch, [tags, tags, tags])
-    assert read_file_tag_release(paths) == (RID, RID, 2)
+    assert read_file_tag_release(paths)[:3] == (RID, RID, 2)
 
 
 def test_no_file_names_a_release(monkeypatch: pytest.MonkeyPatch) -> None:
     paths = _stub_tags(monkeypatch, [{"album": ["X"]}, {}])
-    assert read_file_tag_release(paths) == (None, None, None)
+    assert read_file_tag_release(paths)[:3] == (None, None, None)
 
 
 @pytest.mark.parametrize(
@@ -52,13 +52,16 @@ def test_files_that_disagree_name_nothing(
     monkeypatch: pytest.MonkeyPatch, second: dict
 ) -> None:
     paths = _stub_tags(monkeypatch, [{"musicbrainz_albumid": [RID]}, second])
-    assert read_file_tag_release(paths) == (None, "mixed", None)
+    got = read_file_tag_release(paths)
+    assert got[:3] == (None, "mixed", None)
+    # Audit F11: the releases some files name are still offered as candidates.
+    assert RID in got.named
 
 
 def test_a_value_that_is_not_a_uuid(monkeypatch: pytest.MonkeyPatch) -> None:
     tags = {"musicbrainz_albumid": ["not-an-mbid"]}
     paths = _stub_tags(monkeypatch, [tags, tags])
-    assert read_file_tag_release(paths) == (None, "invalid", None)
+    assert read_file_tag_release(paths)[:3] == (None, "invalid", None)
 
 
 def test_disc_numbers_that_differ_select_no_medium(
@@ -71,7 +74,7 @@ def test_disc_numbers_that_differ_select_no_medium(
             {"musicbrainz_albumid": [RID], "discnumber": ["2"]},
         ],
     )
-    assert read_file_tag_release(paths) == (RID, RID, None)
+    assert read_file_tag_release(paths)[:3] == (RID, RID, None)
 
 
 def test_a_real_flac_tagged_by_picard(tmp_path: Path) -> None:
@@ -92,7 +95,7 @@ def test_a_real_flac_tagged_by_picard(tmp_path: Path) -> None:
     flac["MUSICBRAINZ_ALBUMID"] = RID
     flac["DISCNUMBER"] = "1"
     flac.save()
-    assert read_file_tag_release([path]) == (RID, RID, 1)
+    assert read_file_tag_release([path])[:3] == (RID, RID, 1)
 
 
 # ── _identify_files (§14.4) ─────────────────────────────────────────────────
@@ -1102,3 +1105,90 @@ def test_another_album_aborts_before_any_choice(
         )  # fmt: skip
     assert _abort(exc).reason == "the input holds more than one album"
     assert prov["file_match_other_album"] == "scritti.flac"
+
+
+def test_releases_some_files_name_are_fetched_as_candidates(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Audit F11: kgr's David Bowie Test named de5a11c6 on 57 of 70 files, and it
+    was never compared. The most named come first, at most three, CD/digital only."""
+    fetched: list[str] = []
+
+    def media(rid: str):
+        fetched.append(rid)
+        fmt = ("Vinyl",) if rid == "lp" else ("CD",)
+        return [replace(_release(rid))], fmt
+
+    monkeypatch.setattr("cdda2img.mb_lookup.release_media", media)
+    prov: dict[str, str] = {}
+    metas, formats = cli._gather_named(("plat", "lp", "best", "fourth"), prov)
+    assert fetched == ["plat", "lp", "best"]  # the cap
+    assert [m.mb_release_id for m in metas] == ["plat", "best"]  # vinyl dropped
+    assert set(formats) == {"plat", "best"}
+    assert prov["file_tag_release_named"] == "plat,best"
+
+
+# ── the cap ranks by every file, and only a possible tier A leaves it open (F12) ──
+
+
+def _hints_for(*rids: str) -> list[acoustid_lookup.ReleaseHint]:
+    return [acoustid_lookup.ReleaseHint(r, "rg", "GB", 3, ("CD",)) for r in rids]
+
+
+def test_files_held_counts_each_release_s_files() -> None:
+    folder = _folder(tagged=None)  # three files, recordings _rec(1.._3)
+    releases = {
+        _rec(1): _hints_for("album", "single"),
+        _rec(2): _hints_for("album"),
+        _rec(3): _hints_for("album", "other"),
+    }
+    held, known = cli._files_held(folder, releases)
+    assert held == {"album": 3, "single": 1, "other": 1}
+    assert known == 3
+
+
+def test_the_pool_ranks_the_release_holding_most_files_first() -> None:
+    pool = {
+        "single": {"rg": "g", "country": "GB", "fit": 3, "hits": 2, "held": 1},
+        "album": {"rg": "g", "country": "US", "fit": 3, "hits": 1, "held": 3},
+    }
+    assert cli._order_pool(pool, ["GB"]) == ["album", "single"]
+
+
+@pytest.mark.parametrize(
+    ("g", "incomplete"),
+    [
+        (cli.Gathered([], {}, 30, 25, False, 0), False),  # capped, none could be A
+        (cli.Gathered([], {}, 30, 25, False, 1), True),  # one uncompared could be
+        (cli.Gathered([], {}, 30, 25, False, None), True),  # unknown: old rule
+        (cli.Gathered([], {}, 25, 25, False, None), False),
+        (cli.Gathered([], {}, 30, 25, True, 0), True),  # an unanswered request
+    ],
+)
+def test_incompleteness_is_a_possible_tier_a_left_out(g, incomplete) -> None:
+    assert g.incomplete is incomplete
+
+
+def test_a_capped_set_with_no_possible_tier_a_left_is_complete(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Untagged Nevermind, 2026-11-28: 30 found, 25 compared, so the album only.
+    With every file's AcoustID lists, the five left out could not hold all files."""
+    monkeypatch.setattr(cli, "_FILE_MATCH_MAX_FETCH", 2)
+    folder = _folder(tagged=None)
+    full = _hints_for("album", "deluxe")
+    releases = {
+        _rec(1): full + _hints_for("single"),
+        _rec(2): list(full),
+        _rec(3): list(full),
+    }
+    monkeypatch.setattr(
+        "cdda2img.mb_lookup.release_media", lambda rid: ([_release(rid)], ("CD",))
+    )
+    g = cli._gather_candidates(folder, set(), releases=releases)
+    assert (g.found, g.fetched, g.open_left) == (3, 2, 0)
+    assert not g.incomplete
+    # Control: an uncompared release holding every file leaves it open.
+    monkeypatch.setattr(cli, "_FILE_MATCH_MAX_FETCH", 1)
+    g = cli._gather_candidates(folder, set(), releases=releases)
+    assert g.open_left == 1 and g.incomplete

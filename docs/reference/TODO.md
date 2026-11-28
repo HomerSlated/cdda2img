@@ -7,7 +7,14 @@
 The order of work agreed on 2026-11-28. When these are settled, **a deep audit of the
 release-selection logic** (gaps, contradictions, unused paths) follows.
 
-**Leads for the audit, found on the way (2026-11-28):**
+**The audit is done (2026-11-28):** `private/bugs/2026-11-28_release-selection-audit.md`,
+F1-F12 with kgr's rulings (F1, F4, F11, F12 built; F3, F9 removed; F2, F7 no change).
+- 📋 **Revisit the provenance of ISRCs** (kgr, 2026-11-28, from audit F8): an ISRC
+  identifies a recording, not an album track, and is reused across releases and release
+  groups, so an album-only record keeping the provisional pressing's ISRCs is harmless,
+  "but we should revisit the debate on the provenance of ISRCs at a later date".
+
+**Leads for the audit, found on the way (2026-11-28; now in the report):**
 - Keys written before the menu that describe the ladder's pinned pressing and are not
   refreshed when the menu or the settlement changes it. The original release was one
   (fixed: `_rejudge_original_release`); `corroborated_release` names its target; check

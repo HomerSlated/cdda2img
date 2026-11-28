@@ -2381,6 +2381,37 @@ def _input_evidence(files: list[Path]) -> InputEvidence:
     )
 
 
+#: Releases some files name, fetched as candidates when not every file names one.
+_NAMED_MAX = 3
+
+
+def _gather_named(
+    named: tuple[str, ...], provenance: dict[str, str]
+) -> tuple[list[DiscMeta], dict[str, tuple[str, ...]]]:
+    """Audit F11 (2026-11-28): when only some files name a release (``mixed``),
+    fetch the releases they name (the most named first, at most ``_NAMED_MAX``)
+    as candidates. Not the input's release: the file match judges them like any
+    other. Before, nothing was fetched, and the release had to come back through
+    the capped recording search (kgr's *David Bowie Test*: de5a11c6 was not among
+    the 25 of 117 fetched). PROV ``file_tag_release_named``."""
+    from cdda2img.mb_lookup import release_media
+
+    metas: list[DiscMeta] = []
+    formats: dict[str, tuple[str, ...]] = {}
+    fetched = []
+    for rid in named[:_NAMED_MAX]:
+        print(f"  MusicBrainz: release {rid[:8]} named by some files")
+        got = release_media(rid)
+        if got is None or not all(file_match.is_cd_or_digital(f) for f in got[1]):
+            continue
+        metas += got[0]
+        formats[rid] = got[1]
+        fetched.append(rid)
+    if fetched:
+        provenance["file_tag_release_named"] = ",".join(fetched)
+    return metas, formats
+
+
 def _gather_tagged(
     batch: list[Path], provenance: dict[str, str]
 ) -> tuple[list[DiscMeta], dict[str, tuple[str, ...]]]:
@@ -2393,7 +2424,7 @@ def _gather_tagged(
         return [], {}
     provenance["file_tag_release"] = tagged.state
     if tagged.release_id is None:
-        return [], {}
+        return _gather_named(tagged.named, provenance)
     print(f"  MusicBrainz: release {tagged.release_id[:8]} named by the tags")
     fetched = release_media(tagged.release_id)
     if fetched is None:
@@ -2414,10 +2445,31 @@ def _gather_tagged(
 _FILE_MATCH_MAX_FETCH = 25
 
 
+def _files_held(
+    folder: file_match.FolderEvidence,
+    releases: dict[str, list[acoustid_lookup.ReleaseHint]] | None,
+) -> tuple[dict[str, int], int]:
+    """How many of the input's files each release holds, by AcoustID's lists
+    (a file is held when any of its recordings is on the release), and how many
+    files AcoustID knows any release for (audit F12, 2026-11-28)."""
+    held: dict[str, set[int]] = {}
+    known = 0
+    for f in folder.files:
+        recs = {r for r in (f.tag_recording, *f.fp_recordings) if r}
+        hints = [h for r in recs for h in (releases or {}).get(r, [])]
+        if hints:
+            known += 1
+        for h in hints:
+            held.setdefault(h.release_id, set()).add(f.position)
+    return {rid: len(p) for rid, p in held.items()}, known
+
+
 def _order_pool(pool: dict[str, dict], preferred_country: Sequence[str]) -> list[str]:
     """Release ids from a browse, the album's own first: the release group most of
     them belong to, then those in both sampled pools, then the preferred country,
-    then the track count closest to the folder's. Without this the cap took the
+    then the track count closest to the folder's; since 2026-11-28 (audit F12)
+    ahead of all of these, how many of the input's files each holds by AcoustID's
+    lists, so the cap keeps the album's own releases. Without this the cap took the
     first ids alphabetically and left out the pressings the tags named (live,
     Night and Day, 2026-11-27). Vinyl and cassette never reach it: CD and digital
     media releases only (kgr, 2026-11-28)."""
@@ -2429,6 +2481,7 @@ def _order_pool(pool: dict[str, dict], preferred_country: Sequence[str]) -> list
     def key(rid: str) -> tuple:
         info = pool[rid]
         return (
+            -info.get("held", 0),  # the input's files it holds (F12), first
             -groups[info["rg"]],
             -info["hits"],
             pref.index(info["country"]) if info["country"] in pref else len(pref),
@@ -2490,6 +2543,7 @@ def _release_ids_by_recordings(
         key=lambda f: (ambiguity(f), f.position),
     )
     n = len(folder.files)
+    held, _known = _files_held(folder, releases)
     pool: dict[str, dict] = {}
     for f in with_rec[:2]:
         rec = f.tag_recording or f.fp_best or ""
@@ -2514,6 +2568,7 @@ def _release_ids_by_recordings(
                     "country": h.country,
                     "fit": h.total_tracks,
                     "hits": 0,
+                    "held": held.get(h.release_id, 0),
                 },
             )
             info["hits"] += 1
@@ -2546,6 +2601,18 @@ class Gathered(NamedTuple):
     found: int  # release ids the browse or search named
     fetched: int  # of them, fetched in full
     errored: bool  # a MusicBrainz request went unanswered meanwhile
+    #: Of those not compared (the cap, a failed fetch), how many could still hold
+    #: every file, by AcoustID's lists (audit F12): only those leave a tier-A
+    #: claim open. ``None``: not known (a text search), so any one does.
+    open_left: int | None = None
+
+    @property
+    def incomplete(self) -> bool:
+        if self.errored:
+            return True
+        if self.open_left is None:
+            return self.fetched < self.found
+        return self.open_left > 0
 
 
 def _gather_candidates(
@@ -2569,10 +2636,12 @@ def _gather_candidates(
         if search_only
         else _release_ids_by_recordings(folder, preferred_country, releases)
     )
+    by_recordings = bool(ids)
     if not ids:
         ids = _release_ids_by_search(folder)
     ids = [rid for rid in dict.fromkeys(ids) if rid not in have]
     found = len(ids)
+    uncompared = ids[_FILE_MATCH_MAX_FETCH:]
     ids = ids[:_FILE_MATCH_MAX_FETCH]
     metas: list[DiscMeta] = []
     formats: dict[str, tuple[str, ...]] = {}
@@ -2581,16 +2650,31 @@ def _gather_candidates(
         print(f"  MusicBrainz: release {k}/{len(ids)} ({rid[:8]})")
         got = release_media(rid)
         if got is None:
+            uncompared.append(rid)
             continue
         fetched += 1
         if not all(file_match.is_cd_or_digital(f) for f in got[1]):
             continue  # a text-search stub carries no format; the fetch does
         metas += got[0]
         formats[rid] = got[1]
+    # Audit F12: an uncompared release matters only if it could be tier A, i.e.
+    # hold every file AcoustID knows a release for. Without those lists (a text
+    # search, nothing fingerprinted) any uncompared release leaves it open.
+    held, known = _files_held(folder, releases)
+    open_left = (
+        sum(1 for rid in uncompared if held.get(rid, 0) >= known)
+        if by_recordings and known
+        else None
+    )
     if fetched < found:
         print(f"  MusicBrainz: {fetched} of {found} releases compared")
     return Gathered(
-        metas, formats, found, fetched, query_log.errored_since("MusicBrainz", mark)
+        metas,
+        formats,
+        found,
+        fetched,
+        query_log.errored_since("MusicBrainz", mark),
+        open_left,
     )
 
 
@@ -2754,7 +2838,7 @@ def _rank_candidates(
     metas += g.metas
     formats.update(g.formats)
     provenance["file_match_fetched"] = f"{g.fetched}/{g.found}"
-    incomplete = g.errored or g.fetched < g.found
+    incomplete = g.incomplete
     if incomplete:
         provenance["file_match_incomplete"] = "errors" if g.errored else "capped"
     return file_match.rank(folder, metas, preferred_country), incomplete
@@ -2921,7 +3005,7 @@ def _ask_album(
         order,
         g.formats,
         provenance,
-        incomplete=g.errored or g.fetched < g.found,
+        incomplete=g.incomplete,
         interactive=True,
         tui=tui,
     )
@@ -2980,51 +3064,6 @@ def _identify_files(
         tui=tui,
         preferred_country=preferred_country,
     )
-
-
-def _r6_acoustid_corroborate_wavs(
-    disc: RBIDisc,
-    source_wavs: list[Path],
-    provenance: dict[str, str],
-) -> RBIDisc:
-    """R6 pre-menu AcoustID corroboration for the *create* pipeline.
-
-    Identical tally/merge logic to ``_r6_acoustid_corroborate`` but
-    fingerprints the already-transcoded per-track WAV files directly —
-    no temp-WAV creation, no PCM seek arithmetic. Sets
-    ``provenance["lookup_status_acoustid"]``.
-    """
-    from cdda2img import acoustid_lookup
-
-    if not disc.tracks or not acoustid_lookup.is_available():
-        provenance["lookup_status_acoustid"] = _r12_status(
-            attempted=False, has_data=False, errored=False
-        )
-        return disc
-
-    n = len(disc.tracks)
-    indexes = [1]
-    if n >= _R6_MIN_TRACKS_FOR_SECOND_SAMPLE:
-        indexes.append((n + 1) // 2)
-
-    per_track_hits: list[list] = []
-    for idx in indexes:
-        per_track_hits.append(
-            acoustid_lookup.fingerprint_and_lookup(source_wavs[idx - 1])
-        )
-
-    # Create path: no Layer-1 MB disc-ID selection runs, so the disc's own
-    # mb_release_id (e.g. from a mutagen musicbrainz_albumid tag) is the gating
-    # signal — pass it through explicitly.
-    disc = _r6_tally_and_merge(
-        per_track_hits, disc, provenance, selected_release_id=disc.mb_release_id
-    )
-    provenance["lookup_status_acoustid"] = _r12_status(
-        attempted=True,
-        has_data="acoustid_corroborates" in provenance,
-        errored=False,
-    )
-    return disc
 
 
 def _emit_mb_provenance(
@@ -3614,6 +3653,7 @@ def _run_metadata_lookups(
             provenance.setdefault("mb_identified_via", "duration_match")
             stage7_meta = strip_pressing_mbid(dm)
             disc = _merge_into_disc(stage7_meta, disc)
+            mb_result = mb_result._replace(fallback_meta=stage7_meta)
 
     # --digital-media: the data that belongs to a digital release is its own
     # MusicBrainz release and its Discogs record (kgr, 2026-11-21: "fetch the data
@@ -3773,7 +3813,11 @@ def _finalize_import(
     _ui_status(ui, "Identifying original release…")
     # P1: thread the disc-ID prepop meta so the RG verify reuses it instead of
     # re-fetching the disc's own MB release (saves one round-trip at 1 req/s).
-    populate_original_release(disc, verify_meta=mb_result.meta, provenance=provenance)
+    populate_original_release(
+        disc,
+        verify_meta=mb_result.meta or mb_result.fallback_meta,
+        provenance=provenance,
+    )
     # Trace the canonical result (DEBUG: the menu summary already shows it; keep
     # the normal UI clean). Same string as the menu/list/catalogue surfaces.
     log.debug("%s", format_original(disc))
@@ -5491,7 +5535,10 @@ def _settle_identity_after_menu(
     disc = _discogs_after_menu(
         disc, provenance, mb_result.selected_release_id, reopen=reopen
     )
-    if archival and len(candidates) > 1:
+    # kgr, 2026-11-28 (audit F1): with nobody to ask, an import settles the
+    # pressing as a rip does; the ladder's pin is a hint, not a decision.
+    unattended = not _interactive(auto_apply)
+    if len(candidates) > 1 and (archival or unattended):
         if reopen is None:
             disc = _pair_unattended(disc, provenance, candidates, discogs_fmt)
         elif provenance.get("release_selection") == "rejected":
@@ -5640,7 +5687,9 @@ def _pair_unattended(
 
     metas = {c.mb_release_id: c for c in candidates if c.mb_release_id}
     pairs: dict[tuple[str, int], str] = {}
-    complete = len(metas) <= _PAIR_LINK_MAX
+    # Without Discogs (an import needs no token) only MusicBrainz's own links are
+    # seen, and one linked pressing among several is not a unique pair.
+    complete = len(metas) <= _PAIR_LINK_MAX and discogs_lookup.is_available()
     if complete:
         start = query_log.mark()
         for mbid in metas:

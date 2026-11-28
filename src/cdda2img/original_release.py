@@ -253,9 +253,10 @@ def _rg_path_reject_reason(
     — if the disc verifies against it, the RG is correct. If it doesn't,
     the RG identification was wrong upstream; fall through to fuzzy.
 
-    When ``disc.mb_release_id`` is unset or the MB fetch fails, return
-    True (no evidence to reject — the RG answer stands). Network failure
-    is not evidence of mismatch.
+    When ``disc.mb_release_id`` is unset (a fallback stripped it), the
+    fallback's own release (*verify_meta*) is judged instead; with none, or
+    when the MB fetch fails, return None (no evidence to reject — the RG answer
+    stands). Network failure is not evidence of mismatch.
 
     P1: *verify_meta* is the already-parsed ``DiscMeta`` from the disc-ID
     prepop. When it is the release this gate would otherwise re-fetch (same
@@ -264,6 +265,14 @@ def _rg_path_reject_reason(
     so correctness never depends on the caller threading it.
     """
     if disc.mb_release_id is None:
+        # No pressing claimed: a fallback (the ISRC tally, the stage-7 duration
+        # match) stripped it, and passing here judged nothing, so the least certain
+        # identifications got the least checking (audit F4, 2026-11-28). Judge the
+        # release the fallback matched; with none, there is nothing to judge.
+        if verify_meta is not None and verify_meta.tracks:
+            return _r3_reject_reason(
+                verify_meta, disc, check_durations=not runtimes_judged
+            )
         return None
     if verify_meta is not None and verify_meta.mb_release_id == disc.mb_release_id:
         meta: DiscMeta | None = verify_meta

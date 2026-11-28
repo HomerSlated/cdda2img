@@ -957,3 +957,55 @@ def test_the_post_menu_settlement_runs_end_to_end(services, monkeypatch) -> None
     assert got.mb_release_id is None
     assert got.release_date == "1985"
     assert prov["original_release_judged"] == "group:5a5330cd"
+
+
+def test_an_unattended_import_settles_the_pressing_as_a_rip(services) -> None:
+    """Audit F1 (kgr, 2026-11-28: "The same auto rule applies to imports as
+    rips"): no pin claimed by preference; Brothers in Arms is album only."""
+    from cdda2img.mb_lookup import MBPrepopResult
+
+    disc = _disc(mbid="584fc120")
+    prov = {"release_selection": "auto_tiebreak"}
+    result = MBPrepopResult(
+        disc, [], len(BIA), selected_release_id="584fc120", menu_candidates=tuple(BIA)
+    )
+    got = app._settle_identity_after_menu(
+        disc, prov, result, archival=False, auto_apply=True, tui=False, discogs_fmt="CD"
+    )
+    assert prov["release_selection"] == "release_group_only"
+    assert got.mb_release_id is None
+
+
+def test_an_attended_import_keeps_the_user_s_pressing(services, monkeypatch) -> None:
+    from cdda2img.mb_lookup import MBPrepopResult
+
+    monkeypatch.setattr(app, "_interactive", lambda auto: True)
+    disc = _disc(mbid="584fc120")
+    prov = {"release_selection": "manual"}
+    result = MBPrepopResult(
+        disc, [], len(BIA), selected_release_id="5a5330cd", menu_candidates=tuple(BIA)
+    )
+    got = app._settle_identity_after_menu(
+        disc,
+        prov,
+        result,
+        archival=False,
+        auto_apply=False,
+        tui=False,
+        discogs_fmt="CD",
+    )
+    assert prov["release_selection"] == "manual"
+    assert got.mb_release_id == "584fc120"
+
+
+def test_without_discogs_one_linked_pressing_is_not_a_unique_pair(
+    services, monkeypatch
+) -> None:
+    """An import needs no Discogs token: MusicBrainz's links alone would make the
+    one linked pressing a "unique pair"."""
+    monkeypatch.setattr("cdda2img.discogs_lookup.is_available", lambda: False)
+    disc = _disc(mbid="584fc120")
+    prov: dict[str, str] = {}
+    app._pair_unattended(disc, prov, BIA, "CD")
+    assert prov["release_pairs"].endswith("+")  # incomplete
+    assert prov["release_selection"] == "release_group_only"

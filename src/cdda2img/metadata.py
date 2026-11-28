@@ -110,6 +110,10 @@ class FileTagRelease(NamedTuple):
     release_id: str | None
     state: str | None
     disc_number: int | None
+    #: With *state* ``"mixed"``: the valid release ids some files name, the most
+    #: named first (audit F11, 2026-11-28: fetched as candidates, not taken as the
+    #: input's release).
+    named: tuple[str, ...] = ()
 
 
 def _first_tag(audio, key: str) -> str | None:
@@ -148,7 +152,13 @@ def read_file_tag_release(tracks: list[Path]) -> FileTagRelease:
     if not any(ids):
         return FileTagRelease(None, None, None)
     if len(set(ids)) != 1:
-        return FileTagRelease(None, "mixed", None)
+        from collections import Counter
+
+        counts = Counter(i for i in ids if i and _MBID_RE.match(i))
+        named = tuple(
+            i for i, _n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+        )
+        return FileTagRelease(None, "mixed", None, named)
     mbid = ids[0] or ""  # never empty: any(ids) and one distinct value
     if not _MBID_RE.match(mbid):
         return FileTagRelease(None, "invalid", None)
