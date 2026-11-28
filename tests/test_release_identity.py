@@ -7,6 +7,7 @@ sharing barcode 042282449924 and catalogue number 824 499-2, one dated (1986); o
 
 from __future__ import annotations
 
+from dataclasses import replace
 from types import SimpleNamespace
 
 import pytest
@@ -908,3 +909,51 @@ def test_the_group_only_refusal_stands_when_no_pressing_fits(group_judge) -> Non
     assert prov["original_release_judged"] == "group:none"
     assert prov["original_release_rejected"] == "durations"
     assert prov["original_release_source"] == "discogs_master"
+
+
+# ---- the whole post-menu settlement, run (audit 2026-11-28) -----------------------
+
+
+def test_the_post_menu_settlement_runs_end_to_end(services, monkeypatch) -> None:
+    """_settle_identity_after_menu had never been executed by the suite: only its
+    parts, and its order read from source. Unattended, Brothers in Arms: several
+    pairs, so the album only; its pressings state one year (1985), so the
+    identity gate passes; the original release, refused against the pin, is
+    judged against every pressing (group:<mbid>)."""
+    from cdda2img import original_release as orl
+    from cdda2img.mb_lookup import MBPrepopResult
+
+    monkeypatch.setattr(
+        orl,
+        "_r3_reject_reason",
+        lambda meta, disc, **_kw: None
+        if meta.mb_release_id == "5a5330cd"
+        else "durations",
+    )
+    monkeypatch.setattr(
+        orl,
+        "_original_via_rg_explained",
+        lambda disc, *a, **kw: (True, "Brothers in Arms", 1985, None),
+    )
+    monkeypatch.setattr(app, "_r11_corroborate_with_discogs_master", lambda d, p: None)
+    pressings = [
+        replace(_with_tracks(c.mb_release_id or ""), release_date="1985") for c in BIA
+    ]
+    disc = _found_by_discogs("584fc120")
+    disc.original_release_title = "Brothers in Arms"
+    prov = {
+        "release_selection": "auto_tiebreak",
+        "original_release_rejected": "durations",
+    }
+    result = MBPrepopResult(
+        disc, [], len(pressings), selected_release_id="584fc120",
+        menu_candidates=tuple(pressings),
+    )  # fmt: skip
+    got = app._settle_identity_after_menu(
+        disc, prov, result, archival=True, auto_apply=True, tui=False,
+        discogs_fmt="CD", auto_original=app._original_fields(disc),
+    )  # fmt: skip
+    assert prov["release_selection"] == "release_group_only"
+    assert got.mb_release_id is None
+    assert got.release_date == "1985"
+    assert prov["original_release_judged"] == "group:5a5330cd"
