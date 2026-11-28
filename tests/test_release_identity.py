@@ -840,3 +840,71 @@ def test_the_same_pressing_or_a_user_s_original_is_left_alone(rejudge) -> None:
         disc, {}, judged="5302ea74", before=app._original_fields(disc)
     )
     assert rejudge == []
+
+
+@pytest.fixture
+def group_judge(monkeypatch):
+    """R3 passes only 0a19729e; the release group's answer is 1985."""
+    from cdda2img import original_release as orl
+
+    monkeypatch.setattr(
+        orl,
+        "_r3_reject_reason",
+        lambda meta, disc, **_kw: None
+        if meta.mb_release_id == "0a19729e"
+        else "durations",
+    )
+    monkeypatch.setattr(
+        orl,
+        "_original_via_rg_explained",
+        lambda disc, *a, **kw: (True, "No Jacket Required", 1985, None),
+    )
+    monkeypatch.setattr(app, "_r11_corroborate_with_discogs_master", lambda d, p: None)
+
+
+def _with_tracks(mbid: str) -> DiscMeta:
+    from cdda2img.lookup_result import TrackMeta
+
+    meta = _p(mbid)
+    meta.tracks = [TrackMeta(number=1)]
+    return meta
+
+
+def test_the_group_only_answer_stands_when_one_pressing_fits(group_judge) -> None:
+    """No Jacket Required --auto: refused against the pin 5302ea74; the chosen
+    pressing of the interactive run, 0a19729e, is among the candidates."""
+    disc = _found_by_discogs("x")
+    disc.mb_release_id = None
+    prov = {
+        "original_release_rejected": "durations",
+        "original_release_source": "discogs_master",
+    }
+    app._rejudge_original_release(
+        disc,
+        prov,
+        judged="5302ea74",
+        before=app._original_fields(disc),
+        candidates=[_with_tracks("5302ea74"), _with_tracks("0a19729e")],
+    )
+    assert prov["original_release_judged"] == "group:0a19729e"
+    assert prov["original_release_source"] == "mb_release_group"
+    assert "original_release_rejected" not in prov
+
+
+def test_the_group_only_refusal_stands_when_no_pressing_fits(group_judge) -> None:
+    disc = _found_by_discogs("x")
+    disc.mb_release_id = None
+    prov = {
+        "original_release_rejected": "durations",
+        "original_release_source": "discogs_master",
+    }
+    app._rejudge_original_release(
+        disc,
+        prov,
+        judged="5302ea74",
+        before=app._original_fields(disc),
+        candidates=[_with_tracks("5302ea74")],
+    )
+    assert prov["original_release_judged"] == "group:none"
+    assert prov["original_release_rejected"] == "durations"
+    assert prov["original_release_source"] == "discogs_master"

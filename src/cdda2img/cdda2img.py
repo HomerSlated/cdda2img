@@ -5211,7 +5211,11 @@ def _settle_identity_after_menu(
     _settle_discogs_master(disc)
     _require_discogs_release(provenance, archival=archival)
     _rejudge_original_release(
-        disc, provenance, judged=mb_result.selected_release_id, before=auto_original
+        disc,
+        provenance,
+        judged=mb_result.selected_release_id,
+        before=auto_original,
+        candidates=candidates,
     )
     if archival:
         gap = _year_gap(provenance, candidates)
@@ -5234,6 +5238,7 @@ def _rejudge_original_release(
     *,
     judged: str | None,
     before: tuple[bool, str | None, int | None] | None,
+    candidates: list[DiscMeta] | None = None,
 ) -> None:
     """The original release was found before the menu, against the pressing the
     ladder pinned. When the settled pressing is another one, judge it again
@@ -5244,15 +5249,21 @@ def _rejudge_original_release(
     the pinned 5302ea74 (its track lengths sum to 3045.3 s against the disc's
     3050.5 s), the Discogs master supplied the year, and PROV said
     ``original_release_rejected=durations`` of a pressing the container does not
-    claim; against the chosen 0a19729e (3050.46 s) R3 passes."""
+    claim; against the chosen 0a19729e (3050.46 s) R3 passes.
+
+    With the release group only (no pressing claimed) and MusicBrainz's answer
+    refused against the pin, it is judged against every candidate pressing: if
+    any passes R3, the disc belongs to the group and the answer stands (kgr,
+    2026-11-28); if none does, the refusal stands for the whole group. PROV
+    ``original_release_judged=group:<mbid>`` or ``group:none``."""
     from cdda2img.original_release import populate_original_release
 
-    if (
-        before is None
-        or not disc.mb_release_id
-        or disc.mb_release_id == judged
-        or _original_fields(disc) != before
-    ):
+    if before is None or _original_fields(disc) != before:
+        return
+    if not disc.mb_release_id:
+        _rejudge_against_group(disc, provenance, candidates or [])
+        return
+    if disc.mb_release_id == judged:
         return
     disc.original_release_found = False
     disc.original_release_title = None
@@ -5266,6 +5277,40 @@ def _rejudge_original_release(
         provenance.pop(key, None)
     populate_original_release(disc, provenance=provenance)
     provenance["original_release_judged"] = disc.mb_release_id
+    _r11_corroborate_with_discogs_master(disc, provenance)
+
+
+def _rejudge_against_group(
+    disc: RBIDisc, provenance: dict[str, str], candidates: list[DiscMeta]
+) -> None:
+    """The release-group-only half of :func:`_rejudge_original_release`."""
+    from cdda2img.original_release import _original_via_rg_explained, _r3_reject_reason
+
+    if "original_release_rejected" not in provenance or not candidates:
+        return  # MusicBrainz's answer was not refused, or nothing to judge it by
+    fits = next(
+        (c for c in candidates if c.tracks and _r3_reject_reason(c, disc) is None),
+        None,
+    )
+    if fits is None:
+        provenance["original_release_judged"] = "group:none"
+        return
+    # The group is the disc's (a pressing of it fits), so its answer stands. The
+    # disc claims no pressing, so the R3 gate inside is vacuous by design here.
+    found, title, year, _why = _original_via_rg_explained(disc)
+    provenance["original_release_judged"] = f"group:{fits.mb_release_id}"
+    if not found:
+        return
+    for key in (
+        "original_release_rejected",
+        "original_release_corroborated",
+        "original_release_disagreement",
+    ):
+        provenance.pop(key, None)
+    provenance["original_release_source"] = "mb_release_group"
+    disc.original_release_found = True
+    disc.original_release_title = title
+    disc.original_release_year = year
     _r11_corroborate_with_discogs_master(disc, provenance)
 
 
