@@ -737,6 +737,14 @@ def test_show_record_not_found_shows_unknown_original(tmp_path, capsys):
 # ---- an MCN this program made from a barcode (kgr, 2026-11-28) --------------------------
 
 
+def _disc_id(disc) -> str:
+    from cdda2img.mb_lookup import disc_id_from_rbi
+
+    did = disc_id_from_rbi(disc)
+    assert did is not None
+    return did
+
+
 def _mcn_container(tmp_path, name: str, mcn_source: str, frames: int = 300):
     from cdda2img.container import build_container
     from cdda2img.rbi_format import RBIDisc, RBITocEntry
@@ -772,11 +780,10 @@ def test_an_mcn_we_made_is_known_by_mcn_and_disc_id(
     tmp_path, mcn_catalogue, source, known
 ) -> None:
     from cdda2img import catalogue
-    from cdda2img.mb_lookup import disc_id_from_rbi
 
     rbi, disc = _mcn_container(tmp_path, "gold", source)
     catalogue.register_rbi(rbi, catalogue_path=mcn_catalogue, duplicate_policy="add")
-    found = catalogue.synthesised_mcn_container("0731451700729", disc_id_from_rbi(disc))
+    found = catalogue.synthesised_mcn_container("0731451700729", _disc_id(disc))
     assert (found == rbi) is known
 
 
@@ -784,25 +791,20 @@ def test_another_disc_with_that_mcn_is_not_known(tmp_path, mcn_catalogue) -> Non
     """Same MCN, different disc ID: a real pressing may carry the very digits we
     once made from its barcode, so this is not knowing."""
     from cdda2img import catalogue
-    from cdda2img.mb_lookup import disc_id_from_rbi
 
     rbi, _disc = _mcn_container(tmp_path, "gold", "barcode_derived")
     catalogue.register_rbi(rbi, catalogue_path=mcn_catalogue, duplicate_policy="add")
     _other, other = _mcn_container(tmp_path, "other", "disc", frames=450)
-    assert (
-        catalogue.synthesised_mcn_container("0731451700729", disc_id_from_rbi(other))
-        is None
-    )
+    assert catalogue.synthesised_mcn_container("0731451700729", _disc_id(other)) is None
 
 
 def test_a_moved_container_or_no_catalogue_is_not_knowing(tmp_path, mcn_catalogue):
     from cdda2img import catalogue
-    from cdda2img.mb_lookup import disc_id_from_rbi
 
     disc_id = "x"
     assert catalogue.synthesised_mcn_container("0731451700729", disc_id) is None
     rbi, disc = _mcn_container(tmp_path, "gold", "barcode_derived")
-    disc_id = disc_id_from_rbi(disc)
+    disc_id = _disc_id(disc)
     catalogue.register_rbi(rbi, catalogue_path=mcn_catalogue, duplicate_policy="add")
     rbi.rename(tmp_path / "moved.rbi")
     assert catalogue.synthesised_mcn_container("0731451700729", disc_id) is None
