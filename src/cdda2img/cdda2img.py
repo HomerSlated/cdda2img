@@ -36,7 +36,7 @@ if TYPE_CHECKING:
     from cdda2img.terminal_ui import TerminalUI
     from cdda2img.track_preview import TrackPreview
 
-from cdda2img import drive_work, file_match
+from cdda2img import acoustid_lookup, drive_work, file_match
 from cdda2img.concat import concat_wav
 from cdda2img.container import (
     TempFiles,
@@ -2066,33 +2066,43 @@ class InputEvidence(NamedTuple):
     artist: str | None
     whole: file_match.FolderEvidence
     order: list[int]  # the files' own order, as indices into the input
+    #: Each recording's releases, from the same AcoustID answers (§14.6): what
+    #: step 3 gathers from instead of a MusicBrainz browse per recording.
+    releases: dict[str, list[acoustid_lookup.ReleaseHint]] | None = None
 
 
 def _fingerprint_files(
     paths: list[Path],
-) -> tuple[dict[Path, list[tuple[str, str]]], str]:
+) -> tuple[
+    dict[Path, list[tuple[str, str]]],
+    dict[str, list[acoustid_lookup.ReleaseHint]],
+    str,
+]:
     """Every file's recordings by AcoustID (§14.2 step 3: every track, not two),
-    from the source files themselves. AcoustID only; finding releases is the
-    caller's. Returns the recordings by path and ``lookup_status_acoustid``."""
-    from cdda2img import acoustid_lookup
-
+    from the source files themselves, with each recording's releases from the
+    same answer (kgr, 2026-11-28: AcoustID's lists replace the MusicBrainz
+    browse; §14.6). AcoustID only. Returns the recordings by path, the releases
+    by recording and ``lookup_status_acoustid``."""
     if not acoustid_lookup.is_available():
-        return {}, "disabled"
+        return {}, {}, "disabled"
     out: dict[Path, list[tuple[str, str]]] = {}
+    releases: dict[str, list[acoustid_lookup.ReleaseHint]] = {}
     errored = False
     for n, path in enumerate(paths, start=1):
         print(f"  AcoustID: fingerprinting {n}/{len(paths)}: {path.name}")
-        hits = acoustid_lookup.fingerprint_recordings(path)
-        if hits is None:
+        got = acoustid_lookup.fingerprint_releases(path)
+        if got is None:
             errored = True
             continue
-        out[path] = hits
+        out[path] = got.recordings
+        for rec, hints in got.releases.items():
+            releases.setdefault(rec, hints)
     status = _r12_status(attempted=True, has_data=any(out.values()), errored=errored)
     if errored and any(out.values()):
         # Some files answered and some did not: neither an outage nor complete
         # (kgr, 2026-11-28; Toca read "down" beside a full fingerprint match).
         status = "partial"
-    return out, status
+    return out, releases, status
 
 
 def _file_track(
@@ -2127,7 +2137,7 @@ def _input_evidence(files: list[Path]) -> InputEvidence:
 
     tags, album = read_file_tracks(files)
     order, known = files_order(tags)
-    fps, status = _fingerprint_files([files[i] for i in order])
+    fps, releases, status = _fingerprint_files([files[i] for i in order])
     record = rm.ReleaseRecord(
         "tags",
         "",
@@ -2148,7 +2158,7 @@ def _input_evidence(files: list[Path]) -> InputEvidence:
         artist=album.artist,
         order_known=known,
     )
-    return InputEvidence(fps, status, album.album, album.artist, whole, order)
+    return InputEvidence(fps, status, album.album, album.artist, whole, order, releases)
 
 
 def _gather_tagged(
@@ -2209,8 +2219,31 @@ def _order_pool(pool: dict[str, dict], preferred_country: Sequence[str]) -> list
     return sorted(pool, key=key)
 
 
+def _browse_hints(recording_id: str) -> list[acoustid_lookup.ReleaseHint]:
+    """A recording's releases from MusicBrainz's paged browse, as hints: the
+    fallback for a recording AcoustID did not list (a tag naming a recording
+    MusicBrainz has since merged, *Golden Years*, 2026-11-28)."""
+    out = []
+    for r in acoustid_lookup.releases_for_recording(recording_id):
+        media = r.get("medium-list") or []
+        if not r.get("id"):
+            continue
+        out.append(
+            acoustid_lookup.ReleaseHint(
+                r["id"],
+                (r.get("release-group") or {}).get("id") or "",
+                (r.get("country") or "").upper(),
+                sum(int(m.get("track-count") or 0) for m in media),
+                tuple(m.get("format") or "" for m in media),
+            )
+        )
+    return out
+
+
 def _release_ids_by_recordings(
-    folder: file_match.FolderEvidence, preferred_country: Sequence[str] = ()
+    folder: file_match.FolderEvidence,
+    preferred_country: Sequence[str] = (),
+    releases: dict[str, list[acoustid_lookup.ReleaseHint]] | None = None,
 ) -> list[str]:
     """Releases holding the recordings of the two LEAST AMBIGUOUS files, with a
     medium no longer than the folder (a release with more tracks than files cannot
@@ -2222,8 +2255,12 @@ def _release_ids_by_recordings(
     top hit was "Target (demo)", track 5 matched ten recordings, and the album held
     neither file's first). A file with one recording, or a ``musicbrainz_trackid``
     tag, names its song without doubt. Neither pool is required, since one
-    sample's recording may be a duplicate the album does not use."""
-    from cdda2img import acoustid_lookup
+    sample's recording may be a duplicate the album does not use.
+
+    The releases come from *releases*, AcoustID's lists from the fingerprinting
+    (no request; kgr, 2026-11-28), else from a MusicBrainz browse. AcoustID shows
+    only the medium holding the recording, so a release whose other media are
+    vinyl passes here and is dropped once fetched (:func:`_gather_candidates`)."""
 
     def ambiguity(f: file_match.FileTrack) -> int:
         return 1 if f.tag_recording else len(f.fp_recordings)
@@ -2236,25 +2273,26 @@ def _release_ids_by_recordings(
     pool: dict[str, dict] = {}
     for f in with_rec[:2]:
         rec = f.tag_recording or f.fp_best or ""
-        print(f"  MusicBrainz: releases of {f.name}")
-        for r in acoustid_lookup.releases_for_recording(rec):
-            media = r.get("medium-list") or []
-            total = sum(int(m.get("track-count") or 0) for m in media)
-            rid = r.get("id")
-            fmts = [m.get("format") or "" for m in media]
+        hints = (releases or {}).get(rec)
+        if hints:
+            print(f"  AcoustID: releases of {f.name} ({len(hints)})")
+        else:
+            print(f"  MusicBrainz: releases of {f.name}")
+            hints = _browse_hints(rec)
+        for h in hints:
             # The whole release must be in the input (§14.11), so its TOTAL
             # track count, every medium, may not exceed the input's file count.
-            if not rid or not 0 < total <= n:
+            if not 0 < h.total_tracks <= n:
                 continue
-            if not all(file_match.is_cd_or_digital(f) for f in fmts):
+            if not all(file_match.is_cd_or_digital(x) for x in h.formats):
                 continue  # CD and digital media releases only (kgr, 2026-11-28)
             info = pool.setdefault(
-                rid,
+                h.release_id,
                 {
-                    "rg": (r.get("release-group") or {}).get("id") or "",
-                    "formats": [m.get("format") or "" for m in media],
-                    "country": (r.get("country") or "").upper(),
-                    "fit": total,
+                    "rg": h.release_group,
+                    "formats": list(h.formats),
+                    "country": h.country,
+                    "fit": h.total_tracks,
                     "hits": 0,
                 },
             )
@@ -2296,6 +2334,7 @@ def _gather_candidates(
     preferred_country: Sequence[str] = (),
     *,
     search_only: bool = False,
+    releases: dict[str, list[acoustid_lookup.ReleaseHint]] | None = None,
 ) -> Gathered:
     """Steps 2 and 3: releases from the recordings, else from a text search; every
     medium of each, fetched (capped). The browse, the search and the fetch all
@@ -2305,7 +2344,11 @@ def _gather_candidates(
     from cdda2img.mb_lookup import release_media
 
     mark = query_log.mark()
-    ids = [] if search_only else _release_ids_by_recordings(folder, preferred_country)
+    ids = (
+        []
+        if search_only
+        else _release_ids_by_recordings(folder, preferred_country, releases)
+    )
     if not ids:
         ids = _release_ids_by_search(folder)
     ids = [rid for rid in dict.fromkeys(ids) if rid not in have]
@@ -2470,6 +2513,7 @@ def _rank_candidates(
     formats: dict[str, tuple[str, ...]],
     provenance: dict[str, str],
     preferred_country: Sequence[str],
+    releases: dict[str, list[acoustid_lookup.ReleaseHint]] | None = None,
 ) -> tuple[file_match.Ranked, bool]:
     """Rank the tagged release; when it is not tier A, look further (§14.2 steps
     2 and 3), keeping it a candidate. Returns the ranking and whether the
@@ -2482,7 +2526,10 @@ def _rank_candidates(
     ):
         return ranked, False
     g = _gather_candidates(
-        folder, {m.mb_release_id or "" for m in metas}, preferred_country
+        folder,
+        {m.mb_release_id or "" for m in metas},
+        preferred_country,
+        releases=releases,
     )
     metas += g.metas
     formats.update(g.formats)
@@ -2661,7 +2708,7 @@ def _identify_files(
     folder, order = evidence.whole, evidence.order
     metas, formats = _gather_tagged(files, provenance)
     ranked, incomplete = _rank_candidates(
-        folder, metas, formats, provenance, preferred_country
+        folder, metas, formats, provenance, preferred_country, evidence.releases
     )
     ident = _settle_files(
         ranked,

@@ -14,6 +14,7 @@ from __future__ import annotations
 import logging
 import os
 from pathlib import Path
+from typing import NamedTuple
 
 from cdda2img import query_log
 from cdda2img.lookup_result import DiscMeta
@@ -383,6 +384,104 @@ def fingerprint_recordings(wav_path: Path) -> list[tuple[str, str]] | None:
         if score >= _SCORE_THRESHOLD and recording_id and fresh:
             out.append((recording_id, title or ""))
     return out
+
+
+class ReleaseHint(NamedTuple):
+    """One release of a recording, as much as gathering needs before the fetch:
+    its group, country, total track count and the formats of the media seen.
+    From AcoustID, *formats* covers only the medium holding the recording; the
+    fetch checks every medium afterwards."""
+
+    release_id: str
+    release_group: str
+    country: str
+    total_tracks: int
+    formats: tuple[str, ...]
+
+
+class FileFingerprint(NamedTuple):
+    """One file's AcoustID answer: its recordings, best first, above the score
+    threshold, and each recording's releases (kgr, 2026-11-28: AcoustID's lists
+    replace the MusicBrainz browse; measured identical on 64 of 64 recordings,
+    trust_model_design.md §14.6)."""
+
+    recordings: list[tuple[str, str]]
+    releases: dict[str, list[ReleaseHint]]
+
+
+#: What ``create`` asks AcoustID for each file: the recordings, and each one's
+#: releases nested under their release groups, with the medium holding it.
+_RELEASES_META = "recordings releasegroups releases tracks"
+
+
+def _hints(recording: dict) -> list[ReleaseHint]:
+    out: list[ReleaseHint] = []
+    for group in recording.get("releasegroups") or []:
+        rg = group.get("id") or ""
+        for rel in group.get("releases") or []:
+            if not rel.get("id"):
+                continue
+            out.append(
+                ReleaseHint(
+                    rel["id"],
+                    rg,
+                    (rel.get("country") or "").upper(),
+                    int(rel.get("track_count") or 0),
+                    tuple(m.get("format") or "" for m in rel.get("mediums") or []),
+                )
+            )
+    return out
+
+
+def fingerprint_releases(path: Path) -> FileFingerprint | None:
+    """:func:`fingerprint_recordings` and each recording's releases, in one
+    AcoustID request and no MusicBrainz request. ``None`` when the fingerprint or
+    the lookup failed."""
+    if not is_available():
+        return None
+    api_key = os.environ.get("ACOUSTID_API_KEY", "")
+    query = f"lookup({path.name}, meta={_RELEASES_META})"
+    try:
+        import acoustid  # type: ignore[import-untyped]
+
+        duration, fingerprint = acoustid.fingerprint_file(str(path))
+        resp = acoustid.lookup(
+            api_key,
+            fingerprint,
+            duration,
+            meta=_RELEASES_META,
+            timeout=NETWORK_TIMEOUT,
+        )
+    except Exception as exc:
+        query_log.record("AcoustID", query, f"error: {exc}")
+        log.debug("AcoustID lookup failed for %s: %s", path, exc)
+        return None
+    if resp.get("status") != "ok":
+        query_log.record("AcoustID", query, f"error: {resp.get('error')}")
+        return None
+    scored: list[tuple[float, str, str]] = []
+    releases: dict[str, list[ReleaseHint]] = {}
+    for result in resp.get("results") or []:
+        score = float(result.get("score") or 0.0)
+        for rec in result.get("recordings") or []:
+            rid = rec.get("id")
+            if not rid:
+                continue
+            scored.append((score, rid, rec.get("title") or ""))
+            releases.setdefault(rid, []).extend(
+                h for h in _hints(rec) if h not in releases.get(rid, [])
+            )
+    out: list[tuple[str, str]] = []
+    for score, rid, title in sorted(scored, key=lambda m: -m[0]):
+        if score >= _SCORE_THRESHOLD and all(rid != r for r, _ in out):
+            out.append((rid, title))
+    query_log.record(
+        "AcoustID",
+        query,
+        f"{len(out)} recording(s)" if out else "no match",
+        "\n".join(f"{r} {t!r}: {len(releases.get(r, []))} release(s)" for r, t in out),
+    )
+    return FileFingerprint(out, {r: releases.get(r, []) for r, _ in out})
 
 
 def releases_for_recording(recording_id: str) -> list[dict]:

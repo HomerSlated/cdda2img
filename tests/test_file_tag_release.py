@@ -12,9 +12,9 @@ import av
 import pytest
 from mutagen.flac import FLAC
 
+from cdda2img import acoustid_lookup, metadata
 from cdda2img import cdda2img as cli
 from cdda2img import file_match as fm
-from cdda2img import metadata
 from cdda2img.lookup_result import DiscMeta, TrackMeta
 from cdda2img.metadata import read_file_tag_release
 
@@ -392,6 +392,91 @@ def test_releases_holding_both_sampled_recordings(
     assert ids == ["album", "other", "single"]
 
 
+def _hint(rid: str, total: int, *formats: str) -> acoustid_lookup.ReleaseHint:
+    return acoustid_lookup.ReleaseHint(rid, "rg", "GB", total, formats or ("CD",))
+
+
+def test_acoustid_s_lists_are_used_without_a_browse(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """kgr, 2026-11-28: AcoustID's lists replace the MusicBrainz browse (§14.6).
+    Same filters: a release longer than the input, or on vinyl, is left out."""
+    monkeypatch.setattr(
+        "cdda2img.acoustid_lookup.releases_for_recording",
+        lambda r: pytest.fail(f"browsed {r}"),
+    )
+    releases = {
+        _rec(1): [_hint("album", 3), _hint("box", 20), _hint("lp", 3, '12" Vinyl')],
+        _rec(2): [_hint("album", 3), _hint("file", 3, "Digital Media")],
+    }
+    ids = cli._release_ids_by_recordings(_folder(tagged=None), (), releases)
+    assert ids == ["album", "file"]
+
+
+def test_a_recording_acoustid_did_not_list_is_browsed(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A tag naming a recording MusicBrainz has since merged (Golden Years):
+    AcoustID lists the current ID, so the tagged one is browsed (control: the
+    listed one is not)."""
+    browsed: list[str] = []
+    monkeypatch.setattr(
+        "cdda2img.acoustid_lookup.releases_for_recording",
+        lambda r: browsed.append(r) or [_rel("album", 3)],
+    )
+    ids = cli._release_ids_by_recordings(
+        _folder(tagged=None), (), {_rec(1): [_hint("album", 3)]}
+    )
+    assert browsed == [_rec(2)]
+    assert ids == ["album"]
+
+
+def test_acoustid_s_answer_becomes_recordings_and_release_hints(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Parsing: best score first, below the threshold dropped, a recording seen in
+    two results listed once, releases nested under their group."""
+    import sys
+    import types
+
+    rel = {
+        "id": "r1",
+        "country": "gb",
+        "track_count": 11,
+        "mediums": [{"format": "CD"}],
+    }
+    resp = {
+        "status": "ok",
+        "results": [
+            {"score": 0.6, "recordings": [{"id": "b", "title": "B"}]},
+            {
+                "score": 0.9,
+                "recordings": [
+                    {
+                        "id": "a",
+                        "title": "A",
+                        "releasegroups": [{"id": "g1", "releases": [rel]}],
+                    },
+                    {"id": "b", "title": "B"},
+                ],
+            },
+            {"score": 0.2, "recordings": [{"id": "c", "title": "C"}]},
+        ],
+    }
+    fake = types.ModuleType("acoustid")
+    fake.fingerprint_file = lambda p: (240.0, "FP")  # type: ignore[attr-defined]
+    fake.lookup = lambda *a, **k: resp  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "acoustid", fake)
+    monkeypatch.setattr(acoustid_lookup, "is_available", lambda: True)
+    got = acoustid_lookup.fingerprint_releases(tmp_path / "x.flac")
+    assert got is not None
+    assert got.recordings == [("a", "A"), ("b", "B")]
+    assert got.releases["a"] == [
+        acoustid_lookup.ReleaseHint("r1", "g1", "GB", 11, ("CD",))
+    ]
+    assert got.releases["b"] == []
+
+
 def test_the_least_ambiguous_files_are_sampled(monkeypatch: pytest.MonkeyPatch) -> None:
     """Live, Night and Day: track 2's first AcoustID hit was another song's demo;
     a file with one recording names its song without doubt."""
@@ -464,7 +549,9 @@ def test_a_contradicted_tagged_release_looks_further(
     good = _release("6000d000-0000-4000-8000-000000000000")
     _wire(monkeypatch, folder, [0, 1, 2], [bad])
     monkeypatch.setattr(
-        cli, "_gather_candidates", lambda *a: cli.Gathered([good], {}, 1, 1, False)
+        cli,
+        "_gather_candidates",
+        lambda *a, **_k: cli.Gathered([good], {}, 1, 1, False),
     )
     prov: dict[str, str] = {}
     ident = _identify(prov)
@@ -475,15 +562,22 @@ def test_a_contradicted_tagged_release_looks_further(
 def test_every_file_is_fingerprinted(monkeypatch: pytest.MonkeyPatch) -> None:
     calls: list[str] = []
 
+    hint = acoustid_lookup.ReleaseHint(RID, "rg", "GB", 9, ("CD",))
+
     def fp(wav: Path):
         calls.append(wav.name)
-        return None if wav.name == "b" else [(_rec(1), "Another World")]
+        if wav.name == "b":
+            return None
+        return acoustid_lookup.FileFingerprint(
+            [(_rec(1), "Another World")], {_rec(1): [hint]}
+        )
 
     monkeypatch.setattr("cdda2img.acoustid_lookup.is_available", lambda: True)
-    monkeypatch.setattr("cdda2img.acoustid_lookup.fingerprint_recordings", fp)
-    out, status = cli._fingerprint_files([Path("c"), Path("a"), Path("b")])
+    monkeypatch.setattr("cdda2img.acoustid_lookup.fingerprint_releases", fp)
+    out, releases, status = cli._fingerprint_files([Path("c"), Path("a"), Path("b")])
     assert calls == ["c", "a", "b"]  # every file, in the order given
     assert set(out) == {Path("a"), Path("c")}
+    assert releases == {_rec(1): [hint]}  # from the same answers, no browse
     # Some answered, one did not: neither an outage nor complete (Toca, live).
     assert status == "partial"
 
@@ -529,7 +623,7 @@ def test_the_album_s_pressings_are_fetched_first() -> None:
 
 def _gathered(monkeypatch, g, metas):
     _wire(monkeypatch, _folder(tagged=None), [0, 1, 2], metas)
-    monkeypatch.setattr(cli, "_gather_candidates", lambda *a: g)
+    monkeypatch.setattr(cli, "_gather_candidates", lambda *a, **_k: g)
 
 
 def test_one_release_of_a_capped_set_is_not_a_pressing(
@@ -641,7 +735,7 @@ def test_interactive_asks_at_the_end_and_searches(
     _wire(monkeypatch, _folder(tagged=None), [0, 1, 2], [])
     searched: list[tuple] = []
 
-    def gather(folder, have, pc=(), *, search_only=False):
+    def gather(folder, have, pc=(), *, search_only=False, releases=None):
         searched.append((folder.album, folder.artist, search_only))
         found = [_release()] if search_only else []  # only the search finds it
         return cli.Gathered(found, {}, len(found), len(found), False)
@@ -726,10 +820,8 @@ def _retitled(meta: DiscMeta) -> DiscMeta:
 def test_every_fingerprint_failing_is_down(monkeypatch: pytest.MonkeyPatch) -> None:
     """The control for "partial"."""
     monkeypatch.setattr("cdda2img.acoustid_lookup.is_available", lambda: True)
-    monkeypatch.setattr(
-        "cdda2img.acoustid_lookup.fingerprint_recordings", lambda w: None
-    )
-    assert cli._fingerprint_files([Path("a"), Path("b")]) == ({}, "down")
+    monkeypatch.setattr("cdda2img.acoustid_lookup.fingerprint_releases", lambda w: None)
+    assert cli._fingerprint_files([Path("a"), Path("b")]) == ({}, {}, "down")
 
 
 def test_a_digital_release_s_barcode_never_becomes_the_mcn(

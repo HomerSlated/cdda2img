@@ -1645,8 +1645,17 @@ MusicBrainz's paged browse of the same recording, compared as **sets**, not coun
   answers the old ID by redirect. A tag's recording ID can be stale; AcoustID's is
   current.
 
-So AcoustID's lists can replace the browse in step 3 (one AcoustID request per file
-instead of one or more MusicBrainz requests per recording). Not built: kgr's call.
+So AcoustID's lists can replace the browse in step 3. **Built 2026-11-28 (kgr):** each
+file is fingerprinted once with `meta=recordings releasegroups releases tracks`
+(`acoustid_lookup.fingerprint_releases`), and step 3 takes its releases from those
+answers (`InputEvidence.releases`), browsing MusicBrainz only for a recording AcoustID
+did not list (a merged ID in the tags). AcoustID shows only the medium holding the
+recording, so a release with a vinyl medium elsewhere is dropped after the fetch, as
+before. The saving is smaller than this section first estimated: step 3 browses only
+the two least ambiguous files' recordings, so about 2 to 4 MusicBrainz requests per
+album (live, untagged *Nevermind*: 0 browses, 12 AcoustID, 25 release fetches). The
+larger gain is every file's releases, and their groups, at no further cost, which
+§14.13's check A.2 needs.
 
 ### 14.7 Container and PROV
 
