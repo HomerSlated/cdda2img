@@ -4454,6 +4454,23 @@ def _require_media_decision(kind: str, evidence: str, override: str | None) -> N
     action is to re-run with the right flag. ``--digital-media`` on a pressed disc
     is refused too: it would skip AccurateRip for a disc AccurateRip can verify.
     """
+    if kind == "no_disc":
+        tray = evidence.rpartition("tray=")[2]
+        raise RipAborted(
+            EXIT_FIX_INVOCATION,
+            "there is no disc in the drive",
+            [
+                f"Media check: {evidence}"
+                + (" (the tray is open)." if tray == "open" else "."),
+                "Load the disc and re-run.",
+            ],
+        )
+    if kind == "not_audio":
+        raise RipAborted(
+            EXIT_FIX_INVOCATION,
+            "the disc in the drive holds no audio to rip",
+            [f"Media check: {evidence} (AccuDisc's verdict)."],
+        )
     hint = [
         f"Media check: {evidence}.",
         "If it is a recordable copy of a pressed CD, re-run with --cdr.",

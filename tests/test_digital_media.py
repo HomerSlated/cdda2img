@@ -51,6 +51,26 @@ def test_a_pressed_disc_needs_nothing_and_refuses_digital_media() -> None:
     assert _v(exc).code == ra.EXIT_FIX_INVOCATION
 
 
+@pytest.mark.parametrize("override", [None, "cdr", "digital_media"])
+def test_an_empty_drive_says_so_whatever_the_flags(override) -> None:
+    """kgr, 2026-11-28: "The drive was empty", reported as a type that could not
+    be determined, with advice to use --cdr. No flag changes an empty drive."""
+    with pytest.raises(ra.RipAborted) as exc:
+        app._require_media_decision("no_disc", "probe=no_medium,tray=open", override)
+    assert _v(exc).reason == "there is no disc in the drive"
+    said = " ".join(_v(exc).details)
+    assert "the tray is open" in said
+    assert "--cdr" not in said
+    assert _v(exc).code == ra.EXIT_FIX_INVOCATION
+
+
+def test_a_disc_with_no_audio_gives_accudisc_s_reason() -> None:
+    with pytest.raises(ra.RipAborted) as exc:
+        app._require_media_decision("not_audio", "probe=data_cd", "cdr")
+    assert _v(exc).reason == "the disc in the drive holds no audio to rip"
+    assert "probe=data_cd" in " ".join(_v(exc).details)
+
+
 def test_the_media_check_is_the_first_thing_the_rip_does() -> None:
     src = inspect.getsource(app.rip_image)
     gate = src.index("_require_media_decision(")

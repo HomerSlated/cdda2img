@@ -2044,7 +2044,9 @@ def _read_disc_binding(
 
 @dataclass(frozen=True)
 class MediaCheck:
-    """What the loaded disc is: ``pressed``, ``recordable`` or ``unknown``.
+    """What the loaded disc is: ``pressed``, ``recordable`` or ``unknown``; or
+    ``no_disc`` (the drive is empty) or ``not_audio`` (AccuDisc's probe finds
+    nothing to rip: a blank, a data CD, an open session, an unreadable TOC).
 
     *evidence* is PROV ``media_evidence`` (``profile=0x0009,atip=present``).
     """
@@ -2061,7 +2063,10 @@ _PROFILE_PRESSED = 0x08
 def media_check(
     device: str, *, settle_s: float = 1.5, sleep: Callable[[float], None] = time.sleep
 ) -> MediaCheck:
-    """Classify the loaded disc from AccuDisc's two signals (their 2026-11-21j).
+    """Classify the loaded disc from AccuDisc's two signals (their 2026-11-21j),
+    after its ``probe_disc`` verdict: an empty drive (``no_disc``, with the tray
+    state) or a disc with nothing to rip (``not_audio``, with the reason) is
+    reported as such and not classified further.
 
     **Recordable** if the drive's current profile is CD-R/CD-RW **or** the disc
     carries ATIP: the pre-groove identity is physically present on recordable
@@ -2079,10 +2084,19 @@ def media_check(
 
     def _run() -> MediaCheck:
         with module.Device(device) as dev:
-            profile = dev.probe_disc().profile
-            if not profile:
+            probe = dev.probe_disc()
+            if not probe.profile:
                 sleep(settle_s)
-                profile = dev.probe_disc().profile
+                probe = dev.probe_disc()
+            profile = probe.profile
+            # AccuDisc's own verdict first (kgr, 2026-11-28: an empty drive was
+            # reported as "type could not be determined", with advice to use
+            # --cdr). An empty tray and a disc with no audio are not questions
+            # of pressed or recordable, and no flag changes them.
+            if probe.no_medium:
+                return MediaCheck("no_disc", f"probe=no_medium,tray={probe.tray.token}")
+            if not probe.can_rip:
+                return MediaCheck("not_audio", f"probe={probe.reason.token}")
             try:
                 atip = "present" if dev.read_atip() is not None else "absent"
             except Exception as exc:  # any raise means "could not tell"

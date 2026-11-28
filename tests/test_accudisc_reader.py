@@ -3306,6 +3306,11 @@ def test_an_engine_without_the_fold_is_refused_not_worked_around(monkeypatch) ->
 # ---- media_check: pressed, recordable or unknown (AccuDisc 2026-11-21j) -------
 
 
+def _named(value: str) -> SimpleNamespace:
+    """An AccuDisc enum member as the seam reads it: only ``.token``."""
+    return SimpleNamespace(token=value)
+
+
 class _MediaDevice:
     def __init__(self, profiles, atip) -> None:
         self._profiles = list(profiles)
@@ -3320,7 +3325,16 @@ class _MediaDevice:
 
     def probe_disc(self):
         self.probes += 1
-        return SimpleNamespace(profile=self._profiles.pop(0))
+        profile = self._profiles.pop(0)
+        if isinstance(profile, SimpleNamespace):
+            return profile
+        return SimpleNamespace(
+            profile=profile,
+            no_medium=False,
+            can_rip=True,
+            reason=_named("audio"),
+            tray=_named("unknown"),
+        )
 
     def read_atip(self):
         if isinstance(self._atip, Exception):
@@ -3346,6 +3360,43 @@ def test_media_check_reads_both_signals(monkeypatch, profiles, atip, kind) -> No
     got = ar.media_check("/dev/sr0", sleep=lambda _s: None)
     assert got.kind == kind
     assert "profile=" in got.evidence and "atip=" in got.evidence
+
+
+def _probe(reason: str, *, tray: str = "unknown", profile=None) -> SimpleNamespace:
+    return SimpleNamespace(
+        profile=profile,
+        no_medium=reason == "no_medium",
+        can_rip=False,
+        reason=_named(reason),
+        tray=_named(tray),
+    )
+
+
+@pytest.mark.parametrize("tray", ["closed", "open"])
+def test_an_empty_drive_is_reported_as_empty(monkeypatch, tray) -> None:
+    """kgr, 2026-11-28: an empty drive read as "type could not be determined"
+    (profile=none, atip=error:SenseError). AccuDisc's probe says NO_MEDIUM."""
+    empty = _probe("no_medium", tray=tray)
+    device = _MediaDevice([empty, empty], RuntimeError("ERR_SENSE"))
+    _install(monkeypatch, _binding_with(device))  # type: ignore[arg-type]
+    got = ar.media_check("/dev/sr0", sleep=lambda _s: None)
+    assert got == ar.MediaCheck("no_disc", f"probe=no_medium,tray={tray}")
+    assert device.probes == 2  # the settle retry still runs
+
+
+def test_a_disc_just_loaded_is_classified_after_the_settle(monkeypatch) -> None:
+    """Empty on the first probe, a pressed CD on the second (a tray just closed)."""
+    device = _MediaDevice([_probe("no_medium"), 0x08], None)
+    _install(monkeypatch, _binding_with(device))  # type: ignore[arg-type]
+    assert ar.media_check("/dev/sr0", sleep=lambda _s: None).kind == "pressed"
+
+
+def test_a_disc_with_nothing_to_rip_is_reported_with_the_reason(monkeypatch) -> None:
+    device = _MediaDevice([_probe("data_cd", profile=0x08)], None)
+    _install(monkeypatch, _binding_with(device))  # type: ignore[arg-type]
+    assert ar.media_check("/dev/sr0", sleep=lambda _s: None) == ar.MediaCheck(
+        "not_audio", "probe=data_cd"
+    )
 
 
 def test_a_c2_span_read_keeps_the_audio_and_counts_flagged_sectors(monkeypatch) -> None:
