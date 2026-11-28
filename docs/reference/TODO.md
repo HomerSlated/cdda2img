@@ -7,6 +7,15 @@
 The order of work agreed on 2026-11-28. When these are settled, **a deep audit of the
 release-selection logic** (gaps, contradictions, unused paths) follows.
 
+**Leads for the audit, found on the way (2026-11-28):**
+- Keys written before the menu that describe the ladder's pinned pressing and are not
+  refreshed when the menu or the settlement changes it. The original release was one
+  (fixed: `_rejudge_original_release`); `corroborated_release` names its target; check
+  the rest (R6, §10.3.1, stage 7's gate, R9, `release_disambiguation`).
+- `original_release._rg_path_reject_reason` passes vacuously when the disc claims no
+  pressing (`mb_release_id` None), so any path reaching it without a pressing gets no R3
+  check at all (the group-only re-judge runs R3 per candidate for that reason).
+
 - ✅ **Dates are years.** Every release date is normalised to `YYYY` at construction
   (`rbi_format.year_text`; `DiscMeta`/`RBIDisc.__post_init__`, the PROV write, Discogs'
   catalogue fields). kgr: no CD states its month of issue, a month is uncorroborated
@@ -40,7 +49,10 @@ release-selection logic** (gaps, contradictions, unused paths) follows.
 - 🔬 **§14.6: measure AcoustID's `meta=releases` completeness** against MusicBrainz's
   paged browse, on files whose release is known from tags (2026-11-28).
 - 🗣 **OPT-4 (per-field trust): discuss in detail** (2026-11-28).
-- 🔬 **Live checks: *No Jacket Required*, interactive and `--auto`** (kgr's re-rips).
+- ✅ **Live checks: *No Jacket Required*, interactive and `--auto`** (2026-11-28):
+  interactive paired 0a19729e with Discogs 5222631 as §12 predicted; `--auto` recorded
+  the album only (67 pairs), its year kept because year-only dates made the pressings
+  agree. Both exposed the original release judged against the pin (fixed).
 - ⏸ **Deferred until more testing:** tier C on two contradictions instead of one
   (§14, kgr leans that way); the §14.8 "irreconcilable" thresholds (`TITLE_MATCH`,
   runtime limits).
