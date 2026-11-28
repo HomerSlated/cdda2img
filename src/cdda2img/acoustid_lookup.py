@@ -397,6 +397,7 @@ class ReleaseHint(NamedTuple):
     country: str
     total_tracks: int
     formats: tuple[str, ...]
+    release_group_title: str = ""
 
 
 class FileFingerprint(NamedTuple):
@@ -418,6 +419,7 @@ def _hints(recording: dict) -> list[ReleaseHint]:
     out: list[ReleaseHint] = []
     for group in recording.get("releasegroups") or []:
         rg = group.get("id") or ""
+        rg_title = group.get("title") or ""
         for rel in group.get("releases") or []:
             if not rel.get("id"):
                 continue
@@ -428,6 +430,7 @@ def _hints(recording: dict) -> list[ReleaseHint]:
                     (rel.get("country") or "").upper(),
                     int(rel.get("track_count") or 0),
                     tuple(m.get("format") or "" for m in rel.get("mediums") or []),
+                    rg_title,
                 )
             )
     return out

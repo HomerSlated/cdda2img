@@ -858,21 +858,23 @@ def create_image(
     network_preflight: str | None = None,
     preferred_country: Sequence[str] = (),
 ) -> None:
-    files = sorted(
-        p for p in input_dir.iterdir() if p.is_file() and not p.name.startswith(".")
-    )
+    files = _input_files(input_dir)
     # Audio only: a cover.jpg fingerprinted as a track failed its lookup and made
     # AcoustID read "partial" (The Platinum Collection, 2026-11-28).
     audio = [f for f in files if get_audio_duration_minutes(f) > 0.0]
     if not audio:
         print("No audio files found.")
         return
+    folders = len({f.parent for f in audio})
 
     # Identify the WHOLE input first, then batch (kgr, 2026-11-28, option 2): the
     # chosen release's media are the discs. Nothing is asked up front; the album
     # is deduced, and asked for at the end only when that fails.
     evidence = _input_evidence(audio)
-    shared: dict[str, str] = {}
+    _require_one_album_by_groups(evidence)
+    shared: dict[str, str] = {
+        "input_layout": "flat" if folders == 1 else f"folders:{folders}"
+    }
     ident = _identify_files(
         audio,
         shared,
@@ -2054,6 +2056,183 @@ def _wav_ms(path: Path) -> int | None:
         return None
 
 
+#: How far ``create`` reads below its input directory, and how much (kgr,
+#: 2026-11-28, §14.13): one release's discs in subfolders, never a library.
+_INPUT_MAX_DEPTH = 2
+_INPUT_MAX_DIRS = 50
+_INPUT_MAX_FILES = 1200  # 99 tracks x 10 discs, plus art, cue sheets and logs
+
+
+def _refuse_input(reason: str, details: list[str]) -> NoReturn:
+    """Abort ``create`` before anything is written: exit 1, fix the input."""
+    raise RipAborted(EXIT_FIX_INVOCATION, reason, details)
+
+
+def _input_files(root: Path) -> list[Path]:
+    """Every visible file in *root* and its subfolders, at most
+    ``_INPUT_MAX_DEPTH`` levels down (kgr, 2026-11-28, §14.13: one multi-disc
+    release whose discs sit in subfolders).
+
+    Never followed: a symlinked folder, which aborts the run instead (no cycle is
+    possible, and a skipped disc folder would leave the archive incomplete). A
+    symlinked file is read, once: files are kept by ``(st_dev, st_ino)``.
+    Anything past a cap aborts, before any file is opened; a partial input
+    would make a container that is a false record. Hidden files and folders are
+    skipped."""
+    import os
+    import stat
+
+    out: list[Path] = []
+    seen: set[tuple[int, int]] = set()
+    dirs = 0
+    for cur, dirnames, filenames in os.walk(root, followlinks=False):
+        here = Path(cur)
+        depth = len(here.relative_to(root).parts)
+        dirnames[:] = sorted(d for d in dirnames if not d.startswith("."))
+        dirs += 1
+        if dirs > _INPUT_MAX_DIRS:
+            _refuse_input(
+                "the input holds too many folders for one release",
+                [f"More than {_INPUT_MAX_DIRS} folders under {root}."],
+            )
+        linked = [d for d in dirnames if (here / d).is_symlink()]
+        if linked:
+            _refuse_input(
+                "the input holds a folder that is a symbolic link",
+                [
+                    f"{here / linked[0]} is a link; links to folders are not"
+                    " followed. Copy or move the files into the input instead."
+                ],
+            )
+        if dirnames and depth >= _INPUT_MAX_DEPTH:
+            _refuse_input(
+                "the input's folders are nested too deeply",
+                [
+                    f"{here / dirnames[0]} is more than {_INPUT_MAX_DEPTH} levels"
+                    f" below {root}. One release's discs may sit in subfolders;"
+                    " point create at the release's own folder."
+                ],
+            )
+        for name in sorted(filenames):
+            if name.startswith("."):
+                continue
+            path = here / name
+            try:
+                st = path.stat()
+            except OSError:
+                continue
+            key = (st.st_dev, st.st_ino)
+            if not stat.S_ISREG(st.st_mode) or key in seen:
+                continue
+            seen.add(key)
+            out.append(path)
+            if len(out) > _INPUT_MAX_FILES:
+                _refuse_input(
+                    "the input holds too many files for one release",
+                    [f"More than {_INPUT_MAX_FILES} files under {root}."],
+                )
+    return sorted(out, key=lambda p: p.relative_to(root).parts)
+
+
+def _require_one_group_tagged(tags) -> None:  # type: ignore[no-untyped-def]
+    """§14.13 A.1, before any fingerprint: the files' release-group tags name more
+    than one album (kgr, 2026-11-28: one album per input). Two releases of one
+    group are two editions of one album, and are left to the file match."""
+    groups: dict[str, list[str]] = {}
+    for t in tags:
+        if t.release_group_id:
+            groups.setdefault(t.release_group_id, []).append(t.path.name)
+    if len(groups) > 1:
+        _refuse_input(
+            "the input holds more than one album",
+            [
+                f"Release group {g}: {len(names)} file(s), e.g. {names[0]}."
+                for g, names in groups.items()
+            ]
+            + ["create archives one album; split the input and run it per album."],
+        )
+
+
+def _album_group(
+    groups: tuple[frozenset[str], ...], tagged: dict[str, int] | None = None
+) -> str | None:
+    """The release group holding the most files: the input's album (§14.13). A
+    tie goes to the group the files' own tags name (The Platinum Collection's
+    disc 1 is also all of The Best of David Bowie 1969/1974)."""
+    from collections import Counter
+
+    counts = Counter(g for mine in groups for g in mine)
+    tagged = tagged or {}
+    return (
+        max(counts, key=lambda g: (counts[g], tagged.get(g, 0), g)) if counts else None
+    )
+
+
+def _require_one_album_by_groups(evidence: InputEvidence) -> None:
+    """§14.13 A.3, before any MusicBrainz request: with every file's release
+    groups from AcoustID, the group holding the most files is the input's album.
+    When two or more files are on no release of it AND share a release group of
+    their own, a second album is in the input (kgr, 2026-11-28: abort). One file
+    alone is left to the file match (A.2): a single fingerprint can be wrong."""
+    from collections import Counter
+
+    top = _album_group(evidence.groups, evidence.tag_groups)
+    if top is None:
+        return
+    files = evidence.whole.files
+    outside = [p for p, mine in enumerate(evidence.groups) if mine and top not in mine]
+    if len(outside) < 2:
+        return
+    second_counts = Counter(g for p in outside for g in evidence.groups[p])
+    second, n2 = max(second_counts.items(), key=lambda kv: (kv[1], kv[0]))
+    if n2 < 2:
+        return
+    titles = evidence.group_titles or {}
+    inside = sum(1 for mine in evidence.groups if top in mine)
+    others = [files[p].name for p in outside if second in evidence.groups[p]]
+    _refuse_input(
+        "the input holds more than one album",
+        [
+            f"{inside} file(s) are on {titles.get(top) or top} ({top});"
+            f" {len(outside)} are not, and {n2} of those are on"
+            f" {titles.get(second) or second} ({second}), e.g. {others[0]}.",
+            "create archives one album; split the input and run it per album.",
+        ],
+    )
+
+
+def _other_album_files(
+    best: file_match.Classified,
+    folder: file_match.FolderEvidence,
+    releases: dict[str, list[acoustid_lookup.ReleaseHint]] | None,
+    album_group: str | None = None,
+) -> list[str]:
+    """§14.13 A.2: the files *best* leaves out whose recordings are on no release
+    of its release group: another album's, not a bonus track of another edition.
+    A file with no known recording cannot be judged and is not counted.
+
+    Judged only when *best* is the input's album (*album_group*, from every
+    file's groups): when the album's own release was not among the candidates,
+    the best of the rest would make the album's tracks look like another's."""
+    group = best.meta.mb_release_group_id
+    if not group or not best.excluded or group != album_group:
+        return []
+    out: list[str] = []
+    for f in folder.files:
+        if f.name not in best.excluded:
+            continue
+        recs = {r for r in (f.tag_recording, *f.fp_recordings) if r}
+        groups: set[str] = set()
+        for rec in recs:
+            hints = (releases or {}).get(rec)
+            if not hints:
+                hints = _browse_hints(rec)
+            groups.update(h.release_group for h in hints)
+        if groups and group not in groups:
+            out.append(f.name)
+    return out
+
+
 class InputEvidence(NamedTuple):
     """What ``create`` learns about every input file once, before batching: each
     file's AcoustID recordings (by path), AcoustID's status, the album-level tags,
@@ -2069,6 +2248,13 @@ class InputEvidence(NamedTuple):
     #: Each recording's releases, from the same AcoustID answers (§14.6): what
     #: step 3 gathers from instead of a MusicBrainz browse per recording.
     releases: dict[str, list[acoustid_lookup.ReleaseHint]] | None = None
+    #: Each file's release groups (by position in ``whole.files``): those of its
+    #: recordings in AcoustID's lists, and its own release-group tag (§14.13).
+    groups: tuple[frozenset[str], ...] = ()
+    #: Release-group titles AcoustID gave, for messages.
+    group_titles: dict[str, str] | None = None
+    #: How many files' own tags name each release group: breaks a tie.
+    tag_groups: dict[str, int] | None = None
 
 
 def _fingerprint_files(
@@ -2111,11 +2297,16 @@ def _file_track(
     tags,
     fps: dict[Path, list[tuple[str, str]]],
     duration_ms: int | None = None,
+    *,
+    root: Path | None = None,
 ) -> file_match.FileTrack:
     hits = fps.get(path, [])
+    # Relative to the input: in subfolders two discs' "01.flac" are two files
+    # (§14.13); the name is shown and recorded, never matched on.
+    name = path.relative_to(root).as_posix() if root else path.name
     return file_match.FileTrack(
         position=pos,
-        name=path.name,
+        name=name,
         title=tags.title,
         duration_ms=duration_ms,
         tag_recording=tags.recording_id,
@@ -2132,10 +2323,13 @@ def _input_evidence(files: list[Path]) -> InputEvidence:
     every file's tags, its length (from the source file, before any trim), and
     its AcoustID recordings. Identification runs on this, and the chosen
     release's media then decide the discs."""
+    import os
+
     from cdda2img import release_match as rm
     from cdda2img.metadata import files_order, read_file_tag_release, read_file_tracks
 
     tags, album = read_file_tracks(files)
+    _require_one_group_tagged(tags)
     order, known = files_order(tags)
     fps, releases, status = _fingerprint_files([files[i] for i in order])
     record = rm.ReleaseRecord(
@@ -2146,9 +2340,10 @@ def _input_evidence(files: list[Path]) -> InputEvidence:
         labels=tuple(v for v in (album.label,) if v),
         country=album.country,
     )
+    root = Path(os.path.commonpath([f.parent for f in files])) if files else None
     whole = file_match.FolderEvidence(
         tuple(
-            _file_track(p, files[i], tags[i], fps, tags[i].duration_ms)
+            _file_track(p, files[i], tags[i], fps, tags[i].duration_ms, root=root)
             for p, i in enumerate(order)
         ),
         record,
@@ -2158,7 +2353,32 @@ def _input_evidence(files: list[Path]) -> InputEvidence:
         artist=album.artist,
         order_known=known,
     )
-    return InputEvidence(fps, status, album.album, album.artist, whole, order, releases)
+    groups: list[frozenset[str]] = []
+    titles: dict[str, str] = {}
+    for i in order:
+        recs = {tags[i].recording_id, *(r for r, _t in fps.get(files[i], []))}
+        mine = {tags[i].release_group_id} if tags[i].release_group_id else set()
+        for rec in recs:
+            for h in releases.get(rec or "", []):
+                mine.add(h.release_group)
+                titles.setdefault(h.release_group, h.release_group_title)
+        mine.discard("")
+        groups.append(frozenset(mine))
+    return InputEvidence(
+        fps,
+        status,
+        album.album,
+        album.artist,
+        whole,
+        order,
+        releases,
+        tuple(groups),
+        titles,
+        {
+            g: sum(1 for t in tags if t.release_group_id == g)
+            for g in {t.release_group_id for t in tags if t.release_group_id}
+        },
+    )
 
 
 def _gather_tagged(
@@ -2564,12 +2784,33 @@ def _settle_files(
     incomplete: bool,
     interactive: bool,
     tui: bool,
+    releases: dict[str, list[acoustid_lookup.ReleaseHint]] | None = None,
+    album_group: str | None = None,
 ) -> FileIdentity:
-    """Choose among the ranked candidates (§14.4) and lay out the files for it."""
+    """Choose among the ranked candidates (§14.4) and lay out the files for it.
+
+    First, §14.13 A.2: when the best candidate leaves out files that belong to
+    another album, the input holds two albums, and the run aborts before any
+    choice is offered (a menu followed by an abort helps nobody)."""
     _note_contradicted(ranked, provenance)
     if not ranked.candidates:
         _record_nothing_found(ranked, provenance)
         return FileIdentity(None, order)
+    best = next((c for c in ranked.candidates if c.tier != "C"), None)
+    other = _other_album_files(best, folder, releases, album_group) if best else []
+    if best is not None and other:
+        provenance["file_match_other_album"] = ",".join(other)
+        raise RipAborted(
+            EXIT_FIX_INVOCATION,
+            "the input holds more than one album",
+            [
+                f"{len(other)} file(s) are on no release of "
+                f"{best.meta.album or 'the album'} ({best.meta.mb_release_group_id}),"
+                f" e.g. {other[0]}.",
+                "create archives one album; split the input and run it per album.",
+            ],
+            provenance,
+        )
     chosen, selection, group = _choose_file_release(
         ranked, folder, interactive=interactive, tui=tui
     )
@@ -2716,6 +2957,8 @@ def _identify_files(
         order,
         formats,
         provenance,
+        releases=evidence.releases,
+        album_group=_album_group(evidence.groups, evidence.tag_groups),
         incomplete=incomplete,
         interactive=interactive,
         tui=tui,

@@ -1846,7 +1846,7 @@ box's title, with the album it holds as the disc title. The same run named a con
 a path separator with "-". And `create`'s confidence line named its evidence `mb_disc_id`
 though no disc ID was looked up: it is `file_match` now.
 
-### 14.13 One album per input, and a release split into folders (PROPOSED, 2026-11-28)
+### 14.13 One album per input, and a release split into folders (BUILT, 2026-11-28; as built at the end)
 
 kgr's rulings: no batching or recursion across albums ("the code needed to prevent OOM
 and overflows with huge datasets is a project in itself"; beets is the template if it is
@@ -1903,3 +1903,33 @@ subdirectories are read, not processed separately.
 
 **Not proposed:** following directory symlinks with a visited set (more to get wrong,
 for no case kgr has); per-folder identification (that is batching across albums).
+
+**As built (2026-11-28), tested by kgr's two directories** (`Cupid and Psyche` flat with
+the Platinum's disc 1; the three Platinum discs in `Disc1`-`Disc3` with Cupid and Psyche
+as `Disc4`). Changes from the proposal:
+
+- **A.3 added, and it is what caught both**: with every file's release groups from
+  AcoustID (§14.6), the group holding the most files is the input's album (a tie goes
+  to the group the files' tags name: the Platinum's disc 1 is also all of *The Best of
+  David Bowie 1969/1974*); two or more files on no release of it that share a group of
+  their own are a second album, refused before any MusicBrainz request
+  (`_require_one_album_by_groups`). A.1 could not fire (the Scritti files carry no
+  MusicBrainz tags), and A.2 as proposed judged against whatever ranked best: the
+  Platinum release was never fetched (only some files name it, so step 1 did not
+  run, and the 25-fetch cap left it out of 117), so *Best of Bowie* ranked best and
+  ten Platinum tracks looked like another album's. One stray file is left to A.2.
+- **A.2 judges only the input's album**: when the best candidate is not that group it
+  judges nothing (`_other_album_files(album_group=)`).
+- **File cap 1200, not 999 audio files**: what is audio is decided by opening a file,
+  so the walk counts files unopened, with room for art, cue sheets and logs.
+- **A folder symlink aborts** rather than being skipped: a skipped disc folder would
+  leave the archive incomplete.
+- **File names are relative to the input** (`Disc4/01 - ….flac`) wherever they are
+  shown or recorded; two discs' `01.flac` are two files.
+
+Live: both test directories refused with exit 1 after AcoustID only, naming both albums;
+the flat *Platinum Collection* and the same 57 files in three folders identified
+de5a11c6 (unique, tier A, discs 20/18/19).
+
+**Open (audit):** a release only some files name (`file_tag_release=mixed`) is not
+fetched as a candidate, so it can fall outside the 25-fetch cap.

@@ -182,6 +182,7 @@ class FileTags:
     name_title: str | None = None  # the file name without its leading number
     discnumber: int | None = None  # the disc-number tag
     duration_ms: int | None = None  # the source file's length (before any trim)
+    release_group_id: str | None = None  # musicbrainz_releasegroupid
 
 
 @dataclass(frozen=True)
@@ -218,6 +219,11 @@ def _any_tag(audio, keys: tuple[str, ...]) -> str | None:
     return None
 
 
+def _mbid(value: str | None) -> str | None:
+    value = (value or "").strip().lower()
+    return value if _MBID_RE.match(value) else None
+
+
 def read_file_tracks(tracks: list[Path]) -> tuple[list[FileTags], AlbumTags]:
     """Every file's own tags, and the album-level tags they agree on.
 
@@ -248,6 +254,7 @@ def read_file_tracks(tracks: list[Path]) -> tuple[list[FileTags], AlbumTags]:
                 name_title=name_title,
                 discnumber=_disc_number(_first_tag(audio, "discnumber")),
                 duration_ms=round(length * 1000) if length else None,
+                release_group_id=_mbid(_first_tag(audio, "musicbrainz_releasegroupid")),
             )
         )
         for name, keys in _ALBUM_TAG_KEYS.items():

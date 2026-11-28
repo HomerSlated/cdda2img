@@ -928,3 +928,177 @@ def test_an_album_title_names_one_file(
     out = cli._resolve_output_path(None, album, "_disc1")
     assert out == Path(name) and out.parent == Path()
     assert cli._resolve_output_path(tmp_path, album, "_disc1") == tmp_path / name
+
+
+# ── one album per input, and a release in subfolders (§14.13, 2026-11-28) ─────────
+
+
+def _abort(exc: pytest.ExceptionInfo) -> cli.RipAborted:
+    assert isinstance(exc.value, cli.RipAborted)
+    return exc.value
+
+
+def _touch(path: Path) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(b"x")
+    return path
+
+
+def test_a_release_in_subfolders_is_read_whole(tmp_path: Path) -> None:
+    for d in ("Disc 1", "Disc 2"):
+        _touch(tmp_path / d / "01.flac")
+    _touch(tmp_path / "cover.jpg")
+    _touch(tmp_path / "Disc 1" / "Scans" / "back.jpg")  # two levels: allowed
+    _touch(tmp_path / ".hidden" / "x.flac")
+    _touch(tmp_path / "Disc 2" / ".DS_Store")
+    got = [p.relative_to(tmp_path).as_posix() for p in cli._input_files(tmp_path)]
+    assert got == [
+        "Disc 1/01.flac",
+        "Disc 1/Scans/back.jpg",
+        "Disc 2/01.flac",
+        "cover.jpg",
+    ]
+
+
+def test_folders_nested_too_deeply_abort(tmp_path: Path) -> None:
+    _touch(tmp_path / "a" / "b" / "c" / "01.flac")
+    with pytest.raises(cli.RipAborted) as exc:
+        cli._input_files(tmp_path)
+    assert _abort(exc).reason == "the input's folders are nested too deeply"
+    assert _abort(exc).code == cli.EXIT_FIX_INVOCATION
+
+
+def test_a_linked_folder_aborts_and_a_linked_file_is_read_once(tmp_path: Path) -> None:
+    real = _touch(tmp_path / "Disc 1" / "01.flac")
+    (tmp_path / "Disc 1" / "link.flac").symlink_to(real)
+    assert len(cli._input_files(tmp_path)) == 1  # the link is the same file
+    (tmp_path / "Disc 2").symlink_to(tmp_path / "Disc 1")
+    with pytest.raises(cli.RipAborted) as exc:
+        cli._input_files(tmp_path)
+    assert _abort(exc).reason == "the input holds a folder that is a symbolic link"
+
+
+@pytest.mark.parametrize(
+    ("cap", "make", "reason"),
+    [
+        (
+            "_INPUT_MAX_FILES",
+            lambda d: [_touch(d / f"{k}.flac") for k in range(4)],
+            "files",
+        ),
+        (
+            "_INPUT_MAX_DIRS",
+            lambda d: [(d / f"d{k}").mkdir() for k in range(4)],
+            "folders",
+        ),
+    ],
+)
+def test_an_input_past_a_cap_aborts_before_any_file_is_opened(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, cap, make, reason
+) -> None:
+    monkeypatch.setattr(cli, cap, 3)
+    make(tmp_path)
+    with pytest.raises(cli.RipAborted) as exc:
+        cli._input_files(tmp_path)
+    assert _abort(exc).reason == f"the input holds too many {reason} for one release"
+
+
+def test_two_release_groups_in_the_tags_abort_before_fingerprinting() -> None:
+    def tag(name: str, group: str | None) -> metadata.FileTags:
+        return metadata.FileTags(Path(name), None, None, None, release_group_id=group)
+
+    cli._require_one_group_tagged([tag("a", "g1"), tag("b", "g1"), tag("c", None)])
+    with pytest.raises(cli.RipAborted) as exc:
+        cli._require_one_group_tagged([tag("a", "g1"), tag("b", "g2")])
+    assert _abort(exc).reason == "the input holds more than one album"
+
+
+def _excluding(names: tuple[str, ...]) -> fm.Classified:
+    best = fm.classify(_folder(), _release())
+    assert best is not None
+    return replace(best, excluded=names)
+
+
+def test_a_left_out_file_of_another_album_is_found(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Cupid and Psyche beside The Platinum Collection: the Scritti files'
+    recordings are on no release of the Bowie group. A bonus track whose
+    recording is on another edition of the album is not counted (control)."""
+    folder = fm.FolderEvidence((
+        fm.FileTrack(0, "bowie.ogg", tag_recording=_rec(1)),
+        fm.FileTrack(1, "scritti.flac", fp_recordings=frozenset({"s"}), fp_best="s"),
+        fm.FileTrack(2, "bonus.flac", fp_recordings=frozenset({"b"}), fp_best="b"),
+        fm.FileTrack(3, "unknown.flac"),
+    ))
+    releases = {
+        "s": [acoustid_lookup.ReleaseHint("cp", "scritti-rg", "GB", 13, ("CD",))],
+        "b": [acoustid_lookup.ReleaseHint("dlx", RG, "GB", 25, ("CD",))],
+    }
+    monkeypatch.setattr(
+        "cdda2img.acoustid_lookup.releases_for_recording",
+        lambda r: pytest.fail(f"browsed {r}"),
+    )
+    best = _excluding(("scritti.flac", "bonus.flac", "unknown.flac"))
+    assert cli._other_album_files(best, folder, releases, RG) == ["scritti.flac"]
+    # Not the input's album: nothing is judged against it (the Best of Bowie
+    # case, 2026-11-28: Platinum tracks looked like another album's).
+    assert cli._other_album_files(best, folder, releases, "other-rg") == []
+
+
+def _evidence_with(groups: list[set[str]], titles: dict[str, str] | None = None):
+    files = tuple(fm.FileTrack(p, f"{p:02d}.flac") for p in range(len(groups)))
+    return cli.InputEvidence(
+        {}, "OK", None, None, fm.FolderEvidence(files), list(range(len(groups))),
+        {}, tuple(frozenset(g) for g in groups), titles or {},
+    )  # fmt: skip
+
+
+def test_two_albums_by_release_group_abort_before_any_request() -> None:
+    """Cupid and Psyche beside The Platinum Collection's disc 1, untagged
+    Scritti files: 20 on the Bowie group, 13 on no release of it and all on
+    Scritti's own."""
+    groups = [{"plat", "best"}] * 20 + [{"cupid"}] * 13
+    ev = _evidence_with(groups, {"plat": "The Platinum Collection", "cupid": "Cupid"})
+    with pytest.raises(cli.RipAborted) as exc:
+        cli._require_one_album_by_groups(ev)
+    said = " ".join(_abort(exc).details)
+    assert _abort(exc).reason == "the input holds more than one album"
+    assert "13 are not, and 13 of those are on Cupid (cupid)" in said
+
+
+def test_a_tie_goes_to_the_group_the_tags_name() -> None:
+    groups = (frozenset({"best", "plat"}),) * 20
+    assert cli._album_group(groups) == "plat"  # control: the ids decide alone
+    assert cli._album_group(groups, {"best": 20}) == "best"
+
+
+@pytest.mark.parametrize(
+    "groups",
+    [
+        [{"plat"}] * 20 + [{"cupid"}],  # one stray: left to the file match (A.2)
+        [{"plat"}] * 20 + [{"x"}, {"y"}],  # two strays with nothing in common
+        [{"plat"}] * 20 + [set(), set()],  # files nothing is known about
+    ],
+)
+def test_no_second_album_is_claimed_without_two_files_of_it(groups) -> None:
+    cli._require_one_album_by_groups(_evidence_with(groups))
+
+
+def test_another_album_aborts_before_any_choice(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    folder = _folder()
+    ranked = fm.rank(folder, [_release()])
+    monkeypatch.setattr(cli, "_other_album_files", lambda *a: ["scritti.flac"])
+    monkeypatch.setattr(
+        cli, "_choose_file_release", lambda *a, **k: pytest.fail("a choice was offered")
+    )
+    prov: dict[str, str] = {}
+    with pytest.raises(cli.RipAborted) as exc:
+        cli._settle_files(
+            ranked, folder, [0, 1, 2], {}, prov,
+            incomplete=False, interactive=True, tui=False,
+        )  # fmt: skip
+    assert _abort(exc).reason == "the input holds more than one album"
+    assert prov["file_match_other_album"] == "scritti.flac"
