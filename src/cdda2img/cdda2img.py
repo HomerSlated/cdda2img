@@ -3532,6 +3532,7 @@ def _finalize_import(
     # A disc made from a download is matched against the master's digital
     # releases, never its CDs (kgr, 2026-11-26).
     discogs_fmt = "File" if digital_media else "CD"
+    auto_original = _original_fields(disc)
     disc = run_metadata_menu(
         disc,
         source_pcm=pcm_file,
@@ -3552,6 +3553,7 @@ def _finalize_import(
         auto_apply=auto_apply,
         tui=tui,
         discogs_fmt=discogs_fmt,
+        auto_original=auto_original,
     )
     # After the settlement, which may pair, derive or drop the pressing: the
     # corroboration keys were taken against the one the ladder pinned.
@@ -5161,6 +5163,7 @@ def _settle_identity_after_menu(
     auto_apply: bool,
     tui: bool,
     discogs_fmt: str,
+    auto_original: tuple[bool, str | None, int | None] | None = None,
 ) -> RBIDisc:
     """Everything §12 and §13 of trust_model_design.md settle after the metadata
     menu, in order: the Discogs release (:func:`_discogs_after_menu`), then for a
@@ -5190,11 +5193,63 @@ def _settle_identity_after_menu(
             disc = _pair_after_pick(disc, provenance, candidates, tui=tui)
     _settle_discogs_master(disc)
     _require_discogs_release(provenance, archival=archival)
+    _rejudge_original_release(
+        disc, provenance, judged=mb_result.selected_release_id, before=auto_original
+    )
     if archival:
         gap = _year_gap(provenance, candidates)
         disc = _settle_release_year(disc, provenance, ask=reopen is not None, gap=gap)
         _require_identity_complete(disc, provenance, gap=gap, asked=reopen is not None)
     return disc
+
+
+def _original_fields(disc: RBIDisc) -> tuple[bool, str | None, int | None]:
+    return (
+        disc.original_release_found,
+        disc.original_release_title,
+        disc.original_release_year,
+    )
+
+
+def _rejudge_original_release(
+    disc: RBIDisc,
+    provenance: dict[str, str],
+    *,
+    judged: str | None,
+    before: tuple[bool, str | None, int | None] | None,
+) -> None:
+    """The original release was found before the menu, against the pressing the
+    ladder pinned. When the settled pressing is another one, judge it again
+    against that pressing, unless the user set it in the menu ([r]; the fields
+    then differ from *before*).
+
+    *No Jacket Required*, 2026-11-28: R3 refused MusicBrainz's answer against
+    the pinned 5302ea74 (its track lengths sum to 3045.3 s against the disc's
+    3050.5 s), the Discogs master supplied the year, and PROV said
+    ``original_release_rejected=durations`` of a pressing the container does not
+    claim; against the chosen 0a19729e (3050.46 s) R3 passes."""
+    from cdda2img.original_release import populate_original_release
+
+    if (
+        before is None
+        or not disc.mb_release_id
+        or disc.mb_release_id == judged
+        or _original_fields(disc) != before
+    ):
+        return
+    disc.original_release_found = False
+    disc.original_release_title = None
+    disc.original_release_year = None
+    for key in (
+        "original_release_rejected",
+        "original_release_source",
+        "original_release_corroborated",
+        "original_release_disagreement",
+    ):
+        provenance.pop(key, None)
+    populate_original_release(disc, provenance=provenance)
+    provenance["original_release_judged"] = disc.mb_release_id
+    _r11_corroborate_with_discogs_master(disc, provenance)
 
 
 def _candidate(candidates: list[DiscMeta], mbid: str | None) -> DiscMeta | None:

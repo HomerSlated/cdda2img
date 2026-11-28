@@ -781,3 +781,62 @@ def test_a_date_assigned_after_construction_is_written_as_a_year() -> None:
     prov: dict[str, str] = {}
     app._add_release_provenance(prov, disc)
     assert prov["release_date"] == "1992"
+
+
+# ---- the original release follows the settled pressing (2026-11-28) -----------------
+
+
+@pytest.fixture
+def rejudge(monkeypatch):
+    calls: list[str | None] = []
+
+    def populate(disc, verify_meta=None, *, provenance: dict, **_kw):
+        calls.append(disc.mb_release_id)
+        disc.original_release_found = True
+        disc.original_release_title = "No Jacket Required"
+        disc.original_release_year = 1985
+        provenance["original_release_source"] = "mb_release_group"
+
+    monkeypatch.setattr("cdda2img.original_release.populate_original_release", populate)
+    monkeypatch.setattr(app, "_r11_corroborate_with_discogs_master", lambda d, p: None)
+    return calls
+
+
+def _found_by_discogs(mbid: str) -> RBIDisc:
+    disc = _disc(mbid=mbid)
+    disc.original_release_found = True
+    disc.original_release_title = "No Jacket Required"
+    disc.original_release_year = 1985
+    return disc
+
+
+def test_another_pressing_settled_is_judged_again(rejudge) -> None:
+    """No Jacket Required: judged against the pin 5302ea74 (R3: durations), and
+    the user chose 0a19729e."""
+    disc = _found_by_discogs("0a19729e")
+    before = app._original_fields(disc)
+    prov = {
+        "original_release_rejected": "durations",
+        "original_release_source": "discogs_master",
+    }
+    app._rejudge_original_release(disc, prov, judged="5302ea74", before=before)
+    assert rejudge == ["0a19729e"]
+    assert prov["original_release_source"] == "mb_release_group"
+    assert "original_release_rejected" not in prov
+    assert prov["original_release_judged"] == "0a19729e"
+
+
+def test_the_same_pressing_or_a_user_s_original_is_left_alone(rejudge) -> None:
+    disc = _found_by_discogs("5302ea74")
+    before = app._original_fields(disc)
+    app._rejudge_original_release(disc, {}, judged="5302ea74", before=before)
+    disc = _found_by_discogs("0a19729e")
+    before = app._original_fields(disc)
+    disc.original_release_year = 1984  # [r] in the menu
+    app._rejudge_original_release(disc, {}, judged="5302ea74", before=before)
+    disc = _found_by_discogs("0a19729e")
+    disc.mb_release_id = None  # the release group only: no pressing to judge
+    app._rejudge_original_release(
+        disc, {}, judged="5302ea74", before=app._original_fields(disc)
+    )
+    assert rejudge == []
