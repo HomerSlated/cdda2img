@@ -403,6 +403,7 @@ class EditTrackScreen(Screen):
             shown = f" [{track.isrc}]" if track.isrc else ""
             raw = _prompt(f"  ISRC (12 chars, blank to clear){shown}: ").strip().upper()
             track.isrc = raw or None
+            track.isrc_burned_in = False  # the user's value, not the disc's
             return Stay()
         ctl.banner = "Unknown command."
         return Stay()

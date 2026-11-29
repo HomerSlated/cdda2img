@@ -316,6 +316,10 @@ class RBITocEntry:
     copy_permitted: bool = False  # Q CONTROL 0x2 (spec §6.1.10); False when uncaptured
     index_points: list[int] = field(default_factory=list)  # INDEX >= 02 offsets in
     # frames relative to the audio start (after pregap), ascending (spec §6.1.10)
+    # Runtime only, never written to the TOC: this ISRC was read from a pressed
+    # disc (kgr, 2026-11-29: kept verbatim, whatever a lookup says). PROV
+    # ``isrc_burned_in`` records it in the container.
+    isrc_burned_in: bool = False
 
     @property
     def start_seconds(self) -> float:

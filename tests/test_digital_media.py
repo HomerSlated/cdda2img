@@ -990,7 +990,6 @@ def test_the_tally_still_strips_for_the_merge_but_reports_its_release(
 
     winner = DiscMeta(album="Toca", mb_release_id=_TOCA, mb_release_group_id="rg")
     monkeypatch.setattr(mb_lookup, "_isrc_tally_winner", lambda _d: winner)
-    monkeypatch.setattr(mb_lookup, "_is_consistent", lambda *_a: True)
     r = mb_lookup.prepopulate_without_disc_id(
         RBIDisc(album="", artist=""), verbose=False
     )

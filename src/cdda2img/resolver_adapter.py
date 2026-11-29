@@ -91,7 +91,7 @@ from cdda2img.field_resolver import (
     disc_from_resolution,
     resolve,
 )
-from cdda2img.lookup_result import DiscMeta
+from cdda2img.lookup_result import DiscMeta, TrackMeta
 from cdda2img.rbi_format import RBIDisc
 from cdda2img.validators import validate_isrc
 
@@ -570,6 +570,26 @@ def apply_menu_selection(
     """
     trust_override = Trust.MANUAL if overwrite else None
     proposals = baseline_proposals(disc) + meta_to_proposals(
-        selected, Source.MENU, trust_override=trust_override
+        keep_disc_isrcs(selected, disc), Source.MENU, trust_override=trust_override
     )
     return disc_from_resolution(resolve(proposals), sanitize_base(disc))
+
+
+def keep_disc_isrcs(meta: DiscMeta, disc: RBIDisc) -> DiscMeta:
+    """*meta* without the ISRCs that must not replace the disc's (kgr,
+    2026-11-29): a track's ISRC stays when it was burned into a pressed disc
+    (``isrc_burned_in``), or when it is one of the ISRCs MusicBrainz holds for
+    the track's recording (the overwrite used to swap it for the first of them).
+    Dropping the meta's value lets the disc's win however the meta is applied."""
+    disc_tracks = {t.track_number: t for t in disc.tracks}
+
+    def keeps(mt: TrackMeta) -> bool:
+        entry = disc_tracks.get(mt.number) if mt.number is not None else None
+        if entry is None or not entry.isrc:
+            return False
+        return entry.isrc_burned_in or entry.isrc in (*mt.isrcs, mt.isrc)
+
+    if not any(keeps(mt) for mt in meta.tracks):
+        return meta
+    tracks = [replace(mt, isrc=None) if keeps(mt) else mt for mt in meta.tracks]
+    return replace(meta, tracks=tracks)

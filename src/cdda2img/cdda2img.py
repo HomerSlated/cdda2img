@@ -785,6 +785,15 @@ def _add_release_provenance(provenance: dict, disc: RBIDisc) -> None:  # noqa: C
         provenance["pre_emphasis"] = "YES" if disc.pre_emphasis else "NO"
 
 
+def _mark_burned_in_isrcs(disc: RBIDisc, media_kind: str) -> None:
+    """On a pressed disc every ISRC so far was voted from its own Q channel: mark
+    each, so it is kept verbatim through every lookup and pressing change (kgr,
+    2026-11-29: "always retain the burned-in ISRCs unconditionally, from pressed
+    discs only"). A CD-R's are not marked here."""
+    for track in disc.tracks:
+        track.isrc_burned_in = media_kind == "pressed" and bool(track.isrc)
+
+
 def _finalize_identifiers(provenance: dict, disc: RBIDisc) -> None:
     """Settle the MCN/barcode pair at finalisation, just before TOC generation.
 
@@ -804,6 +813,9 @@ def _finalize_identifiers(provenance: dict, disc: RBIDisc) -> None:
         provenance["barcode"] = disc.barcode
     if disc.catalog:
         provenance["mcn_source"] = "disc"
+    burned = [str(t.track_number) for t in disc.tracks if t.isrc and t.isrc_burned_in]
+    if burned:
+        provenance["isrc_burned_in"] = ",".join(burned)
 
 
 def _unique_path(stem: str, ext: str, parent: Path | None = None) -> Path:
@@ -3133,10 +3145,6 @@ def _emit_mb_provenance(
         from cdda2img.isrc_choice import note_in_provenance
 
         note_in_provenance(provenance, mb_result.meta.isrc_choice)
-    if mb_result.rejected_inconsistent:
-        # Unit G: record that N MB candidates were discarded for contradicting a
-        # gospel on-disc MCN/ISRC — preserves the *why* behind a blanked field.
-        provenance["mb_rejected_inconsistent"] = str(mb_result.rejected_inconsistent)
 
 
 # Widest map this report will draw, and the narrowest worth drawing at all.
@@ -8410,6 +8418,7 @@ def rip_image(  # noqa: C901
         # with the MB disc-ID lookup. The standalone call is gone; we just
         # capture the disc as-is and pass the LSN data through.
         disc = info.disc
+        _mark_burned_in_isrcs(disc, media.kind)
         cddb_id = int(compute_cddb_disc_id(info.track_lsns, info.disc_last_lsn), 16)
         # Track which LSNs fed the final verify_rip call — may change if paranoia fallback fires.
         final_track_lsns = info.track_lsns

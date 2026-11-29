@@ -18,7 +18,6 @@ from cdda2img.lookup_result import (
 from cdda2img.mb_lookup import (
     _disambiguate_by_isrcs,
     _find_disc_medium,
-    _is_consistent,
     _merge_into_disc,
     _overwrite_disc,
     _parse_release,
@@ -1184,7 +1183,6 @@ def test_prepopulate_multiple_matches_score_below_floor_no_merge():
     assert r.disc.album == "Disc Album"
     assert r.disc.artist == "Disc Artist"
     assert r.match_count == 2
-    assert r.rejected_inconsistent == 0
     assert r.isrc_disambiguated is False
 
 
@@ -1573,58 +1571,49 @@ def test_compute_disc_id_rejects_out_of_range_track_numbers():
 
 
 # ---------------------------------------------------------------------------
-# Unit G — consistency gate (_is_consistent)
+# The ISRC veto became a score (kgr, 2026-11-29)
 # ---------------------------------------------------------------------------
 
 
-def test_is_consistent_blank_overlap_passes_vacuously():
-    disc = _make_disc(tracks=[(1, 0, 18000)])  # no catalog, no track ISRC
-    assert _is_consistent(DiscMeta(barcode="0093624877721"), disc) is True
-
-
-def test_is_consistent_contradicting_mcn_not_rejected():
-    """The on-disc MCN is archival-only and never gates consistency (§1a): a
-    candidate whose barcode diverges from the MCN is NOT rejected on that basis.
-    Only the per-track ISRC (exact, same-namespace) can veto."""
-    disc = _make_disc(tracks=[(1, 0, 18000)])
-    disc.catalog = "093624877721"  # American Idiot original
-    assert _is_consistent(DiscMeta(barcode="0093624922315"), disc) is True  # reissue
-
-
-def test_is_consistent_contradicting_isrc_rejected():
-    disc = _make_disc(tracks=[(1, 0, 18000)])
-    disc.tracks[0].isrc = "USRHD0709703"
-    meta = DiscMeta(tracks=[TrackMeta(number=1, isrc="GBXXX1234567")])
-    assert _is_consistent(meta, disc) is False
-
-
-def test_is_consistent_matching_isrc_passes():
-    disc = _make_disc(tracks=[(1, 0, 18000)])
-    disc.tracks[0].isrc = "USRHD0709703"
-    meta = DiscMeta(tracks=[TrackMeta(number=1, isrc="USRHD0709703")])
-    assert _is_consistent(meta, disc) is True
-
-
-# ---------------------------------------------------------------------------
-# Unit G — prepopulate_from_mb consistency pre-filter
-# ---------------------------------------------------------------------------
-
-
-def test_prepopulate_single_match_contradicting_isrc_blanks():
+def test_a_single_match_whose_isrc_differs_is_kept_and_the_disc_isrc_stays():
+    """Until 2026-11-29 one disagreeing track discarded the release (Unit G), so
+    a disc whose exact ISRCs MusicBrainz lists nowhere lost every candidate."""
     disc = _make_disc(tracks=[(1, 0, 18000)])
     disc.tracks[0].isrc = "USRHD0709703"
     match = DiscMeta(
-        album="Wrong",
+        album="Right",
         release_date="1999",
         tracks=[TrackMeta(number=1, isrc="GBXXX1234567")],
     )
     with patch("cdda2img.mb_lookup.lookup_disc_id", return_value=[match]):
         r = prepopulate_from_mb(disc, verbose=False)
-    assert r.disc.album == "Test Album"  # unchanged — wrong record rejected
-    assert r.disc.release_date is None
-    assert r.match_count == 0
-    assert r.rejected_inconsistent == 1
-    assert r.meta is None
+    assert r.match_count == 1
+    assert r.meta is match
+    assert r.disc.release_date == "1999"
+    assert r.disc.tracks[0].isrc == "USRHD0709703"  # the disc's own stays
+
+
+def test_the_ladder_ranks_by_the_discs_own_isrcs():
+    disc = _make_disc(tracks=[(1, 0, 18000), (2, 18000, 18000)])
+    disc.tracks[0].isrc = "USRHD0709703"
+    disc.tracks[1].isrc = "USRHD0709704"
+
+    def rel(mbid: str, *isrcs: str) -> DiscMeta:
+        return DiscMeta(
+            mb_release_id=mbid,
+            release_date="1990",
+            tracks=[TrackMeta(number=n, isrc=c) for n, c in enumerate(isrcs, 1)],
+        )
+
+    one = rel("a-one", "USRHD0709703", "GBXXX0000002")
+    two = rel("z-two", "USRHD0709703", "USRHD0709704")
+    sel = _select_release_lexicographic([one, two], disc, [])
+    assert sel.winner is two  # mbid alone would have picked a-one
+    assert sel.via == "isrc"
+    # Control: without disc ISRCs the rung is silent and mbid decides.
+    for t in disc.tracks:
+        t.isrc = None
+    assert _select_release_lexicographic([one, two], disc, []).winner is one
 
 
 def test_prepopulate_single_match_contradicting_mcn_merges():
@@ -1638,7 +1627,6 @@ def test_prepopulate_single_match_contradicting_mcn_merges():
         r = prepopulate_from_mb(disc, verbose=False)
     assert r.disc.release_date == "2015"
     assert r.match_count == 1
-    assert r.rejected_inconsistent == 0
 
 
 def test_prepopulate_consistent_single_still_merges():
@@ -1654,7 +1642,6 @@ def test_prepopulate_consistent_single_still_merges():
         r = prepopulate_from_mb(disc, verbose=False)
     assert r.disc.release_date == "1983"
     assert r.match_count == 1
-    assert r.rejected_inconsistent == 0
 
 
 def test_prepopulate_multimatch_resolves_via_release_group_plurality():
@@ -1687,7 +1674,6 @@ def test_prepopulate_multimatch_resolves_via_release_group_plurality():
     )
     with patch("cdda2img.mb_lookup.lookup_disc_id", return_value=[s1, s2, bad]):
         r = prepopulate_from_mb(disc, verbose=False)
-    assert r.rejected_inconsistent == 0  # MCN no longer vetoes 'bad'
     assert r.match_count == 3  # all three consistent now; rg-x excluded at selection
     assert r.disc.release_date == "1983"  # pinned earliest survivor ('a')
     assert r.disc.mb_release_group_id == "rg-e"
@@ -1763,7 +1749,6 @@ def test_prepop_multimatch_barcode_plurality_excludes_blank_barcode_variant():
         return_value=[orig1, orig2, blank_variant],
     ):
         r = prepopulate_from_mb(disc, verbose=False)
-    assert r.rejected_inconsistent == 0  # blank barcode is not a contradiction
     assert r.match_count == 3  # all three survive the consistency gate
     assert r.disc.album == "American Idiot"  # plurality excluded the variant
     # The TOC-collision variant loses the plurality tier; among the two barcoded

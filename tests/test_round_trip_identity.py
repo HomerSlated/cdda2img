@@ -66,22 +66,20 @@ def test_every_isrc_of_the_recording_is_kept() -> None:
 
 def test_a_second_registration_of_the_recording_is_not_a_contradiction() -> None:
     disc = _disc("SEAYD7601020")  # what our ABBA RBI carries
-    assert mb_lookup._is_consistent(_release(), disc)
     assert mb_lookup._score_candidate_by_isrcs(_release(), disc) == 1
 
 
 def test_an_isrc_of_another_recording_still_contradicts() -> None:
-    """The control: Unit G still rejects a genuinely different record."""
+    """The control: a genuinely different record scores nothing."""
     disc = _disc("GBXXX1234567")
-    assert not mb_lookup._is_consistent(_release(), disc)
     assert mb_lookup._score_candidate_by_isrcs(_release(), disc) == 0
 
 
 def test_a_track_without_the_full_list_compares_its_one_isrc() -> None:
     """A TrackMeta built elsewhere (no ``isrcs``) behaves as before."""
     meta = DiscMeta(tracks=[TrackMeta(number=1, isrc="SEA017600030")])
-    assert mb_lookup._is_consistent(meta, _disc("SEA017600030"))
-    assert not mb_lookup._is_consistent(meta, _disc("SEAYD7601020"))
+    assert mb_lookup._score_candidate_by_isrcs(meta, _disc("SEA017600030")) == 1
+    assert mb_lookup._score_candidate_by_isrcs(meta, _disc("SEAYD7601020")) == 0
 
 
 # ---- the ladder's discogs_link rung -----------------------------------------------

@@ -1265,18 +1265,17 @@ def _merge_into_disc(meta: DiscMeta, disc: RBIDisc) -> RBIDisc:
             # fails (malformed input from a foreign-image parser), fall back
             # to the meta-side ISRC which was already validated at MB ingress.
             entry_isrc = validate_isrc(entry.isrc) if entry.isrc else None
+            # replace(), not a new entry: CONTROL flags, INDEX points and the
+            # burned-in mark are the disc's and must survive a merge.
             new_tracks.append(
-                RBITocEntry(
-                    track_number=entry.track_number,
+                replace(
+                    entry,
                     title=entry.title if entry.title else (mt.title or entry.title),
                     performer=(
                         entry.performer
                         if entry.performer and entry.performer != _unknown
                         else (mt.performer or entry.performer)
                     ),
-                    start_frame=entry.start_frame,
-                    duration_frames=entry.duration_frames,
-                    pregap_frames=entry.pregap_frames,
                     isrc=entry_isrc or mt.isrc,
                 )
             )
@@ -1333,15 +1332,17 @@ def _overwrite_disc(meta: DiscMeta, disc: RBIDisc) -> RBIDisc:
             # R13: validate the raw-side ISRC; mt.isrc was already validated
             # at MB ingress.
             entry_isrc = validate_isrc(entry.isrc) if entry.isrc else None
+            # The disc's ISRC stays when it is burned in, or one MusicBrainz holds
+            # for the recording (kgr, 2026-11-29; resolver_adapter.keep_disc_isrcs).
+            keep = entry_isrc and (
+                entry.isrc_burned_in or entry_isrc in (*mt.isrcs, mt.isrc)
+            )
             new_tracks.append(
-                RBITocEntry(
-                    track_number=entry.track_number,
+                replace(
+                    entry,
                     title=mt.title or entry.title,
                     performer=mt.performer or entry.performer,
-                    start_frame=entry.start_frame,
-                    duration_frames=entry.duration_frames,
-                    pregap_frames=entry.pregap_frames,
-                    isrc=mt.isrc or entry_isrc,
+                    isrc=entry_isrc if keep else (mt.isrc or entry_isrc),
                 )
             )
         else:
@@ -1588,40 +1589,6 @@ def _plurality_release_group_by_barcode(matches: list[DiscMeta]) -> str | None:
     return next(iter(winning_rgs)) if len(winning_rgs) == 1 else None
 
 
-def _is_consistent(meta: DiscMeta, disc: RBIDisc) -> bool:
-    """True unless *meta* contradicts the disc's per-track ISRCs.
-
-    The disc's per-track ISRCs are loaded before MB is consulted; a candidate that
-    disagrees with one is the *wrong record* (Unit G): reject it wholesale rather
-    than merge a contradiction. Free text (album/artist/titles) is never gated
-    here — only the objective per-track ISRC.
-
-    The on-disc MCN is **not** gated here. It and the service-stored barcode are
-    different identifiers in different namespaces, and the MCN is archival-only —
-    never used for disambiguation (see ``docs/reference/identifier_trust_model.md``
-    §1a). A cross-namespace MCN/barcode comparison must therefore never veto a
-    candidate; the per-track ISRC veto is exact and same-namespace, so it stays.
-
-      * per-track ISRC — matched by track number; inconsistent when the disc's
-        ISRC is none of the ISRCs MusicBrainz holds for that track's recording
-        (exact: ISRC is a fixed 12-char ISO-3901 code). Every one of them, not
-        just the first: a recording is often registered more than once, and a
-        disc carrying the second (ABBA *Gold* burned from our own RBI) is not a
-        different record.
-
-    Blank on either side is no evidence, never a contradiction. A candidate with
-    no overlapping non-blank ISRC passes vacuously (consistent until proven wrong).
-    """
-    disc_isrcs = {t.track_number: t.isrc for t in disc.tracks if t.isrc}
-    if disc_isrcs:
-        meta_isrcs = _meta_isrc_sets(meta)
-        for tn, isrc in disc_isrcs.items():
-            codes = meta_isrcs.get(tn)
-            if codes and isrc not in codes:
-                return False
-    return True
-
-
 def _resolve_multimatch(
     matches: list[DiscMeta], disc: RBIDisc
 ) -> tuple[DiscMeta | None, str]:
@@ -1654,13 +1621,9 @@ class MBPrepopResult(NamedTuple):
     # is acceptable for releases that lack one (defensive); R1 will simply not
     # match such entries. Order follows MB's match order.
     barcode_hints: list[tuple[str, str]]
-    # Usable matches: MB matches that survived the Unit-G consistency filter
-    # (0 = disc-ID unknown to MB *or* every candidate contradicted a gospel
-    # on-disc id). See ``rejected_inconsistent`` to tell those two apart.
+    # Disc-ID matches (0 = the disc ID is unknown to MusicBrainz). Since
+    # 2026-11-29 none is discarded for its ISRCs, so this is every match.
     match_count: int
-    # Unit G: count of MB matches discarded for contradicting a non-blank
-    # on-disc MCN / per-track ISRC. Surfaced in PROV as ``mb_rejected_inconsistent``.
-    rejected_inconsistent: int = 0
     # R1: True iff len(matches) > 1 and ISRC scoring picked a strict winner
     # that was then auto-merged. Surfaces as PROV ``multi_match_isrc_disambiguated``.
     isrc_disambiguated: bool = False
@@ -1721,14 +1684,12 @@ class MBPrepopResult(NamedTuple):
 def _prepop_zero_match(
     disc: RBIDisc, hints: list[tuple[str, str]], *, verbose: bool
 ) -> MBPrepopResult:
-    """R4: disc-ID unknown to MB → ISRC-tally fallback, gated by consistency.
-
-    The tally winner's ISRC half agrees with the disc by construction, but a
-    contradicting on-disc MCN must still reject it (advisor #1).
-    """
+    """R4: disc-ID unknown to MB → ISRC-tally fallback. The winner is the release
+    most of the disc's ISRCs belong to; a track whose ISRC it lacks does not
+    reject it (kgr, 2026-11-29: the consistency veto became a score)."""
     tallied = _isrc_tally_winner(disc)
     winner = strip_pressing_mbid(tallied) if tallied is not None else None
-    if winner is not None and _is_consistent(winner, disc):
+    if winner is not None:
         updated = _merge_into_disc(winner, disc)
         if verbose:
             date_str = f"  ({winner.release_date})" if winner.release_date else ""
@@ -1867,6 +1828,10 @@ def _select_release_lexicographic(
                                   about the disc, so it ranks first (kgr,
                                   2026-11-28, reversing §1a for this use). A
                                   difference never counts against a release.
+      (i) ``isrc``              — how many of the disc's own ISRCs the release's
+                                  recordings hold (kgr, 2026-11-29: the
+                                  consistency veto became this score). A track
+                                  whose ISRC a release lacks costs it nothing.
       (0) ``barcode_plurality`` — the most common normalised barcode wins
       (1) ``preferred_country`` — user config ranking (priority, NOT a filter)
       (2) ``date``              — earliest ``release_date``, a year since
@@ -1911,21 +1876,23 @@ def _select_release_lexicographic(
 
     pref = [code.upper() for code in preferred_country]
 
-    def _key(c: DiscMeta, k_link: int = 0) -> tuple[int, int, int, str, int, str]:
+    def _key(c: DiscMeta, k_link: int = 0) -> tuple[int, int, int, int, str, int, str]:
         # Evidence first: the burned-in MCN's likeness to this release's barcode
         # or catalogue number (kgr, 2026-11-28). No MCN scores alike everywhere.
         k_mcn = -mcn_similarity(disc.catalog, c.barcode, c.catalog_number)
+        # Then the disc's own ISRCs the release holds (kgr, 2026-11-29).
+        k_isrc = -_score_candidate_by_isrcs(c, disc)
         nb = _norm(c.barcode)
         k_plur = -(counts[nb] if nb else 0)  # more common -> smaller -> first
         country = (c.country or "").upper()
         k_country = pref.index(country) if country in pref else len(pref)
         k_date = c.release_date or "9999"  # missing date sorts last
         k_mbid = c.mb_release_id or "~"  # '~' (0x7e) sorts after digits/letters
-        return (k_mcn, k_plur, k_country, k_date, k_link, k_mbid)
+        return (k_mcn, k_isrc, k_plur, k_country, k_date, k_link, k_mbid)
 
     keys = [_key(c) for c in candidates]
     if has_discogs_link is not None:
-        for i in _still_tied(keys, 4):
+        for i in _still_tied(keys, 5):
             rid = candidates[i].mb_release_id
             linked = bool(rid) and has_discogs_link(rid)  # type: ignore[arg-type]
             keys[i] = _key(candidates[i], 0 if linked else 1)
@@ -1944,6 +1911,7 @@ def _select_release_lexicographic(
     # `tied_after` below is the honest account.
     via_names = (
         "mcn",
+        "isrc",
         "barcode_plurality",
         "preferred_country",
         "date",
@@ -1986,7 +1954,6 @@ def _prepop_multimatch(
     matches: list[DiscMeta],
     disc: RBIDisc,
     hints: list[tuple[str, str]],
-    rejected: int,
     *,
     verbose: bool,
     preferred_country: list[str],
@@ -2007,7 +1974,6 @@ def _prepop_multimatch(
             updated,
             hints,
             len(matches),
-            rejected_inconsistent=rejected,
             isrc_disambiguated=(method == "isrc"),
             mb_candidate_album=winner.album,
             mb_candidate_artist=winner.artist,
@@ -2068,7 +2034,6 @@ def _prepop_multimatch(
                 disc,
                 hints,
                 len(matches),
-                rejected_inconsistent=rejected,
                 isrc_disambiguated=False,
                 mb_candidate_album=winner.album,
                 mb_candidate_artist=winner.artist,
@@ -2078,7 +2043,7 @@ def _prepop_multimatch(
                 menu_candidates=sel.menu_candidates,
             )
     log.debug("MB disc ID returned %d matches; no plurality RG", len(matches))
-    return MBPrepopResult(disc, hints, len(matches), rejected_inconsistent=rejected)
+    return MBPrepopResult(disc, hints, len(matches))
 
 
 def prepopulate_without_disc_id(
@@ -2152,23 +2117,15 @@ def _prepopulate_from_mb(
             exc,
         )
         return MBPrepopResult(disc, [], 0, lookup_error=exc.reason)
-    # Unit G: a candidate that contradicts a non-blank on-disc MCN / per-track
-    # ISRC is the wrong record — drop it before any resolution runs. The disc's
-    # objective ids are gospel; rejecting the whole record (rather than merging a
-    # contradiction) is the "prefer no-answer over wrong-answer" principle.
-    matches = [m for m in raw_matches if _is_consistent(m, disc)]
-    rejected = len(raw_matches) - len(matches)
-    if rejected:
-        log.debug(
-            "MB disc ID: dropped %d/%d match(es) inconsistent with on-disc MCN/ISRC",
-            rejected,
-            len(raw_matches),
-        )
+    # No candidate is dropped for its ISRCs (kgr, 2026-11-29): a disc's own ISRCs
+    # agreeing with a release raise it in the ladder (the ``isrc`` rung, and R1),
+    # and a release without them is still a candidate. Until then (Unit G) one
+    # disagreeing track discarded a release, so a disc whose exact ISRCs no
+    # MusicBrainz release lists lost every candidate.
+    matches = raw_matches
     # R16: tag each hint with its source MBID. Preserve match order while
     # deduplicating exact (mbid, barcode) pairs — different releases with the
     # same barcode keep separate entries so future lookups can disambiguate.
-    # Hints come from the *consistent* set only: a rejected record's barcode
-    # contradicts the disc and must not seed the downstream canonical-MCN pick.
     hints: list[tuple[str, str]] = list(
         dict.fromkeys((m.mb_release_id or "", m.barcode) for m in matches if m.barcode)
     )
@@ -2176,20 +2133,11 @@ def _prepopulate_from_mb(
         log.debug("MB barcode hints from %d match(es): %s", len(matches), hints)
     if not raw_matches:
         return _prepop_zero_match(disc, hints, verbose=verbose)
-    if not matches:
-        # MB knew the disc-ID but every candidate contradicts a gospel on-disc
-        # id → leave the fields blank for AcoustID / the manual menu to fill.
-        # (This also closes the old single-match no-cross-check gap.) We do NOT
-        # fall through to the R4 tally here: the disc-ID lookup already spoke.
-        return MBPrepopResult(
-            disc, hints, 0, rejected_inconsistent=rejected, isrc_disambiguated=False
-        )
     if len(matches) > 1:
         return _prepop_multimatch(
             matches,
             disc,
             hints,
-            rejected,
             verbose=verbose,
             preferred_country=preferred_country or [],
         )
@@ -2202,7 +2150,6 @@ def _prepopulate_from_mb(
         updated,
         hints,
         len(matches),
-        rejected_inconsistent=rejected,
         isrc_disambiguated=False,
         mb_candidate_album=meta.album,
         mb_candidate_artist=meta.artist,

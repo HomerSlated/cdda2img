@@ -629,6 +629,7 @@ merge it narrows to `subset = mcn_hits-or-all` then to the **plurality release-g
 (`mb_lookup.py:1240-1247`). That narrowing is **TOC-collision protection** — a disc-ID can match
 different *albums* (the `_albums_match` "Eliminator" / "Afterburner / Eliminator" case), and on an
 MCN/ISRC-less disc the `_is_consistent` gate passes a minority wrong-album candidate vacuously.
+(2026-11-29: the `_is_consistent` gate is deleted, its ISRC half now the ladder's `isrc` rung, so this narrowing is the only collision protection left.)
 Scoring all `matches` would let key (3)/(4) pin that wrong-album collision (distinct barcodes ⇒ no
 plurality ⇒ falls to earliest-date/lowest-MBID, which the collision can win). The AcoustID gate is
 too coarse to backstop an *album-level* error (it only suppresses `--auto`; interactive still
