@@ -2752,6 +2752,8 @@ _C2_BYTES = 294
 
 #: Raw P-W subchannel bytes per sector.
 _SUB_BYTES = 96
+#: Drive-formatted Q subchannel bytes per sector (``Sub.Q``).
+_SUB_Q_BYTES = 16
 
 #: Sector width with C2 pointers *and* raw subchannel. The span read asks for
 #: both: C2 locates damage, and the Q lane is an independent position witness for
@@ -3559,11 +3561,30 @@ class SubchannelReader:
         self._dev = dev
         self._readable = readable
         self.sectors_read = 0
+        #: The last read's engine work per stage (``ReadStats.cmds``, zeros
+        #: dropped; ``None`` on an engine without effort stats): what shows
+        #: whether the engine re-read anything on its own.
+        self.last_cmds: dict[str, int] | None = None
+        #: The speed the drive reported adopting for the last read.
+        self.last_speed_x: int | None = None
 
-    def read(self, lba: int, count: int) -> bytes:
-        """``count`` sectors of raw subchannel from *lba*, 96 bytes each."""
+    def read(
+        self,
+        lba: int,
+        count: int,
+        *,
+        formatted_q: bool = False,
+        speed_x: int | None = None,
+    ) -> bytes:
+        """``count`` sectors of raw subchannel from *lba*, 96 bytes each; with
+        *formatted_q*, the drive-formatted Q instead, 16 bytes each (MMC-5 Table
+        368: Q in bytes 0-9, an OPTIONAL CRC in 10-11 a drive may leave zero).
+        *speed_x* sets this read's speed and is not restored, as for every read
+        here. No re-read option is set, so the engine re-reads only through the
+        raw-sub Q-position rescue, which ``last_cmds`` shows."""
         module = self._module
         out = bytearray()
+        width = _SUB_Q_BYTES if formatted_q else _SUB_BYTES
 
         def sink(chunk: Any) -> None:
             for i in range(chunk.nsec):
@@ -3578,14 +3599,21 @@ class SubchannelReader:
                     sink=sink,
                     copy=False,
                     c2=module.C2.NONE,
-                    sub=module.Sub.RAW,
+                    sub=module.Sub.Q if formatted_q else module.Sub.RAW,
+                    speed_x=speed_x or 0,
                     **_readable_kw(module, self._readable),
                     **cancel,
                 )
 
         result = _call(module, "subchannel read", run)
         _log_read_caveats(result.stats, "subchannel read", module)
-        if len(out) != count * _SUB_BYTES:
+        self.last_cmds = (
+            _effort_table(result.stats.cmds, module.Stage)
+            if _has_feature(module, _FEATURE_EFFORT_STATS)
+            else None
+        )
+        self.last_speed_x = _speed_x_or_none(module, result.stats)
+        if len(out) != count * width:
             msg = (
                 f"subchannel read from lba {lba} delivered {len(out)} bytes for "
                 f"{count} sectors; refusing a short or misframed read"
