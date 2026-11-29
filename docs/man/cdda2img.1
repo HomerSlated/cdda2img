@@ -549,6 +549,21 @@ No ReplayGain block is written.
 Make discs of your own from the files, laid out by
 .BR \-\-strategy ,
 rather than archiving a release.
+Each batch is then checked against MusicBrainz: a batch that is exactly one
+disc of a release (every track of it, nothing else, in the same order) is
+archived as that disc, through the same choice of pressing as any release.
+The batches that match none are your compilation: you are asked once for its
+name and artist (default: what the files' tags agree on, and
+.B Various Artists
+when they do not), and its tracks keep their files' own titles and artists.
+A compilation claims no release, so the metadata menu offers nothing that
+would apply one.
+Under
+.B \-\-auto
+a compilation cannot be named: its discs are not written, the matched ones
+are, and
+.B create
+exits with status 3.
 .TP
 .BI \-\-strategy " {fcfs|aatc|best|meta}"
 Disc batching strategy for a compilation (default:

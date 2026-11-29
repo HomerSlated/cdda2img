@@ -193,6 +193,7 @@ class FileTags:
     discnumber: int | None = None  # the disc-number tag
     duration_ms: int | None = None  # the source file's length (before any trim)
     release_group_id: str | None = None  # musicbrainz_releasegroupid
+    artist: str | None = None  # the track's artist tag (a compilation's performer)
 
 
 @dataclass(frozen=True)
@@ -265,6 +266,7 @@ def read_file_tracks(tracks: list[Path]) -> tuple[list[FileTags], AlbumTags]:
                 discnumber=_disc_number(_first_tag(audio, "discnumber")),
                 duration_ms=round(length * 1000) if length else None,
                 release_group_id=_mbid(_first_tag(audio, "musicbrainz_releasegroupid")),
+                artist=_first_tag(audio, "artist"),
             )
         )
         for name, keys in _ALBUM_TAG_KEYS.items():

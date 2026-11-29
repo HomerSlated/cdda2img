@@ -386,7 +386,7 @@ def test_the_score_is_stored_after_the_menu_on_every_path():
         )
         checked.append(node.name)
 
-    assert sorted(checked) == ["_finalize_import", "create_image"], (
+    assert sorted(checked) == ["_create_one_disc", "_finalize_import"], (
         f"expected both pipelines to be covered, saw {sorted(checked)}"
     )
 
@@ -459,7 +459,9 @@ def test_the_metadata_lines_start_in_the_rip_headers_column(capsys) -> None:
 
     header = _fmt_kv("Container", "X")
     indent = " " * (len(header) - len(header.lstrip()))
-    src = inspect.getsource(app._finalize_import) + inspect.getsource(app.create_image)
+    src = inspect.getsource(app._finalize_import) + inspect.getsource(
+        app._create_one_disc
+    )
     for text in ('"{indent}Metadata: {{', '"{indent}Metadata auto-confirmed'):
         assert text.format(indent=indent) in src.replace('f"', '"')
     app._store_match_distance(

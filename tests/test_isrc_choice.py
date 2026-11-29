@@ -207,7 +207,7 @@ def test_create_and_stage_7_record_the_choice() -> None:
 
     from cdda2img import cdda2img as app
 
-    create = inspect.getsource(app.create_image)
+    create = inspect.getsource(app._create_one_disc)
     assert "_note_create_isrc_choice(provenance, tag_meta)" in create
     lookups = inspect.getsource(app._run_metadata_lookups)
     assert "note_unless_set(provenance, stage7_meta.isrc_choice)" in lookups

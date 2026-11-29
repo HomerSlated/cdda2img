@@ -296,7 +296,7 @@ def test_create_batches_by_the_release_s_discs(
         raise Stop
 
     monkeypatch.setattr(cli, "get_audio_duration_minutes", lambda f: 4.0)
-    monkeypatch.setattr(cli, "_input_evidence", lambda f: _evidence("A", "B"))
+    monkeypatch.setattr(cli, "_input_evidence", lambda f, **_k: _evidence("A", "B"))
     monkeypatch.setattr(cli, "_identify_files", lambda *a, **k: ident)
     monkeypatch.setattr(cli, "_check_batch_limits", limits)
     with pytest.raises(Stop):

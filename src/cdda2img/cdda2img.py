@@ -930,93 +930,141 @@ def create_image(
     # Identify the WHOLE input first, then batch (kgr, 2026-11-28, option 2): the
     # chosen release's media are the discs. Nothing is asked up front; the album
     # is deduced, and asked for at the end only when that fails.
-    evidence = _input_evidence(audio)
-    _require_one_album_by_groups(evidence)
+    # A compilation spans albums by nature: §14.13's one-album checks are for an
+    # archive (kgr, 2026-11-29).
+    evidence = _input_evidence(audio, one_album=not compilation)
+    if not compilation:
+        _require_one_album_by_groups(evidence)
     shared: dict[str, str] = {
         "input_layout": "flat" if folders == 1 else f"folders:{folders}"
     }
-    ident = _identify_files(
-        audio,
-        shared,
-        evidence=evidence,
-        interactive=_interactive(auto),
-        tui=tui,
-        preferred_country=preferred_country,
-        compilation=compilation,
-    )
-    batches, disc_metas, shared["disc_layout"] = _create_batches(
-        audio, ident, strategy, capacity
-    )
-    _check_batch_limits(batches, capacity_minutes=capacity)
-    disc_total = len(batches)
+    if compilation:
+        plans, skipped = _compilation_plans(
+            audio,
+            evidence,
+            strategy,
+            capacity,
+            shared,
+            interactive=_interactive(auto),
+            tui=tui,
+            preferred_country=preferred_country,
+        )
+    else:
+        ident = _identify_files(
+            audio,
+            shared,
+            evidence=evidence,
+            interactive=_interactive(auto),
+            tui=tui,
+            preferred_country=preferred_country,
+        )
+        plans, skipped = _release_plans(audio, ident, strategy, capacity, shared), []
 
     temp_base = resolve_temp_dir()
+    for plan in plans:
+        _create_one_disc(
+            plan,
+            input_dir=input_dir,
+            temp_base=temp_base,
+            silence_mode=silence_mode,
+            silence_threshold=silence_threshold,
+            loudness=loudness,
+            low_dr_threshold=low_dr_threshold,
+            tui=tui,
+            auto=auto,
+            duplicate_policy=duplicate_policy,
+            network_preflight=network_preflight,
+            output=output,
+        )
+    if skipped:
+        raise _compilation_not_named(skipped, shared)
 
-    for disc_num, batch in enumerate(batches, start=1):
-        print(f"\nDisc {disc_num}/{disc_total}: {len(batch)} tracks")
-        temp = TempFiles(temp_base)
-        try:
-            source_wavs: list[Path] = []
 
-            for i, track in enumerate(batch, start=1):
-                print(f"  Transcoding   {i:2}: {track.stem}")
-                trans = temp.temp_track(i, "_trans.wav")
-                transcode_audio(track, trans)
+def _create_one_disc(
+    plan: DiscPlan,
+    *,
+    input_dir: Path,
+    temp_base: Path,
+    silence_mode: str,
+    silence_threshold: int,
+    loudness: str,
+    low_dr_threshold: float,
+    tui: bool,
+    auto: bool,
+    duplicate_policy: str | None,
+    network_preflight: str | None,
+    output: Path | None,
+) -> None:
+    """Build and write one ``create`` disc from its plan: transcode, lay out,
+    the metadata menu, loudness, the container, the catalogue."""
+    batch = plan.batch
+    print(f"\nDisc {plan.number}/{plan.total}: {len(batch)} tracks")
+    temp = TempFiles(temp_base)
+    try:
+        source_wavs: list[Path] = []
 
-                if silence_mode == "trim":
-                    print(f"  Trimming      {i:2}: {track.stem}")
-                    trim = temp.temp_track(i, "_trim.wav")
-                    trim_silence_cd_da(
-                        str(trans),
-                        str(trim),
-                        SILENCE_PAD_DUR,
-                        threshold_db=silence_threshold,
-                    )
-                    source_wavs.append(trim)
-                else:
-                    print(f"  Skipping silence trim (--silence notrim): {track.stem}")
-                    source_wavs.append(trans)
+        for i, track in enumerate(batch, start=1):
+            print(f"  Transcoding   {i:2}: {track.stem}")
+            trans = temp.temp_track(i, "_trans.wav")
+            transcode_audio(track, trans)
 
-            provenance: dict[str, str] = {
-                "mode": "create",
-                "source": str(input_dir.resolve()),
-                "ripper": "file",
-                "lookup_status_mb": "disabled",
-                "lookup_status_cddb": "disabled",
-                "lookup_status_discogs": "disabled",
-            }
-            if network_preflight is not None:
-                provenance["network_preflight"] = network_preflight
-            provenance.update(shared)  # the whole input's identification
-            tag_meta = disc_metas[disc_num - 1]
-            discogs_fmt = ident.discogs_fmt
-
-            disc = _build_create_disc(
-                batch,
-                source_wavs,
-                temp,
-                tag_meta,
-                RBIDisc(
-                    album=ident.album or "",
-                    artist=ident.artist or "",
-                    disc_number=disc_num,
-                    disc_total=disc_total,
-                ),
-                group_only=ident.group_only,
-            )
-            # Every ISRC a created disc carries is a chosen one (isrc_choice).
-            _note_create_isrc_choice(provenance, tag_meta)
-            # Every track was fingerprinted by the file match; its verdict on the
-            # chosen release is AcoustID's corroboration (match_distance reads it).
-            if ident.fingerprint in ("match", "contradict"):
-                provenance["acoustid_corroborates"] = (
-                    "YES" if ident.fingerprint == "match" else "NO"
+            if silence_mode == "trim":
+                print(f"  Trimming      {i:2}: {track.stem}")
+                trim = temp.temp_track(i, "_trim.wav")
+                trim_silence_cd_da(
+                    str(trans),
+                    str(trim),
+                    SILENCE_PAD_DUR,
+                    threshold_db=silence_threshold,
                 )
+                source_wavs.append(trim)
+            else:
+                print(f"  Skipping silence trim (--silence notrim): {track.stem}")
+                source_wavs.append(trans)
 
-            # Identify the original release before the menu so the user
-            # sees "Original: <title> (<year>)" in the initial summary.
-            from cdda2img.original_release import populate_original_release
+        provenance: dict[str, str] = {
+            "mode": "create",
+            "source": str(input_dir.resolve()),
+            "ripper": "file",
+            "lookup_status_mb": "disabled",
+            "lookup_status_cddb": "disabled",
+            "lookup_status_discogs": "disabled",
+        }
+        if network_preflight is not None:
+            provenance["network_preflight"] = network_preflight
+        provenance.update(plan.provenance)  # this disc's identification
+        tag_meta = plan.meta
+        discogs_fmt = plan.ident.discogs_fmt
 
+        disc = _build_create_disc(
+            batch,
+            source_wavs,
+            temp,
+            tag_meta,
+            RBIDisc(
+                album=plan.ident.album or "",
+                artist=plan.ident.artist or "",
+                disc_number=plan.number,
+                disc_total=plan.total,
+            ),
+            group_only=plan.ident.group_only,
+        )
+        if plan.compilation:
+            _compilation_tracks(disc, batch)
+        # Every ISRC a created disc carries is a chosen one (isrc_choice).
+        _note_create_isrc_choice(provenance, tag_meta)
+        # Every track was fingerprinted by the file match; its verdict on the
+        # chosen release is AcoustID's corroboration (match_distance reads it).
+        if plan.ident.fingerprint in ("match", "contradict"):
+            provenance["acoustid_corroborates"] = (
+                "YES" if plan.ident.fingerprint == "match" else "NO"
+            )
+
+        # Identify the original release before the menu so the user
+        # sees "Original: <title> (<year>)" in the initial summary.
+        from cdda2img.original_release import populate_original_release
+
+        if not plan.compilation:  # a compilation has no original release
             populate_original_release(
                 disc,
                 verify_meta=tag_meta,
@@ -1024,102 +1072,103 @@ def create_image(
                 runtimes_judged=tag_meta is not None,
             )
 
-            import sys
+        import sys
 
-            from cdda2img.album_art import (
-                cover_from_file_tags,
-                render_cover,
-                to_album_art,
+        from cdda2img.album_art import (
+            cover_from_file_tags,
+            render_cover,
+            to_album_art,
+        )
+
+        _art_raw = cover_from_file_tags(batch[0]) if batch else None
+        if _art_raw is not None and sys.stdin.isatty():
+            render_cover(_art_raw)
+        provenance["lookup_status_art"] = _r12_status(
+            attempted=True, has_data=_art_raw is not None, errored=False
+        )
+
+        from cdda2img.match_distance import build_match_distance
+        from cdda2img.metadata_menu import run_metadata_menu
+
+        # N6: printed hint only — the stored keys are written after the menu,
+        # exactly as on the import/rip path. See `_finalize_import`.
+        match_dist = build_match_distance(disc, provenance)
+        # Menu shown unless --auto; confidence is informational (see
+        # _finalize_import for the same policy). A failed §10.4 AcoustID gate
+        # additionally suppresses --auto (warn-only) — a no-op in create,
+        # which has no MB disc-ID match to gate, but kept for symmetry.
+        auto_apply = _gate_adjusted_auto(auto, provenance)
+        if auto_apply:
+            print(f"   Metadata auto-confirmed — {match_dist.summary()}")
+        else:
+            print(f"   Metadata: {match_dist.summary()}")
+        disc = run_metadata_menu(
+            disc,
+            source_wavs=source_wavs,
+            tui=tui,
+            auto_apply=auto_apply,
+            discogs_fmt=discogs_fmt,
+            provenance=provenance,
+            record_pressing=False,
+            compilation=plan.compilation,
+        )
+        # N6, and deliberately symmetric with `_finalize_import` rather than
+        # skipped. The menu records only a Discogs pick here
+        # (`record_pressing=False`): `release_selection` is the file match's
+        # (§14.4). The recompute follows any change the menu made to
+        # `disc.mb_release_id`. Keeping the two call sites the same shape is
+        # worth more than saving one call: they have drifted before.
+        _store_match_distance(provenance, disc)
+        album_art = to_album_art(_art_raw) if _art_raw is not None else None
+
+        # The files' names are the raw titles only when no release supplied
+        # the titles: otherwise the TOC would archive a file name as the
+        # Unicode original of a MusicBrainz title.
+        raw_titles = (
+            [re.sub(r"^\d{1,2}[-. ]+", "", p.stem) for p in batch]
+            if tag_meta is None and not plan.compilation
+            else None
+        )
+
+        # Loudness first, so disc.low_dynamic_range is set before PROV is built.
+        rg_block: bytes | None = None
+        if loudness == "rg":
+            from cdda2img.replaygain import analyse, pack_rg_block
+
+            print("  Measuring loudness (EBU R128)...")
+            rg_result = analyse(source_wavs)
+            disc.low_dynamic_range = rg_result.album_lra < low_dr_threshold
+            print(
+                f"  Album gain: {rg_result.album_gain:+.2f} dB  "
+                f"peak: {rg_result.album_peak:.4f}  "
+                f"LRA: {rg_result.album_lra:.1f} LU"
             )
+            rg_block = pack_rg_block(rg_result)
 
-            _art_raw = cover_from_file_tags(batch[0]) if batch else None
-            if _art_raw is not None and sys.stdin.isatty():
-                render_cover(_art_raw)
-            provenance["lookup_status_art"] = _r12_status(
-                attempted=True, has_data=_art_raw is not None, errored=False
-            )
+        _add_release_provenance(provenance, disc)
+        _finalize_identifiers(provenance, disc)
+        toc_data = generate_toc(disc, raw_titles=raw_titles)
 
-            from cdda2img.match_distance import build_match_distance
-            from cdda2img.metadata_menu import run_metadata_menu
+        disc_suffix = "" if plan.total == 1 else f"_disc{plan.number}"
+        output_file = _resolve_output_path(
+            output, disc.album or input_dir.name, disc_suffix
+        )
+        container_flags = FLAG_MASTER_MODE if silence_mode == "notrim" else 0
+        build_container(
+            temp.pcm_file,
+            toc_data,
+            disc,
+            output_file,
+            rg_block=rg_block,
+            prov_data=provenance,
+            extra_flags=container_flags,
+            album_art=album_art,
+        )
+        from cdda2img.catalogue import register_rbi
 
-            # N6: printed hint only — the stored keys are written after the menu,
-            # exactly as on the import/rip path. See `_finalize_import`.
-            match_dist = build_match_distance(disc, provenance)
-            # Menu shown unless --auto; confidence is informational (see
-            # _finalize_import for the same policy). A failed §10.4 AcoustID gate
-            # additionally suppresses --auto (warn-only) — a no-op in create,
-            # which has no MB disc-ID match to gate, but kept for symmetry.
-            auto_apply = _gate_adjusted_auto(auto, provenance)
-            if auto_apply:
-                print(f"   Metadata auto-confirmed — {match_dist.summary()}")
-            else:
-                print(f"   Metadata: {match_dist.summary()}")
-            disc = run_metadata_menu(
-                disc,
-                source_wavs=source_wavs,
-                tui=tui,
-                auto_apply=auto_apply,
-                discogs_fmt=discogs_fmt,
-                provenance=provenance,
-                record_pressing=False,
-            )
-            # N6, and deliberately symmetric with `_finalize_import` rather than
-            # skipped. The menu records only a Discogs pick here
-            # (`record_pressing=False`): `release_selection` is the file match's
-            # (§14.4). The recompute follows any change the menu made to
-            # `disc.mb_release_id`. Keeping the two call sites the same shape is
-            # worth more than saving one call: they have drifted before.
-            _store_match_distance(provenance, disc)
-            album_art = to_album_art(_art_raw) if _art_raw is not None else None
-
-            # The files' names are the raw titles only when no release supplied
-            # the titles: otherwise the TOC would archive a file name as the
-            # Unicode original of a MusicBrainz title.
-            raw_titles = (
-                [re.sub(r"^\d{1,2}[-. ]+", "", p.stem) for p in batch]
-                if tag_meta is None
-                else None
-            )
-
-            # Loudness first, so disc.low_dynamic_range is set before PROV is built.
-            rg_block: bytes | None = None
-            if loudness == "rg":
-                from cdda2img.replaygain import analyse, pack_rg_block
-
-                print("  Measuring loudness (EBU R128)...")
-                rg_result = analyse(source_wavs)
-                disc.low_dynamic_range = rg_result.album_lra < low_dr_threshold
-                print(
-                    f"  Album gain: {rg_result.album_gain:+.2f} dB  "
-                    f"peak: {rg_result.album_peak:.4f}  "
-                    f"LRA: {rg_result.album_lra:.1f} LU"
-                )
-                rg_block = pack_rg_block(rg_result)
-
-            _add_release_provenance(provenance, disc)
-            _finalize_identifiers(provenance, disc)
-            toc_data = generate_toc(disc, raw_titles=raw_titles)
-
-            disc_suffix = "" if disc_total == 1 else f"_disc{disc_num}"
-            output_file = _resolve_output_path(
-                output, disc.album or input_dir.name, disc_suffix
-            )
-            container_flags = FLAG_MASTER_MODE if silence_mode == "notrim" else 0
-            build_container(
-                temp.pcm_file,
-                toc_data,
-                disc,
-                output_file,
-                rg_block=rg_block,
-                prov_data=provenance,
-                extra_flags=container_flags,
-                album_art=album_art,
-            )
-            from cdda2img.catalogue import register_rbi
-
-            register_rbi(output_file, duplicate_policy=duplicate_policy)
-        finally:
-            temp.cleanup()
+        register_rbi(output_file, duplicate_policy=duplicate_policy)
+    finally:
+        temp.cleanup()
 
 
 def _fmt_size(n: int) -> str:
@@ -2080,6 +2129,240 @@ def _create_batches(
     return batches, [None] * len(batches), f"strategy:{strategy}"
 
 
+class DiscPlan(NamedTuple):
+    """One ``create`` disc, decided before anything is built: its files in the
+    archive's order, the release medium applied (``None``: none), the identity it
+    came from, its own PROV keys, and its number among the run's discs (a matched
+    medium keeps its release's numbering)."""
+
+    batch: list[Path]
+    meta: DiscMeta | None
+    ident: FileIdentity
+    provenance: dict[str, str]
+    number: int
+    total: int
+    compilation: bool = False
+
+
+def _release_plans(
+    audio: list[Path],
+    ident: FileIdentity,
+    strategy: str,
+    capacity: int,
+    shared: dict[str, str],
+) -> list[DiscPlan]:
+    """The discs of the release the whole input matched (its media)."""
+    batches, metas, shared["disc_layout"] = _create_batches(
+        audio, ident, strategy, capacity
+    )
+    _check_batch_limits(batches, capacity_minutes=capacity)
+    return [
+        DiscPlan(batch, meta, ident, dict(shared), k, len(batches))
+        for k, (batch, meta) in enumerate(zip(batches, metas), start=1)
+    ]
+
+
+def _compilation_plans(
+    audio: list[Path],
+    evidence: InputEvidence,
+    strategy: str,
+    capacity: int,
+    shared: dict[str, str],
+    *,
+    interactive: bool,
+    tui: bool,
+    preferred_country: Sequence[str],
+) -> tuple[list[DiscPlan], list[list[Path]]]:
+    """``create --compilation`` (kgr, 2026-11-29): the files batched by
+    *strategy*, then each batch checked against MusicBrainz. A batch that is
+    exactly one medium of a release (every track, nothing else, same order) takes
+    the usual disambiguation path and is archived as that disc; the rest are the
+    user's compilation, named once by the user. Unattended, the rest cannot be
+    named and are returned as *skipped* (not written; the caller exits 3 after
+    the matched discs). Every batch is identified before anything is built, so an
+    unanswered MusicBrainz stops the run with nothing written (exit 2)."""
+    ordered = [audio[i] for i in evidence.order]
+    batches = select_batches(ordered, strategy, capacity_minutes=capacity)
+    _check_batch_limits(batches, capacity_minutes=capacity)
+    shared["disc_layout"] = f"strategy:{strategy}"
+    by_path = {audio[i]: evidence.whole.files[p] for p, i in enumerate(evidence.order)}
+    plans: list[DiscPlan] = []
+    unmatched: list[tuple[list[Path], dict[str, str]]] = []
+    for k, batch in enumerate(batches, start=1):
+        prov = {**shared, "compilation_batch": f"{k}/{len(batches)}"}
+        print(
+            f"\nBatch {k}/{len(batches)}: {len(batch)} files, checked against releases"
+        )
+        ident = _identify_batch(
+            batch,
+            by_path,
+            evidence,
+            prov,
+            interactive=interactive,
+            tui=tui,
+            preferred_country=preferred_country,
+        )
+        if ident is None:
+            unmatched.append((batch, prov))
+            continue
+        idx, meta = ident.discs[0]
+        plans.append(
+            DiscPlan(
+                [batch[i] for i in idx],
+                meta,
+                ident,
+                prov,
+                meta.disc_number or 1,
+                meta.disc_total or 1,
+            )
+        )
+    if not unmatched:
+        return plans, []
+    if not interactive:
+        return plans, [b for b, _ in unmatched]
+    album, artist = _ask_compilation_name([f for b, _ in unmatched for f in b])
+    for j, (batch, prov) in enumerate(unmatched, start=1):
+        prov.update(compilation="yes", album_source="user")
+        ident = FileIdentity(None, list(range(len(batch))), album=album, artist=artist)
+        plans.append(
+            DiscPlan(batch, None, ident, prov, j, len(unmatched), compilation=True)
+        )
+    return plans, []
+
+
+def _batch_folder(
+    batch: list[Path],
+    by_path: dict[Path, file_match.FileTrack],
+    evidence: InputEvidence,
+) -> file_match.FolderEvidence:
+    """The matcher's view of one batch: its files in the batch's order (which
+    the strategy defined, so it is known), the album-level tags its files agree
+    on, and the release they name."""
+    from cdda2img import release_match as rm
+    from cdda2img.metadata import read_file_tag_release, read_file_tracks
+
+    _tags, album = read_file_tracks(batch)
+    record = rm.ReleaseRecord(
+        "tags",
+        "",
+        barcodes=tuple(v for v in (album.barcode,) if v),
+        catnos=tuple(v for v in (album.catalognumber,) if v),
+        labels=tuple(v for v in (album.label,) if v),
+        country=album.country,
+    )
+    return replace(
+        evidence.whole,
+        files=tuple(replace(by_path[f], position=k) for k, f in enumerate(batch)),
+        tags=record,
+        tag_year=album.date,
+        tagged_release=read_file_tag_release(batch).release_id,
+        album=album.album,
+        artist=album.artist,
+        order_known=True,
+    )
+
+
+def _identify_batch(
+    batch: list[Path],
+    by_path: dict[Path, file_match.FileTrack],
+    evidence: InputEvidence,
+    provenance: dict[str, str],
+    *,
+    interactive: bool,
+    tui: bool,
+    preferred_country: Sequence[str],
+) -> FileIdentity | None:
+    """One compilation batch against each release medium (``file_match.
+    rank_media``: tier A only), settled by the same path a whole input takes
+    (auto and manual). ``None``: no medium is this batch, or the user rejected
+    every one. MusicBrainz not answering is not "no match": exit 2."""
+    folder = _batch_folder(batch, by_path, evidence)
+    metas, formats = _gather_tagged(batch, provenance)
+    ranked, incomplete = _rank_candidates(
+        folder,
+        metas,
+        formats,
+        provenance,
+        preferred_country,
+        evidence.releases,
+        rank=file_match.rank_media,
+    )
+    if not ranked.candidates:
+        _record_nothing_found(ranked, provenance)
+        if (
+            provenance.get("file_match_rejected") == "unanswered"
+            or provenance.get("file_match_incomplete") == "errors"
+        ):
+            raise _no_release(provenance)
+        return None
+    ident = _settle_files(
+        ranked,
+        folder,
+        list(range(len(batch))),
+        formats,
+        provenance,
+        incomplete=incomplete,
+        interactive=interactive,
+        tui=tui,
+        releases=evidence.releases,
+    )
+    return ident if ident.discs else None
+
+
+def _ask_compilation_name(files: list[Path]) -> tuple[str, str]:
+    """The compilation's name and artist, asked once for every batch that matched
+    no release (kgr, 2026-11-29). The defaults are what every file's tags agree
+    on, and "Various Artists" for an artist they do not. A blank name stops the
+    run: nothing is written."""
+    from cdda2img.metadata import read_file_tracks
+    from cdda2img.metadata_menu import _header, _prompt
+
+    _tags, album = read_file_tracks(files)
+    default_artist = album.artist or "Various Artists"
+    _header("Compilation")
+    print("  These files match no release, so their discs will be your own")
+    print("  compilation: name it. Leave the name blank to stop; nothing more")
+    print("  will be written.")
+    print()
+    shown = f" [{album.album}]" if album.album else ""
+    name = _prompt(f"  Name{shown}: ").strip() or (album.album or "")
+    if not name:
+        raise _not_identified(
+            {"compilation": "yes"}, "No compilation name was entered."
+        )
+    artist = _prompt(f"  Artist [{default_artist}]: ").strip() or default_artist
+    return name, artist
+
+
+def _compilation_tracks(disc: RBIDisc, batch: list[Path]) -> None:
+    """A compilation's tracks take their own files' tags: the title tag (else the
+    name the file gave), and the artist tag, else the compilation's artist."""
+    from cdda2img.metadata import read_file_tracks
+
+    tags, _album = read_file_tracks(batch)
+    for track, tag in zip(disc.tracks, tags, strict=True):
+        if tag.title:
+            track.title = tag.title
+        track.performer = tag.artist or disc.artist
+
+
+def _compilation_not_named(
+    skipped: list[list[Path]], shared: dict[str, str]
+) -> RipAborted:
+    """Unattended, batches that matched no release cannot be named: they are not
+    written, after every matched disc was (kgr, 2026-11-29). Exit 3."""
+    return RipAborted(
+        EXIT_INVESTIGATE,
+        f"create --compilation: {len(skipped)} disc(s) matched no release and were "
+        "not written",
+        [
+            *(f"{len(b)} files from {b[0].name} to {b[-1].name}" for b in skipped),
+            "--auto cannot name a compilation; run without --auto to name it.",
+        ],
+        context=dict(shared),
+    )
+
+
 def _note_create_isrc_choice(provenance: dict[str, str], meta: DiscMeta | None) -> None:
     """PROV ``isrc_choice`` for the release ``create`` applied, if any."""
     from cdda2img.isrc_choice import note_in_provenance
@@ -2388,7 +2671,7 @@ def _file_track(
     )
 
 
-def _input_evidence(files: list[Path]) -> InputEvidence:
+def _input_evidence(files: list[Path], *, one_album: bool = True) -> InputEvidence:
     """The whole input, once, before any batching (kgr, 2026-11-28, option 2):
     every file's tags, its length (from the source file, before any trim), and
     its AcoustID recordings. Identification runs on this, and the chosen
@@ -2399,7 +2682,8 @@ def _input_evidence(files: list[Path]) -> InputEvidence:
     from cdda2img.metadata import files_order, read_file_tag_release, read_file_tracks
 
     tags, album = read_file_tracks(files)
-    _require_one_group_tagged(tags)
+    if one_album:
+        _require_one_group_tagged(tags)
     order, known = files_order(tags)
     fps, releases, status = _fingerprint_files([files[i] for i in order])
     record = rm.ReleaseRecord(
@@ -2888,12 +3172,16 @@ def _rank_candidates(
     provenance: dict[str, str],
     preferred_country: Sequence[str],
     releases: dict[str, list[acoustid_lookup.ReleaseHint]] | None = None,
+    *,
+    rank: Callable[..., file_match.Ranked] = file_match.rank,
 ) -> tuple[file_match.Ranked, bool]:
     """Rank the tagged release; when it is not tier A, look further (§14.2 steps
     2 and 3), keeping it a candidate. Returns the ranking and whether the
     candidate set is incomplete (capped, or a MusicBrainz request unanswered).
-    *metas* and *formats* are extended in place."""
-    ranked = file_match.rank(folder, metas, preferred_country)
+    *metas* and *formats* are extended in place. *rank* is ``file_match.rank``
+    (the whole input against whole releases) or ``rank_media`` (a compilation
+    batch against each medium)."""
+    ranked = rank(folder, metas, preferred_country)
     if any(
         c.tier == "A" and c.meta.mb_release_id == folder.tagged_release
         for c in ranked.candidates
@@ -2911,7 +3199,7 @@ def _rank_candidates(
     incomplete = g.incomplete
     if incomplete:
         provenance["file_match_incomplete"] = "errors" if g.errored else "capped"
-    return file_match.rank(folder, metas, preferred_country), incomplete
+    return rank(folder, metas, preferred_country), incomplete
 
 
 def _record_nothing_found(

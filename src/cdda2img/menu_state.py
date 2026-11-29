@@ -228,6 +228,13 @@ class MainScreen(Screen):
             print()
             ctl.banner = ""
         print("  [a]  Accept and continue")
+        if ctl.compilation:
+            # The user's own compilation: no release, so nothing that applies one.
+            print("  [e]  Edit metadata")
+            print("  [u]  Reset to original (undo all changes this session)")
+            print("  [c]  Clear all metadata")
+            print()
+            return
         print("  [f]  Fetch metadata from remote services")
         print("  [e]  Edit metadata")
         print("  [r]  Find original release")
@@ -252,6 +259,9 @@ class MainScreen(Screen):
         choice = _prompt("  > ").strip().lower()
         if choice == "a":
             return Done()
+        if ctl.compilation and choice in ("f", "r", "s", "d"):
+            ctl.banner = "A compilation claims no release. Use a / e / u / c."
+            return Stay()
         if choice == "f":
             return Push(FetchScreen())
         if choice == "e":
@@ -1914,8 +1924,11 @@ class MenuController:
         discogs_fmt: str = "CD",
         pressing_only: bool = False,
         pressing_notes: dict[str, list[str]] | None = None,
+        compilation: bool = False,
     ) -> None:
         self.disc: RBIDisc = disc
+        # A compilation claims no release: no screen that applies one is offered.
+        self.compilation = compilation
         self._original_disc: RBIDisc = copy.deepcopy(disc)  # undo savepoint
         # N5. The candidates the §10.3 ladder left tied after its last EVIDENCE
         # rung, and what is currently claimed about how the pressing was chosen.

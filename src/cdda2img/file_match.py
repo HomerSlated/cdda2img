@@ -411,6 +411,48 @@ def rank(
     return Ranked(ordered, contradicted, rejected)
 
 
+def rank_media(
+    folder: FolderEvidence,
+    metas: Sequence[DiscMeta],
+    preferred_country: Sequence[str] = (),
+) -> Ranked:
+    """A compilation batch against each MEDIUM on its own (kgr, 2026-11-29): a
+    batch is a release's disc only when it is exactly one medium, every track of
+    it and nothing else, in the batch's own order, with nothing contradicting.
+    That is tier A of :func:`classify` with the files' order; anything less (a
+    batch holding the first ten of thirty tracks, ``best``'s reordering) is not
+    that release, so tiers B and C are not candidates here. :func:`rank` is the
+    whole-input rule (§14.11) and is left as it is. One row per release: its best
+    medium."""
+    classified: list[Classified] = []
+    rejected = 0
+    for meta in metas:
+        c = classify(folder, meta)
+        if c is None:
+            rejected += 1
+            continue
+        if c.tier != "A" or c.order != "files":
+            continue
+        c.media = (meta,)
+        c.split = (len(meta.tracks),)
+        classified.append(c)
+    preferred = [p.upper() for p in preferred_country]
+
+    def key(c: Classified) -> tuple:
+        return (
+            -c.score,
+            _country_rank(c.meta, preferred),
+            c.meta.release_date or "9999",
+            c.meta.mb_release_id or "~",
+            c.meta.disc_number or 0,
+        )
+
+    best: dict[str, Classified] = {}
+    for c in sorted(classified, key=key):
+        best.setdefault(c.meta.mb_release_id or f"#{id(c)}", c)
+    return Ranked(sorted(best.values(), key=key), [], rejected)
+
+
 @dataclass(frozen=True)
 class Decision:
     """What ``--auto`` (or a run without a terminal) takes (§14.4)."""

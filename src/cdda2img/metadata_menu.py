@@ -716,8 +716,13 @@ def run_metadata_menu(
     discogs_barcode_hit: int | None = None,
     discogs_fmt: str = "CD",
     record_pressing: bool = True,
+    compilation: bool = False,
 ) -> RBIDisc:
     """Display current metadata and run the interactive enrichment/confirmation menu.
+
+    *compilation* (``create --compilation``, kgr 2026-11-29): the disc is the
+    user's own and claims no release, so nothing that applies one is offered
+    (fetch, original release, pressing, Discogs); editing, reset and clear stay.
 
     *source_pcm* — raw s16le PCM file (import pipeline): enables per-track WAV
     extraction for AcoustID fingerprinting.
@@ -758,6 +763,7 @@ def run_metadata_menu(
         discogs_open=discogs_open,
         discogs_barcode_hit=discogs_barcode_hit,
         discogs_fmt=discogs_fmt,
+        compilation=compilation,
     )
     disc = ctl.run()
     if provenance is not None:
