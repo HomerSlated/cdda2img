@@ -102,7 +102,7 @@ This is an active prototype. A Rust reimplementation is planned once the design 
   inside the RBI container; embedded as Vorbis comment tags in extracted FLACs; computed
   per-track and at album level
 - **Multi-disc bin-packing** — four strategies, including global optimisation via
-  OR-Tools CP-SAT (`best`), which minimises total disc count across an entire collection
+  our own packer (`best`), which minimises total disc count across an entire collection
   in a single pass
 - **Flexible extraction** — `extract` flags are additive; omitting all is equivalent to `--all`:
   - `--tracks` — per-track FLAC + CUE to `extracted/<artist>/<album>/`
@@ -264,7 +264,7 @@ uv run python -m cdda2img mount album.rbi --slot 1 --mnt-dir /tmp/mnt
 |----------|-------------|
 | `fcfs`   | First-come-first-served: fill one disc in input order, stop |
 | `aatc`   | All-as-they-come: fill discs in input order, as many as needed (default) |
-| `best`   | Global bin-packing to minimise total disc count (OR-Tools CP-SAT; order not preserved) |
+| `best`   | The fewest discs (our own exact packer; order kept within each disc and preferred among equal layouts) |
 | `meta`   | Group tracks by embedded disc-number tag; untagged tracks form a final group |
 
 ## Development

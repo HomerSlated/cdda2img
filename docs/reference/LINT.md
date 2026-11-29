@@ -14,7 +14,7 @@ Format per entry:
 
 ---
 
-## LINT-001 — OR-Tools CP-SAT: missing type stubs
+## LINT-001 — OR-Tools CP-SAT: missing type stubs (RETIRED 2026-11-29: OR-Tools removed, `best` uses our own `packer.py`)
 
 - **Rule:** `ty: attr-defined`
 - **Locations:**

@@ -96,7 +96,7 @@ Supports two source formats, both producing s16le PCM before shared finalization
 - **`rbi_format.py`** — RBI v3.0 constants, `RBIHeader` / `RBIDisc` / `RBITocEntry` / `RBIReplayGain` dataclasses, frame/timestamp conversion
 - **`cdda2img.py`** — CLI entry point; `create_image()`, `import_image()`, `rip_image()`, `extract_image()` top-level functions
 - **`container.py`** — `build_container()`, `read_header()`, `extract_data()`, `wav_to_raw_pcm()`
-- **`input_selector.py`** — four batching strategies: `fcfs`, `aatc`, `bech`, `ball` (last two use OR-Tools CP-SAT for global optimisation)
+- **`input_selector.py`** — four batching strategies: `fcfs`, `aatc`, `best` (our own exact packer, `packer.py`), `meta`
 - **`cdrdao_ripper.py`** — cdrdao read-cd rip (primary); parses TOC and builds disc
 - **`disc_reader.py`** — cd-paranoia rip (fallback); subprocess-based
 - **`cddb.py`** — CDDB disc ID computation, TCP query
@@ -142,7 +142,7 @@ Supports two source formats, both producing s16le PCM before shared finalization
 ### Type Checking
 
 - **Type checker**: `ty` (not mypy); configured via `[tool.ty.environment]` in `pyproject.toml`
-- **OR-Tools CP-SAT**: has no type stubs — all method calls carry `# type: ignore[attr-defined]`
+- **Batching**: `best` uses our own `packer.py` (OR-Tools removed 2026-11-29)
 
 ### Ruff Configuration
 

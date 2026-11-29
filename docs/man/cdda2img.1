@@ -582,9 +582,9 @@ All\-as\-they\-come.
 Fills discs in input file order, creating as many discs as needed.
 .TP
 .B best
-Global bin\-packing to minimise the total number of discs; input order is
-not preserved.
-Requires OR\-Tools.
+The fewest discs: an exact packing, proved optimal by a lower bound or a search.
+Each disc keeps the files' order, and among layouts with equally few discs one
+that keeps the input order is preferred.
 .TP
 .B meta
 Groups tracks by their embedded disc\-number tag; untagged tracks form a

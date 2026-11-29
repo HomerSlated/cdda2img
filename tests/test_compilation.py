@@ -110,9 +110,11 @@ def _plans(monkeypatch, outcome: dict[int, DiscMeta | None], *, interactive: boo
     monkeypatch.setattr(
         cli,
         "select_batches",
-        lambda files, s, capacity_minutes: [list(files[:2]), list(files[2:])],
+        lambda files, s, capacity_minutes, **_k: [list(files[:2]), list(files[2:])],
     )
-    monkeypatch.setattr(cli, "_check_batch_limits", lambda b, capacity_minutes: None)
+    monkeypatch.setattr(
+        cli, "_check_batch_limits", lambda b, capacity_minutes, **_k: None
+    )
     calls = iter([1, 2])
 
     def identify(batch, by_path, evidence, prov, **_k):

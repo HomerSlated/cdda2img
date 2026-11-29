@@ -70,7 +70,7 @@ F1-F12 with kgr's rulings (F1, F4, F11, F12 built; F3, F9 removed; F2, F7 no cha
   path; unmatched ones named by the user once, and under `--auto` not written (exit 3 after
   the matched ones); §14.13's one-album checks skipped; compilations keep recording-level
   ISRCs (BUILT). Open with kgr: a compilation's cover art (today the first file's
-  embedded cover, i.e. one source album's). Then replace OR-Tools (`best`). Earlier note:
+  embedded cover, i.e. one source album's). OR-Tools replaced by `packer.py` (DONE). Earlier note:
 - ⏸ **`create --strategy`: compilations, not archives** (not high priority). Since §14.12
   a release's media decide `create`'s discs, so `--strategy` batches only an input no
   release matched. kgr: keep it, but those containers "will not be authoritative
@@ -260,7 +260,8 @@ below is actioned yet except where noted.
    are **write-only** tree-wide (N6), and `release_selected_via` is retained only
    because existing containers and `match_distance` read it while
    `release_tied_after` is the honest quantity (N4). Expect more of the same.
-9. **NEW — `ortools` (LIVE item 11) wants a design discussion, not a lazy
+9. ✅ **DONE 2026-11-29 — OR-Tools replaced by our own packer** (`packer.py`; see the
+   commit and CLAUDE.md). Kept below for the design record. **`ortools` (LIVE item 11) wants a design discussion, not a lazy
    import.** kgr: *"That's a huge amount of bloat just for one function. We wrote
    an entire replacement for cdrdao and cd-paranoia, I'm sure we can write one
    knapsack function."* So the destination is **replace**, not "make optional" —
@@ -2668,7 +2669,7 @@ ask of the two and worth saying out loud when the opportunity arises.
     > and keep roles 5/6, which are cheap and load-bearing. (c) is the
     > recommendation: it removes the tangle without giving up either the crash
     > guard or the only real check on the flip.
-11. **[C2I] Make `ortools` optional.** The remainder of the dependency-hygiene item
+11. ✅ **DONE 2026-11-29 (by removal; item 9).** ~~**[C2I] Make `ortools` optional.**~~ The remainder of the dependency-hygiene item
     (`textual` and `wayback` closed 2026-07-30, below). It is the heaviest wheel in
     the set and serves exactly one thing — the `best` batching strategy — through a
     top-level import in `input_selector.py`, so every user installs a CP-SAT solver

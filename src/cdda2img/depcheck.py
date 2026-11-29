@@ -10,8 +10,8 @@ Two callers share one table:
   a table. It never installs anything, and it never touches the network.
 
 **Why this module imports nothing from ``cdda2img`` and nothing from PyPI.**
-``import cdda2img.cdda2img`` eagerly pulls in ``av``, ``mutagen``, ``numpy``,
-``ortools`` and ``unidecode`` (measured 2026-07-30). A checker reached *through*
+``import cdda2img.cdda2img`` eagerly pulls in ``av``, ``mutagen``, ``numpy``
+and ``unidecode`` (measured 2026-07-30; ``ortools`` too until 2026-11-29). A checker reached *through*
 that import dies with ``ImportError`` before it can report anything — able to
 diagnose every dependency except the ones actually missing. So the check has to
 be reachable without them, and this module's import list is therefore the
@@ -97,7 +97,6 @@ RUNTIME_PYTHON: tuple[PyDep, ...] = (
     PyDep("mutagen", "mutagen", "reading tags from source audio files"),
     PyDep("musicbrainzngs", "musicbrainzngs", "MusicBrainz disc-ID lookup"),
     PyDep("numpy", "numpy", "PCM and checksum arithmetic"),
-    PyDep("ortools", "ortools", "the `best` batching strategy (CP-SAT)"),
     PyDep("pyacoustid", "acoustid", "AcoustID fingerprint lookup"),
     PyDep("pyebur128", "pyebur128", "EBU R128 loudness analysis"),
     PyDep("questionary", "questionary", "the interactive metadata menu"),

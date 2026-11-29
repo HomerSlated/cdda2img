@@ -273,11 +273,11 @@ def test_select_batches_custom_capacity(monkeypatch: pytest.MonkeyPatch) -> None
     assert len(result) == 2
 
 
-def test_a_cp_sat_solve_leaves_ctrl_c_with_python() -> None:
-    """CP-SAT's default catch_sigint_signal reset SIGINT to SIG_DFL at the OS
-    level, so after a `best` batch every Ctrl-C killed the process with no
-    clean-up (found 2026-11-22 when a SIGINT test after this file killed pytest).
-    Read from the kernel: signal.getsignal() kept reporting Python's handler."""
+def test_a_best_batch_leaves_ctrl_c_with_python() -> None:
+    """OR-Tools' CP-SAT reset SIGINT to SIG_DFL at the OS level, so after a `best`
+    batch every Ctrl-C killed the process with no clean-up (found 2026-11-22).
+    Our own packer replaced it (2026-11-29); this keeps the guarantee. Read from
+    the kernel: signal.getsignal() kept reporting Python's handler."""
     import signal
     from pathlib import Path
 

@@ -11,8 +11,8 @@ level — an entry point that imported the package first would install the filte
 too late and leak the warning it exists to suppress.
 
 The same deferral carries the dependency pre-flight, for a stronger reason.
-``cdda2img.cdda2img`` imports ``av``, ``mutagen``, ``numpy``, ``ortools`` and
-``unidecode`` at module level, so any check placed behind that import — an
+``cdda2img.cdda2img`` imports ``av``, ``mutagen``, ``numpy`` and ``unidecode``
+at module level, so any check placed behind that import — an
 argparse subcommand, for instance — raises ``ImportError`` before it can report
 a thing. This module and :mod:`cdda2img.depcheck` are therefore standard-library
 only, and both the ``doctor`` dispatch and the pre-flight run *above* the
@@ -48,8 +48,8 @@ def main() -> None:
         raise SystemExit(depcheck.run_doctor())
 
     # Every other subcommand needs the full package, so the gate is uniform.
-    # It is not *making* anything unrunnable that was runnable before: `ortools`
-    # and the other four are imported eagerly by `cdda2img.cdda2img`, so a
+    # It is not *making* anything unrunnable that was runnable before: `numpy`
+    # and the others are imported eagerly by `cdda2img.cdda2img`, so a
     # missing one already broke `list`, `test` and `setup` with an `ImportError`
     # naming a single module. This replaces that with the whole list. Per-
     # subcommand requirements only become expressible once those imports are

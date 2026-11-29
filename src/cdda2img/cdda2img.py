@@ -887,12 +887,18 @@ def _resolve_output_path(output: Path | None, stem: str, disc_suffix: str = "") 
 
 
 def _check_batch_limits(
-    batches: list[list[Path]], capacity_minutes: int = MAX_RUNTIME_MINUTES
+    batches: list[list[Path]],
+    capacity_minutes: int = MAX_RUNTIME_MINUTES,
+    gap_seconds: float = 0.0,
 ) -> None:
-    """Raise ValueError if any batch exceeds Red Book track or duration limits."""
+    """Raise ValueError if any batch exceeds Red Book track or duration limits.
+    *gap_seconds* counts the silence ``--silence trim`` appends after each track
+    (kgr, 2026-11-29), for the discs a strategy laid out."""
     for disc_idx, batch in enumerate(batches, start=1):
         n = len(batch)
-        total_min = sum(get_audio_duration_minutes(f) for f in batch)
+        total_min = sum(
+            get_audio_duration_minutes(f) + gap_seconds / 60.0 for f in batch
+        )
         if n > MAX_TRACKS or total_min > capacity_minutes:
             msg = (
                 f"Disc {disc_idx} would have {n} tracks and {total_min:.1f} min"
@@ -948,6 +954,7 @@ def create_image(
             interactive=_interactive(auto),
             tui=tui,
             preferred_country=preferred_country,
+            gap_seconds=float(SILENCE_PAD_DUR) if silence_mode == "trim" else 0.0,
         )
     else:
         ident = _identify_files(
@@ -2192,6 +2199,7 @@ def _compilation_plans(
     interactive: bool,
     tui: bool,
     preferred_country: Sequence[str],
+    gap_seconds: float = 0.0,
 ) -> tuple[list[DiscPlan], list[list[Path]]]:
     """``create --compilation`` (kgr, 2026-11-29): the files batched by
     *strategy*, then each batch checked against MusicBrainz. A batch that is
@@ -2202,8 +2210,12 @@ def _compilation_plans(
     the matched discs). Every batch is identified before anything is built, so an
     unanswered MusicBrainz stops the run with nothing written (exit 2)."""
     ordered = [audio[i] for i in evidence.order]
-    batches = select_batches(ordered, strategy, capacity_minutes=capacity)
-    _check_batch_limits(batches, capacity_minutes=capacity)
+    # *gap_seconds*: the silence --silence trim appends after each track, so a
+    # disc laid out full is still within the limit once built (kgr, 2026-11-29).
+    batches = select_batches(
+        ordered, strategy, capacity_minutes=capacity, gap_seconds=gap_seconds
+    )
+    _check_batch_limits(batches, capacity_minutes=capacity, gap_seconds=gap_seconds)
     shared["disc_layout"] = f"strategy:{strategy}"
     by_path = {audio[i]: evidence.whole.files[p] for p, i in enumerate(evidence.order)}
     plans: list[DiscPlan] = []

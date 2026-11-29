@@ -3,11 +3,10 @@ from pathlib import Path
 
 import av
 import mutagen
-from ortools.sat.python import cp_model
 
 MAX_RUNTIME_MINUTES = 80
 MAX_TRACKS = 99
-SCALE = 100  # preserves two decimal places
+_FRAMES_PER_MINUTE = 60 * 75  # CD frames: the packer's exact unit
 
 
 def get_audio_duration_minutes(path: Path) -> float:
@@ -66,57 +65,19 @@ def batch_best(
     durations: list[float],
     capacity_minutes: int = MAX_RUNTIME_MINUTES,
 ) -> list[list[Path]]:
-    """Best: global bin-packing to minimise total number of discs (track order not preserved)."""
-    # Use aatc as the upper bound — best can only match or beat it
-    upper = batch_aatc(files, durations, capacity_minutes=capacity_minutes)
-    if len(upper) <= 1:
-        return upper
+    """Best: the fewest discs, by our own packer (``packer.pack``; kgr,
+    2026-11-29, replacing OR-Tools). Each disc keeps the files' order, and among
+    equally few discs a layout keeping the files' order is preferred. A file
+    longer than a disc is left alone on one, as ``aatc`` would, for the caller's
+    limit check to report."""
+    from cdda2img.packer import pack
 
-    n = len(files)
-    max_discs = len(upper)
-    int_durations = [math.ceil(d * SCALE) for d in durations]
-    int_capacity = int(capacity_minutes * SCALE)
-
-    model = cp_model.CpModel()
-    y = [model.NewBoolVar(f"y{j}") for j in range(max_discs)]  # type: ignore[attr-defined]  # LINT-001
-    x = [[model.NewBoolVar(f"x{i}_{j}") for j in range(max_discs)] for i in range(n)]  # type: ignore[attr-defined]  # LINT-001
-
-    for i in range(n):
-        model.Add(sum(x[i][j] for j in range(max_discs)) == 1)  # type: ignore[attr-defined]  # LINT-001
-
-    for j in range(max_discs):
-        model.Add(sum(x[i][j] * int_durations[i] for i in range(n)) <= int_capacity)  # type: ignore[attr-defined]  # LINT-001
-        model.Add(sum(x[i][j] for i in range(n)) <= MAX_TRACKS)  # type: ignore[attr-defined]  # LINT-001
-        for i in range(n):
-            model.Add(x[i][j] <= y[j])  # type: ignore[attr-defined]  # LINT-001
-
-    # Symmetry breaking: used discs come first
-    for j in range(max_discs - 1):
-        model.Add(y[j] >= y[j + 1])  # type: ignore[attr-defined]  # LINT-001
-
-    model.Minimize(sum(y))  # type: ignore[attr-defined]  # LINT-001
-
-    solver = cp_model.CpSolver()
-    solver.parameters.max_time_in_seconds = 30.0
-    # CP-SAT's default installs its own C-level SIGINT handler and leaves SIGINT
-    # at SIG_DFL afterwards, behind Python's back (signal.getsignal still names
-    # Python's handler): every later Ctrl-C killed the process outright, with no
-    # clean-up. Measured 2026-11-22 from /proc/self/status SigCgt. A 30 s solve
-    # needs no handler of its own; Ctrl-C reaches Python as usual.
-    solver.parameters.catch_sigint_signal = False
-    status = solver.Solve(model)
-
-    if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-        return upper
-
-    batches = []
-    for j in range(max_discs):
-        if solver.Value(y[j]):
-            batch = [files[i] for i in range(n) if solver.Value(x[i][j])]
-            if batch:
-                batches.append(batch)
-
-    return batches
+    frames = [math.ceil(d * _FRAMES_PER_MINUTE) for d in durations]
+    capacity = capacity_minutes * _FRAMES_PER_MINUTE
+    if any(f > capacity for f in frames):
+        return batch_aatc(files, durations, capacity_minutes=capacity_minutes)
+    packing = pack(frames, capacity, MAX_TRACKS)
+    return [[files[i] for i in disc] for disc in packing.discs]
 
 
 def _read_disc_number(path: Path) -> int | None:
@@ -171,9 +132,16 @@ def select_batches(
     files: list[Path],
     strategy: str,
     capacity_minutes: int = MAX_RUNTIME_MINUTES,
+    gap_seconds: float = 0.0,
 ) -> list[list[Path]]:
+    """The files in discs by *strategy*. *gap_seconds* is added to every file's
+    length: the silence ``--silence trim`` appends after each track (kgr,
+    2026-11-29: "include the gaps"), so a full disc stays within the limit after
+    it is built. Trimming only removes audio, so length + gap is an upper bound."""
     durations = [get_audio_duration_minutes(f) for f in files]
-    files_and_durations = [(f, d) for f, d in zip(files, durations) if d > 0.0]
+    files_and_durations = [
+        (f, d + gap_seconds / 60.0) for f, d in zip(files, durations) if d > 0.0
+    ]
     if not files_and_durations:
         return []
 

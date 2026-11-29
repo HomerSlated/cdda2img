@@ -48,7 +48,7 @@ def _requirement_name(spec: str) -> str:
 def test_depcheck_imports_only_the_standard_library() -> None:
     """`depcheck` must be reachable when the dependencies are absent.
 
-    `cdda2img.cdda2img` imports av/mutagen/numpy/ortools/unidecode eagerly, so a
+    `cdda2img.cdda2img` imports av/mutagen/numpy/unidecode eagerly, so a
     checker that pulled in any `cdda2img` module risks inheriting that and dying
     with `ImportError` before it can report anything — diagnosing every
     dependency except the missing ones. Asserted against the source rather than
