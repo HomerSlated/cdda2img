@@ -50,6 +50,10 @@ if TYPE_CHECKING:
     from cdda2img.rbi_format import RBIDisc
 
 #: Sectors past INDEX 01 before a track's sample starts (2 s), and before its end.
+#: Do not drop it, or the vote, because frames are attributed by the surrounding
+#: position frames: a stale ISRC recorded in the disc's own subcode (rather than
+#: a lagging drive latch) sits between position frames naming the NEW track, and
+#: only the skip and the majority vote keep it out (AccuDisc, 2026-11-29a).
 SAMPLE_SKIP = 150
 #: Sectors per read (4 s).
 SAMPLE_CHUNK = 300
