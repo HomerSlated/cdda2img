@@ -101,6 +101,12 @@ def build_rip_info(
     isrcs = _voted_isrcs(scan, prov)
     mcn = _voted_mcn(scan)
     cdtext = _first_cdtext_block(cdtext_raw)
+    # The CDTX block (rbi_spec §6.9) keeps the lead-in's CD-Text verbatim; PROV
+    # `cdtext` says what the lead-in held on every rip (kgr, 2026-11-29).
+    stored_cdtext = cdtext_raw or None
+    prov["cdtext"] = (
+        "absent" if not cdtext_raw else "present" if cdtext else "undecodable"
+    )
     if cdtext is not None and not _cdtext_matches_disc(cdtext, set(track_starts)):
         # The CD-Text describes a different track set than the disc actually has:
         # a stale sidecar from a prior rip, or lead-in the drive cached from the
@@ -116,7 +122,9 @@ def build_rip_info(
             cdtext.last_track,
         )
         prov["cdtext_rejected"] = "track_range_mismatch"
+        prov["cdtext"] = "rejected"
         cdtext = None
+        stored_cdtext = None
 
     entries: list[RBITocEntry] = []
     starts = sorted(track_starts.items())
@@ -182,6 +190,7 @@ def build_rip_info(
         track_lsns=[start for _, start in starts],
         disc_last_lsn=leadout - 1,
         prov=prov,
+        cdtext_raw=stored_cdtext,
     )
 
 

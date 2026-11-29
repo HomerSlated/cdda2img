@@ -18,7 +18,9 @@ from typing import NamedTuple
 
 MAGIC: bytes = b"RBIMAGE\x00"  # 8 bytes; null byte prevents text false-matches
 VERSION_MAJOR: int = 6
-VERSION_MINOR: int = 0  # v6.0: disc_id->cdtext_catalog_ref rename + catalogue fields; clean break, no read shim
+VERSION_MINOR: int = (
+    1  # v6.1: optional CDTX block (raw disc CD-Text); v6.0 was the clean break
+)
 
 # ---------------------------------------------------------------------------
 # Red Book audio constraints (IEC 60908:1999)
@@ -162,6 +164,7 @@ BLOCK_TYPE_ARIP: bytes = b"ARIP"
 BLOCK_TYPE_RLOG: bytes = b"RLOG"
 BLOCK_TYPE_ART: bytes = b"ART "  # trailing space: 4-byte identifier
 BLOCK_TYPE_CTDB: bytes = b"CTDB"
+BLOCK_TYPE_CDTX: bytes = b"CDTX"  # v6.1: raw READ TOC format 0101b response
 
 # ---------------------------------------------------------------------------
 # Flags bitmask
@@ -192,6 +195,7 @@ KNOWN_BLOCK_TYPES: frozenset[bytes] = REQUIRED_BLOCK_TYPES | frozenset({
     BLOCK_TYPE_RLOG,
     BLOCK_TYPE_ART,
     BLOCK_TYPE_CTDB,
+    BLOCK_TYPE_CDTX,
 })
 
 # ---------------------------------------------------------------------------
@@ -602,3 +606,6 @@ class RipInfo(NamedTuple):
     disc_last_lsn: int
     prov: dict[str, str] | None = None  # read-stage provenance keys (e.g. the
     # subq_toc toc_source / ISRC vote counts); merged into PROV by rip_image
+    # The lead-in's CD-Text exactly as the drive returned it, for the CDTX block
+    # (rbi_spec §6.9); None when there was none or it belonged to another disc.
+    cdtext_raw: bytes | None = None

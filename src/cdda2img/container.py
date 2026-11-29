@@ -23,6 +23,7 @@ from cdda2img.rbi_format import (
     BLOCK_FLAGS_RESERVED_MASK,
     BLOCK_TYPE_ARIP,
     BLOCK_TYPE_ART,
+    BLOCK_TYPE_CDTX,
     BLOCK_TYPE_CTDB,
     BLOCK_TYPE_PCM,
     BLOCK_TYPE_PROV,
@@ -262,10 +263,13 @@ def build_container(
     album_art: RBIAlbumArt | None = None,
     extra_flags: int = 0,
     quiet: bool = False,
+    cdtext_block: bytes | None = None,
 ) -> None:
     """Assemble and write an RBI container from raw PCM and TOC data.
 
-    Blocks are written in order: TOC → PROV → RGDB → ARIP → RLOG → ART → PCM.
+    Blocks are written in order: TOC → PROV → RGDB → ARIP → RLOG → ART → CDTX →
+    PCM. *cdtext_block* is the disc's CD-Text exactly as the drive returned it
+    (rbi_spec §6.9), written verbatim.
     The block directory is appended last, and ``dir_offset`` is patched into the
     fixed header via a seek after all data is written.
 
@@ -277,7 +281,15 @@ def build_container(
 
     # TOC + PCM always present; each optional block adds one directory entry.
     dir_count = 2 + sum(
-        b is not None for b in (prov_block, rg_block, arip_block, rlog_block, art_block)
+        b is not None
+        for b in (
+            prov_block,
+            rg_block,
+            arip_block,
+            rlog_block,
+            art_block,
+            cdtext_block or None,
+        )
     )
 
     header = struct.pack(
@@ -373,6 +385,18 @@ def build_container(
                 art_offset,
                 len(art_block),
                 _checksum_bytes(art_block),
+            ))
+
+        # CDTX block: the disc's CD-Text, verbatim (rbi_spec §6.9)
+        if cdtext_block:
+            cdtx_offset = out.tell()
+            out.write(cdtext_block)
+            dir_entries.append((
+                BLOCK_TYPE_CDTX,
+                BLOCK_FLAG_SKIP,
+                cdtx_offset,
+                len(cdtext_block),
+                _checksum_bytes(cdtext_block),
             ))
 
         # PCM block (streaming to avoid loading the whole file into memory)
@@ -1002,6 +1026,7 @@ _BLOCK_NAMES = {
     BLOCK_TYPE_RLOG: "Rip log",
     BLOCK_TYPE_CTDB: "CTDB",
     BLOCK_TYPE_ART: "Album art",
+    BLOCK_TYPE_CDTX: "CD-Text",
 }
 
 
@@ -1354,8 +1379,12 @@ def pad_pcm_to_declared_frames(pcm_file: Path, total_frames: int) -> None:
             f.write(bytes(declared - stored))
 
 
+#: The READ TOC response header that opens a CDTX block (rbi_spec §6.9.1).
+_CDTX_HEADER = 4
+
+
 def verify_container(rbi_file: Path) -> bool:  # noqa: C901
-    """Validate an RBI file against the RBI format specification (33 rules).
+    """Validate an RBI file against the RBI format specification (35 rules).
 
     Accepts only major version ``VERSION_MAJOR``, like ``read_header``.
     Prints a pass/fail line for each check. Returns True if all pass.
@@ -1760,6 +1789,24 @@ def verify_container(rbi_file: Path) -> bool:  # noqa: C901
         not bad_block_flags,
         f"{bad_block_flags}",
     )
+
+    # Rules 34-35: CDTX block (rbi_spec §6.9), the drive's CD-Text verbatim. The
+    # pack stride only warns: the block is a record of the read, not a decode.
+    cdtx = next((e for e in directory if e.type_id == BLOCK_TYPE_CDTX), None)
+    if cdtx is not None:
+        check(
+            "34. CDTX block length >= 4 (room for the response header)",
+            cdtx.length >= _CDTX_HEADER,
+            f"got {cdtx.length}",
+        )
+        packs = cdtx.length - _CDTX_HEADER
+        if packs >= 0 and (packs % 18 == 0 or packs % 16 == 0):
+            check("35. CDTX block holds whole 18- or 16-byte packs", True)
+        elif packs >= 0:
+            print(
+                f"  [WARN] 35. CDTX block: {packs} bytes after the header are "
+                "not whole 18- or 16-byte packs (kept verbatim)"
+            )
 
     total = len(passed) + len(failed)
     print()

@@ -78,6 +78,11 @@ Track boundaries are taken from the error\-corrected full TOC; pre\-gaps, INDEX
 points, CONTROL flags, the MCN (Q\-channel Mode 2) and per\-track ISRCs
 (Q\-channel Mode 3) are assembled from the Q stream by majority vote across all
 observations of each value.
+The CD\-Text, when the disc has any, is stored as the drive returned it in its
+own container block (CDTX), unless its track range shows it belongs to another
+disc; the provenance key
+.B cdtext
+records what the lead\-in held.
 There is no second metadata pass and no second engine: if the assembly fails, the
 rip fails.
 .PP
@@ -807,7 +812,7 @@ done
 .\"
 .SS test \(em Test
 Verifies the integrity and spec\-conformance of an RBI image.
-Runs the 33 validation rules of the RBI specification, covering magic bytes,
+Runs the 35 validation rules of the RBI specification, covering magic bytes,
 format version (only major version 6 is accepted, the same as
 .B list
 and

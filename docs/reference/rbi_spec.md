@@ -1,6 +1,6 @@
 # RBI Format Specification
 ## Red Book Image — CD-DA Archive Container
-### Version 6.0 · Format version `major=6, minor=0`
+### Version 6.1 · Format version `major=6, minor=1`
 
 ---
 
@@ -12,7 +12,7 @@ RBI is deliberately CD-DA-only. It does not attempt to represent raw physical se
 
 ### Backwards compatibility
 
-**RBI v6.0 is a clean break — no backwards compatibility.** A v6.0 reader **MUST** reject any file whose `version_major != 6`. Unlike the v4→v5 transition (which kept a dual-checksum read path), v6.0 carries **no** compatibility shim: earlier containers are not migrated or read. The motivating change is the disc-level field rename (`disc_id` → `cdtext_catalog_ref`, §6.2) and the new catalogue fields (§6.3.1); a reader that accepted older files would have to recognise both field shapes indefinitely. (Historical: the fixed header was redesigned at v4.0 — 40 bytes vs. the 169-byte v3.0 header — around an extensible block-directory model.)
+**RBI v6.0 is a clean break — no backwards compatibility.** (v6.1 is a minor, backwards-compatible revision of it: it adds the optional CDTX block, §6.9.) A v6.0 reader **MUST** reject any file whose `version_major != 6`. Unlike the v4→v5 transition (which kept a dual-checksum read path), v6.0 carries **no** compatibility shim: earlier containers are not migrated or read. The motivating change is the disc-level field rename (`disc_id` → `cdtext_catalog_ref`, §6.2) and the new catalogue fields (§6.3.1); a reader that accepted older files would have to recognise both field shapes indefinitely. (Historical: the fixed header was redesigned at v4.0 — 40 bytes vs. the 169-byte v3.0 header — around an extensible block-directory model.)
 
 **Version history:**
 
@@ -25,6 +25,7 @@ RBI is deliberately CD-DA-only. It does not attempt to represent raw physical se
 | v4.1    | Added optional ART block (embedded front-cover image, JPEG) and the `art_source` / `lookup_status_art` PROV keys; backwards-compatible minor bump |
 | v5.0    | Block checksums changed from SHA-256 to BLAKE3; RLOG self-seal changed from `SHA-256:` to `BLAKE3:` label; PROV key `arip_dbar_sha256` renamed to `arip_dbar_b3sum`; breaking change from v4.x |
 | v6.0    | Disc-level field `disc_id` renamed to `cdtext_catalog_ref` (in-memory; the cdrdao `DISC_ID` TOC keyword is unchanged); added `catalog_number` / `label` / `country` PROV keys (catalogue intelligence); clean break — no read shim for v5.x or earlier |
+| v6.1    | Added optional CDTX block (the disc's CD-Text exactly as the drive returned it) and the `cdtext` PROV key; backwards-compatible minor bump (kgr, 2026-11-29) |
 
 ---
 
@@ -42,7 +43,7 @@ RBI is deliberately CD-DA-only. It does not attempt to represent raw physical se
 | Audio storage         | Raw sectors   | Raw sectors     | Raw sectors            | Raw sectors     | **Raw PCM (s16le)**         |
 | Subchannel data       | Optional      | Yes (.SUB)      | Optional               | No              | **No**                      |
 | Multi-session         | Limited       | Yes             | Yes                    | Yes             | **No (CD-DA only)**         |
-| CD-TEXT               | Yes           | Yes             | No                     | Yes (CDTX chunk)| **Yes (in TOC)**            |
+| CD-TEXT               | Yes           | Yes             | No                     | Yes (CDTX chunk)| **Yes (in TOC; raw in CDTX block, v6.1)** |
 | ISRC / MCN            | Yes           | Yes             | Yes                    | Yes             | **In TOC**                  |
 | Max file size (index) | —             | —               | 4 GB (uint32 offsets)  | 8 GB (v2 uint64)| **Unlimited (uint64)**      |
 | Extensible metadata   | No            | No              | No                     | No              | **Yes (block directory)**   |
@@ -67,6 +68,7 @@ RBI is deliberately CD-DA-only. It does not attempt to represent raw physical se
 │    ARIP block  — AccurateRip results (optional)         │
 │    RLOG block  — rip log text (optional)                │
 │    ART  block  — front-cover image, JPEG (optional)     │
+│    CDTX block  — disc CD-Text, raw (optional)           │
 │    CTDB block  — CUETools DB results (optional, reserved) │
 ├─────────────────────────────────────────────────────────┤
 │  BLOCK DIRECTORY (dir_count × 54 bytes)                 │
@@ -156,6 +158,7 @@ A reader **MUST** reject a file containing a `type_id` it does not recognise tha
 | `b"ARIP"`    | AccurateRip block| No       | Yes               | AccurateRip verification results (binary) |
 | `b"RLOG"`    | Rip log block    | No       | Yes               | Structured rip log text (UTF-8) |
 | `b"ART "`    | Album-art block  | No       | Yes               | Embedded front-cover image, JPEG (binary; see §6.8) |
+| `b"CDTX"`    | CD-Text block    | No       | Yes               | The disc's CD-Text, the raw READ TOC format `0101b` response (binary; see §6.9) |
 | `b"CTDB"`    | CUETools DB      | No       | Yes               | CUETools database results (RESERVED — format not yet defined) |
 
 A conforming writer **MUST NOT** write more than one entry of a given `type_id`. A conforming reader **MUST** reject a file containing duplicate `type_id` entries for any required block (`TOC ` or `PCM `); for optional blocks, it **SHOULD** use the first entry and warn.
@@ -496,6 +499,9 @@ The PROV block stores provenance and extended metadata that has no natural home 
 | `lookup_status_acoustid`   | As `lookup_status_cddb`, for AcoustID; `create` (which fingerprints every file, §14) also writes `partial` when some files' lookups failed and others answered (2026-11-28: Toca read `down` beside a full fingerprint match). `disabled` covers R10 offline mode, the absence of an `ACOUSTID_API_KEY`, and missing pyacoustid / libchromaprint. **A rip written on or after 2026-11-21 always records `OK`**: `empty`, `down` and `disabled` abort the rip and write nothing (kgr: a service that answers "nothing found" has failed to provide data the archive needs; the exact query and answer go to the failure report). |
 | `lookup_status_art`        | As `lookup_status_cddb`, for the album-art fetch. `OK` = an image was retrieved and embedded; `empty` = no source carried cover art; `down` = network/decode error; `disabled` = R10 offline mode (no live fetch attempted — a cover already embedded from source-file tags may still be present). **A rip written on or after 2026-11-21 always records `OK`**: `empty`, `down` and `disabled` abort the rip and write nothing (kgr: a service that answers "nothing found" has failed to provide data the archive needs; the exact query and answer go to the failure report). |
 | `lookup_status_accuraterip` | `OK` \| `empty` \| `down`. Rip only. `OK` = the dBAR was fetched and describes this disc; `empty` = AccurateRip answered but the disc is not in its database (or no block matched the disc's IDs); `down` = **no usable answer** — a network failure on both transports, or only server errors (5xx). `down` means *not verified*, and this key is the only record of that state: the ARIP block is omitted (§6.5), because status `0` (`NOT_IN_DB`) is an answer AccurateRip gave, never a stand-in for one it did not. Added 2026-09-10 — before it, an unreachable AccurateRip was stored as `NOT_IN_DB`, printed as "disc not found in database", and CTDB repair and re-read recovery were skipped without a word. **A rip written on or after 2026-11-21 always records `OK`**: `empty` and `down` abort the rip and nothing is written (`empty` is investigated as our own fault first; every earlier case was). Under `media_override=digital_media` it is `disabled`: no disc-ID database can hold such a disc, and `digital_media_consensus` replaces it. |
+| `cdtext`                   | Rip only, since format v6.1 (kgr, 2026-11-29): what the lead-in held. `present` = the drive returned CD-Text for this disc and it is stored in the CDTX block (§6.9); `absent` = the drive returned none; `rejected` = it returned CD-Text whose track range belongs to another disc (with `cdtext_rejected`), and nothing is stored; `undecodable` = it returned bytes no CD-Text decoder could read, which are stored, since nothing shows they belong to another disc. Absent from rips written before v6.1, which recorded only `cdtext_rejected`. |
+| `cdtext_rejected`          | `track_range_mismatch`. Rip only: the lead-in's CD-Text declared a track range other than the disc's (a stale capture, or a drive answering from the previously loaded disc), so its titles were not used. |
+| `isrc_vote_track_<n>`      | `<count>`. Rip only: the number of CRC-valid Q mode-3 frames attributed to track *n* whose ISRC won the per-track majority vote (at least 2 are required). Present only for a track whose ISRC was **read from the disc**; an ISRC in the TOC with no such key was supplied by a lookup. `isrc_vote_track_<n>_runner_up` = `<isrc>x<count>`, the strongest disagreeing value, when the vote was not unanimous. |
 | `subq_q_valid` | `<valid>/<sectors>`. Rip only, and written even for an empty capture (`0/0`, which counts as collapsed). The count of sectors whose subchannel Q frame passed its CRC-16, over every sector the read captured. A value near zero is a **structural** failure, not a disc property: Q is CRC-checked per sector and cannot pass by accident, so a collapse means the subchannel was sliced from the wrong bytes. That happens with a record stride the reader did not expect or a non-standard field order, and the audio sliced by the same arithmetic may be misframed with it. Writers treating it as a verification failure use a threshold of 7.5%. cdda2img wrote the container and exited 4 below it until 2026-11-21; since then such a rip, or one whose Q stream could not be anchored (`subq_layout=unanchored`), aborts and writes nothing, so a rip container written after that date always has a usable Q count. A misframed read measures 0% or 1/n for an n-sector transfer chunk. A value above zero but low is not proof of bad audio. The lowest yield measured with good audio is 13.43%, on a read while another process was using the same drive. Without contention, specific read-speed requests crater whole-pass Q to about 33–39% (RECOVERY.md), and ordinary reads measure 98–99.9%. This threshold answers a different question from RECOVERY.md's ~90% gate, which discards a disturbed **pass** for re-reading; this one flags a read whose subchannel was sliced from the wrong bytes. Added 2026-09-14. |
 | `capture_speed_honoured` | `<n>` (a multiplier, decimal string). Rip only, since 2026-11-25: the speed the drive reported adopting for the capture pass (AccuDisc `ReadStats.speed_honoured_x`), which can differ from the speed asked for when the drive quantizes the request. Absent when the engine cannot report it or the drive did not answer (never written as 0). `--digital-media` uses it as the reference its verifying re-reads must avoid (`digital_media_consensus`). |
 | `capture_cmds`             | `<stage>:<n>`, comma-separated, stages with a non-zero count, e.g. `stream:1484,fallback:6,qpos:24,far:30,speed:2`; `none` when every count is zero. The engine operations the capture pass issued, per stage (`ReadStats.cmds`). Rip only, since 2026-11-25 (kgr: record which mechanism did the capture's work), with AccuDisc 0.53.0 or later (feature `effort_stats`); absent on an older engine, never written as zeros. The capture asks for none of the engine's opt-in recovery, so on a normal rip only these stages can appear: `stream` (the transfers themselves), `fallback` (single-sector reads after a failed transfer, `retries` each), `qpos` (the always-on Q-position rescue), `far` (the far reads before each re-attempt) and `speed` (the speed set and read-backs). Whether the rescue catches a damaged sector varies from pass to pass on the same disc (AccuDisc 2026-11-25ad), so compare runs on these, not only on whether a track later passed AccurateRip. |
@@ -814,13 +820,52 @@ never persisted.
 
 ---
 
+### 6.9 CDTX Block (`b"CDTX"`)
+
+The CDTX block stores the disc's CD-Text **exactly as the drive returned it**:
+the READ TOC/PMA/ATIP format `0101b` response read from the lead-in (MMC-3
+Annex J), byte for byte. Added in format v6.1 (kgr, 2026-11-29); a v6.0 reader
+treats it as an unrecognised block and skips it (`BLOCK_FLAG_SKIP` is mandatory).
+At most one CDTX block may be present.
+
+The block is an archival record of what the disc carries. It is **not** the
+source of the TOC's `CD_TEXT` section, which is written from the confirmed
+metadata (§6.1), and the two can differ. Nothing in this revision reads the
+block back into the pipeline.
+
+#### 6.9.1 Binary layout
+
+The block is the response verbatim, with no header of its own:
+
+| Offset | Size | Type       | Field         | Description |
+|--------|------|------------|---------------|-------------|
+| 0      | 2    | uint16 BE  | `data_length` | The response's own length field: bytes that follow it (MMC) |
+| 2      | 2    | bytes      | reserved      | As returned (MMC: reserved) |
+| 4      | n    | bytes      | `packs`       | CD-Text packs, normally 18 bytes each (a drive that strips the per-pack CRC returns 16) |
+
+A writer **MUST NOT** alter, re-order, or re-pack the bytes, and **MUST NOT**
+drop packs that fail their CRC: the block records the read, and a decoder
+judges the packs. `data_length` is stored as returned and is not required to
+equal `length − 2`.
+
+#### 6.9.2 When it is written
+
+A rip writes the block when the drive returned CD-Text for the disc and the
+CD-Text was not shown to belong to another disc: a block whose declared track
+range (SIZE_INFO, else its titled tracks) differs from the disc's is discarded
+as stale or foreign and is **not** stored. The PROV key `cdtext` (§6.3.1)
+records the outcome on every rip, including the rips that store nothing.
+`create` and `import` do not write the block in this revision.
+
+---
+
 ## 7. Validation Rules
 
-A conforming reader **MUST** enforce (33 rules):
+A conforming reader **MUST** enforce (35 rules):
 
 1. `magic == b'RBIMAGE\x00'`
 2. `version_major == 6` (reject if not equal — v6.0 is a clean break, §1)
-3. `version_minor` known to this revision is `0`; a reader **MUST** warn (not reject) when `version_minor` exceeds the highest minor it understands, and **MAY** attempt to read, since minor increments are intended to be backwards-compatible
+3. `version_minor` known to this revision is `0` or `1`; a reader **MUST** warn (not reject) when `version_minor` exceeds the highest minor it understands, and **MAY** attempt to read, since minor increments are intended to be backwards-compatible
 4. `flags & 0xAAAAAAAA == 0` — no odd-position (must-understand) flag bit is set, since this revision defines none; reject otherwise. An unknown *even*-position bit is not grounds for rejection (§4.2)
 5. `reserved == b'\x00' × 7`
 6. `1 <= track_count <= 99`
@@ -851,6 +896,8 @@ A conforming reader **MUST** enforce (33 rules):
 31. `PCM.length == Σ (pregap_frames + duration_frames) × 2352` over the TOC block's tracks (§6.2.1) — the PCM block holds exactly the audio the TOC describes, and a whole number of CD frames
 32. Every directory entry whose `type_id` this revision does not define has `BLOCK_FLAG_SKIP` set (§3, §5.3); reject otherwise — an unknown block its writer did not mark skippable is one this reader cannot safely ignore
 33. For every directory entry whose `type_id` this revision defines: the reserved `block_flags` bits (`0xFFFE`) are `0`, `TOC ` and `PCM ` do not set `BLOCK_FLAG_SKIP`, and every optional block does (§5.3, §5.4)
+34. CDTX block (if present): `length >= 4` (room for the response header, §6.9.1)
+35. CDTX block (if present): `(length − 4)` is a whole number of 18-byte or 16-byte packs; a reader **SHOULD** warn rather than reject otherwise (the block carries `BLOCK_FLAG_SKIP` and is a verbatim record)
 
 ---
 

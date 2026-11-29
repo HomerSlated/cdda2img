@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **`import`** — import a foreign disc image (cdrdao TOC+BIN, DDP 2.0 / GEAR Pro, Nero NRG, CloneCD CCD/IMG, or PlexTools PXI)
 - **`extract`** — extract to per-track FLAC + CUE, or a TOC + s16le WAV image, or both
 - **`list`** — list container sections and track index with offsets and checksums
-- **`test`** — verify all block checksums and structural invariants (the spec's 33 validation rules, incl. §6.2.1 PCM-vs-TOC geometry; exits 1 on failure)
+- **`test`** — verify all block checksums and structural invariants (the spec's 35 validation rules, incl. §6.2.1 PCM-vs-TOC geometry; exits 1 on failure)
 - **`burn`** — burn an RBI back to a blank CD-DA disc via AccuDisc (`write --toc --bin`; `--simulate` for a laser-off test write); `--speed` defaults to **8x** (`disc_writer.DEFAULT_BURN_SPEED`, shared with `setup --write-offset`; kgr, 2026-10-02, was 4). AccuDisc 0.48.0 can refuse a burn before writing when the drive does not hold mode page 05 (`WriteParams`, seam token `write_params`, raised here as `accudisc_reader.BurnRefused`): the disc is still blank, so neither `burn` nor the write-offset loop reports a failed burn or asks for another disc. Feature-detected, so an older engine is unaffected. Every failed burn returns the engine's log lines with the exception text last (kgr, 2026-10-06): the exception text is generic and the log is where AccuDisc says what happened
 - **`mount`** — extract a TOC+BIN scratch copy and load it into a cdemu virtual slot
 - **`catalogue`** — browse the local disc catalogue (summary, search, per-disc detail)
@@ -467,9 +467,9 @@ The seven `log.warning`/`log.info` sites in `accudisc_reader`/`subq_toc` were de
 - **`audition.py`** — ffplay subprocess wrapper for interactive audition (pause/resume via SIGSTOP/SIGCONT)
 - **`track_preview.py`** — cosmetic track-1 audio preview for the `rip` pipeline: grabs track 1 via `accudisc_reader.read_span` (through the seam — cd-paranoia has no role anywhere in `src/`), loops it via ffplay in the background during the rip; best-effort (never fails a rip)
 
-## RBI Format (v6.0)
+## RBI Format (v6.1)
 
-40-byte fixed header: magic `RBIMAGE\x00`, version `6.0`, flags (uint32), track count (uint8), disc number/total (uint8/uint8), PCM parameters (sample rate uint32, channels uint8, bit depth uint8), block-directory offset (uint64), directory entry count (uint16), reserved bytes. The block directory is appended at end-of-file: each entry is 54 bytes (type ID, flags, offset, length, BLAKE3). v6.0 is a clean break from v5.0: `RBIDisc.disc_id` was renamed to `cdtext_catalog_ref` and the catalogue fields `catalog_number` / `label` / `country` were added; there is no read shim for v5.0 files.
+40-byte fixed header: magic `RBIMAGE\x00`, version `6.1`, flags (uint32), track count (uint8), disc number/total (uint8/uint8), PCM parameters (sample rate uint32, channels uint8, bit depth uint8), block-directory offset (uint64), directory entry count (uint16), reserved bytes. The block directory is appended at end-of-file: each entry is 54 bytes (type ID, flags, offset, length, BLAKE3). v6.0 is a clean break from v5.0: `RBIDisc.disc_id` was renamed to `cdtext_catalog_ref` and the catalogue fields `catalog_number` / `label` / `country` were added; there is no read shim for v5.0 files. v6.1 (2026-11-29, kgr) is a backwards-compatible minor revision adding the optional CDTX block.
 
 Variable-length blocks (TOC and PCM are mandatory; the rest are optional and signalled by directory presence):
 
@@ -480,6 +480,7 @@ Variable-length blocks (TOC and PCM are mandatory; the rest are optional and sig
 | RGDB | 17 + 12×N bytes: per-track and album EBU R128 gain, peak, and LRA (float32) |
 | ARIP | 13 + 15×N bytes: per-track AccurateRip v1/v2 CRCs, confidence, status, disc IDs |
 | RLOG | Structured rip log: drive, engine, offsets, per-track AR results; BLAKE3 self-seal |
+| CDTX | The disc's CD-Text exactly as the drive returned it (raw READ TOC format 0101b response; rip only, v6.1). Archival record only: nothing reads it back, and PROV `cdtext` = `present`\|`absent`\|`rejected`\|`undecodable` says what the lead-in held. CD-Text whose track range belongs to another disc is not stored |
 | PCM | Raw s16le — no WAV wrapper; parameters stored in fixed header |
 
 Each block carries its BLAKE3 digest in the directory entry (SHA-256 in v4.x). `BLOCK_FLAG_SKIP` signals blocks safe to ignore for forwards compatibility. Pre-gap audio is stored contiguously in the PCM block; the TOC records the pre-gap duration separately so extraction skips it cleanly.

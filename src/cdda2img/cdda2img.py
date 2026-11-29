@@ -3756,8 +3756,12 @@ def _finalize_import(
     preferred_country: list[str] | None = None,
     archival: bool = False,
     digital_media: bool = False,
+    cdtext_block: bytes | None = None,
 ) -> Path:
     """Shared post-rip/import pipeline: lookups → metadata menu → TOC → RG → container.
+
+    *cdtext_block* (``rip``) is the disc's CD-Text as the drive returned it; it is
+    stored verbatim in the CDTX block (rbi_spec §6.9) and nothing else reads it.
 
     *archival* (``rip``): a service that did not answer aborts the run
     (:func:`_require_service_answers`) before the metadata menu, so nobody sits
@@ -3949,6 +3953,7 @@ def _finalize_import(
         extra_flags=FLAG_MASTER_MODE,
         quiet=ui is not None,
         album_art=album_art,
+        cdtext_block=cdtext_block,
     )
     # register_rbi() has interactive input() prompts — pause TUI before handing
     # the terminal over so they're visible. No resume needed; this is the last step.
@@ -8969,6 +8974,7 @@ def rip_image(  # noqa: C901
             preferred_country=cfg.preferred_country,
             archival=True,
             digital_media=digital_media,
+            cdtext_block=info.cdtext_raw,
         )
     finally:
         _stop_preview(track_preview)
