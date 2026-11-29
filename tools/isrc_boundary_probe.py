@@ -63,7 +63,13 @@ def _drive_claim(device: str):
 
 def _frame(sector: bytes, kind: str):
     """(crc, ChannelQ) for one sector's Q. Formatted Q's CRC is optional (MMC-5
-    Table 368): 'none' when the drive left bytes 10-11 zero."""
+    Table 368): 'none' when the drive left bytes 10-11 zero.
+
+    The PX-716A (FW 1.11) returns formatted-Q POSITION frames with bytes 1-9
+    converted from BCD to binary and the disc's own CRC (computed over the BCD
+    bytes) kept, so they read 'bad' here and must never be BCD-decoded or taken
+    as damage; mode-3 (ISRC) frames pass through unchanged and verify (AccuDisc
+    2026-11-29h, measured on 2724 of 2726 frames from this tool's dumps)."""
     from cdda2img.subchannel import decode_q
 
     q = decode_q(sector if kind == "raw" else sector[:12])

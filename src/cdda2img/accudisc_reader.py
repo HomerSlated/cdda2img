@@ -3578,7 +3578,9 @@ class SubchannelReader:
     ) -> bytes:
         """``count`` sectors of raw subchannel from *lba*, 96 bytes each; with
         *formatted_q*, the drive-formatted Q instead, 16 bytes each (MMC-5 Table
-        368: Q in bytes 0-9, an OPTIONAL CRC in 10-11 a drive may leave zero).
+        368: Q in bytes 0-9, an OPTIONAL CRC in 10-11 a drive may leave zero;
+        the PX-716A converts position fields to binary and keeps the disc's BCD
+        CRC, so its position frames fail the CRC without being damaged).
         *speed_x* sets this read's speed and is not restored, as for every read
         here. No re-read option is set, so the engine re-reads only through the
         raw-sub Q-position rescue, which ``last_cmds`` shows."""
