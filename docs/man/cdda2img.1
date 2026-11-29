@@ -480,8 +480,16 @@ provenance explaining the failed verification exists only inside it.
 .\"
 .SS create \(em Create
 Creates one or more RBI images from a directory of audio files.
-Files are grouped into CD\-sized batches (up to 99 tracks, up to 80 minutes)
-according to the chosen batching strategy.
+.B create
+archives a release the files match: its media decide the discs.
+When the files match no release, nothing is built and
+.B create
+exits with status 1 (status 2 when MusicBrainz did not answer).
+To make discs of your own from the files instead, ask for a compilation with
+.BR \-\-compilation ;
+its files are grouped into CD\-sized batches (up to 99 tracks, up to 80
+minutes) by
+.BR \-\-strategy .
 Each track is transcoded to Red Book PCM (44100\~Hz, 16\-bit, stereo) via PyAV.
 .PP
 When every file of a disc names the same MusicBrainz release in its tags
@@ -537,9 +545,17 @@ Skips loudness analysis.
 No ReplayGain block is written.
 .RE
 .TP
+.B \-\-compilation
+Make discs of your own from the files, laid out by
+.BR \-\-strategy ,
+rather than archiving a release.
+.TP
 .BI \-\-strategy " {fcfs|aatc|best|meta}"
-Disc batching strategy (default:
+Disc batching strategy for a compilation (default:
 .BR aatc ).
+Only with
+.BR \-\-compilation :
+on its own it is a usage error (status 1).
 .RS
 .TP
 .B fcfs
@@ -1645,7 +1661,7 @@ Use global bin\-packing to minimise disc count across a large collection:
 .PP
 .RS
 .nf
-cdda2img create /music/album \-\-strategy best
+cdda2img create /music/mix \-\-compilation \-\-strategy best
 .fi
 .RE
 .PP

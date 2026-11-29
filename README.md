@@ -216,7 +216,7 @@ uv run python -m cdda2img rip --loudness none --output mydisc.rbi
 
 # Create an RBI from a directory of audio files
 uv run python -m cdda2img create /music/album
-uv run python -m cdda2img create /music/album --silence trim --loudness rg --strategy best
+uv run python -m cdda2img create /music/mix --compilation --strategy best
 uv run python -m cdda2img create /music/album --silence notrim --loudness none
 uv run python -m cdda2img create /music/album --silence-threshold 60
 
@@ -258,7 +258,7 @@ uv run python -m cdda2img mount album.rbi
 uv run python -m cdda2img mount album.rbi --slot 1 --mnt-dir /tmp/mnt
 ```
 
-**Batching strategies** (`--strategy`):
+**Batching strategies** (`--strategy`, only with `--compilation`: without it, `create` archives the release the files match, and stops when they match none):
 
 | Strategy | Description |
 |----------|-------------|

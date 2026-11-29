@@ -63,6 +63,14 @@ F1-F12 with kgr's rulings (F1, F4, F11, F12 built; F3, F9 removed; F2, F7 no cha
 - ⏸ **Deferred until more testing:** tier C on two contradictions instead of one
   (§14, kgr leans that way); the §14.8 "irreconcilable" thresholds (`TITLE_MATCH`,
   runtime limits).
+- 🔨 **`create --compilation`** (kgr, 2026-11-29; in progress). Ruled: `--strategy` only
+  with `--compilation` (exit 1 otherwise, BUILT); no release and no `--compilation`: nothing
+  built (exit 1, or 2 when MusicBrainz did not answer, BUILT). Next: each batch checked
+  against the releases (one medium exactly, every track, same order); matched batches take
+  the normal disambiguation path; unmatched ones are named by the user (album, artist e.g.
+  Various Artists), and under `--auto` are not written (exit 3 after the matched ones);
+  compilations keep recording-level ISRCs; §14.13's one-album checks skipped. Then replace
+  OR-Tools (`best`). Earlier note:
 - ⏸ **`create --strategy`: compilations, not archives** (not high priority). Since §14.12
   a release's media decide `create`'s discs, so `--strategy` batches only an input no
   release matched. kgr: keep it, but those containers "will not be authoritative

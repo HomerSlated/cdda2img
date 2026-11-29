@@ -169,7 +169,11 @@ def _evidence(album: str | None = "Night and Day", artist: str | None = "Joe Jac
 
 
 def _identify(
-    prov: dict[str, str], *, interactive: bool = False, evidence=None
+    prov: dict[str, str],
+    *,
+    interactive: bool = False,
+    evidence=None,
+    compilation: bool = False,
 ) -> cli.FileIdentity:
     return cli._identify_files(
         [],
@@ -177,7 +181,20 @@ def _identify(
         evidence=evidence or _evidence(),
         interactive=interactive,
         tui=False,
+        compilation=compilation,
     )
+
+
+def _no_release(prov: dict[str, str], **kw) -> int:
+    """No release matched: the run stops (kgr, 2026-11-29). Returns the exit code."""
+    from cdda2img.rip_abort import RipAborted
+
+    with pytest.raises(RipAborted) as e:
+        _identify(prov, **kw)
+    abort = e.value
+    assert isinstance(abort, RipAborted)
+    assert "no release matches" in abort.reason
+    return abort.code
 
 
 def test_the_tagged_release_in_tier_a_is_the_pressing(
@@ -210,19 +227,22 @@ def test_several_untagged_pressings_record_the_album_only(
 
 
 def test_unattended_never_takes_tier_b(monkeypatch: pytest.MonkeyPatch) -> None:
+    from cdda2img.rip_abort import EXIT_FIX_INVOCATION
+
     _wire(monkeypatch, _folder(4), [0, 1, 2, 3], [_release()])  # a bonus file
     prov: dict[str, str] = {}
-    ident = _identify(prov)
-    assert ident.meta is None and ident.keep == [0, 1, 2, 3]
+    assert _no_release(prov) == EXIT_FIX_INVOCATION
     assert prov["file_match_rejected"] == "no_tier_a"
 
 
 def test_a_release_missing_a_folder_track_is_rejected(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    from cdda2img.rip_abort import EXIT_FIX_INVOCATION
+
     _wire(monkeypatch, _folder(2), [0, 1], [_release()])  # the folder lacks track 3
     prov: dict[str, str] = {}
-    assert _identify(prov).meta is None
+    assert _no_release(prov) == EXIT_FIX_INVOCATION
     assert prov["file_match_rejected"] == "missing_tracks"
 
 
@@ -607,9 +627,11 @@ def test_the_release_browse_sets_the_user_agent_first(
 
 
 def test_finding_nothing_is_recorded(monkeypatch: pytest.MonkeyPatch) -> None:
+    from cdda2img.rip_abort import EXIT_FIX_INVOCATION
+
     _wire(monkeypatch, _folder(tagged=None), [0, 1, 2], [])
     prov: dict[str, str] = {}
-    assert _identify(prov).meta is None
+    assert _no_release(prov) == EXIT_FIX_INVOCATION
     assert prov["file_match_rejected"] == "no_candidates"
 
 
@@ -659,9 +681,12 @@ def test_one_release_of_a_complete_set_is_the_pressing(
 def test_an_outage_while_gathering_is_not_nothing_found(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    from cdda2img.rip_abort import EXIT_RETRY_LATER
+
     _gathered(monkeypatch, cli.Gathered([], {}, 0, 0, True), [])
     prov: dict[str, str] = {}
-    assert _identify(prov).meta is None
+    # MusicBrainz did not answer: retry later, not "make a compilation".
+    assert _no_release(prov) == EXIT_RETRY_LATER
     assert prov["file_match_rejected"] == "unanswered"
 
 
@@ -711,12 +736,15 @@ def test_the_real_release_screen(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_nothing_named_aborts_unattended(monkeypatch: pytest.MonkeyPatch) -> None:
-    """No release and no album/artist tags: --auto writes nothing (exit 3)."""
-    from cdda2img.rip_abort import EXIT_INVESTIGATE, RipAborted
+    """No release and no album/artist tags: --auto writes nothing. Without
+    --compilation that is exit 1 (kgr, 2026-11-29: no release, no archive); as a
+    compilation, still exit 3 (nothing names it)."""
+    from cdda2img.rip_abort import EXIT_FIX_INVOCATION, EXIT_INVESTIGATE, RipAborted
 
     _wire(monkeypatch, _folder(tagged=None), [0, 1, 2], [])
+    assert _no_release({}, evidence=_evidence(None, None)) == EXIT_FIX_INVOCATION
     with pytest.raises(RipAborted) as e:
-        _identify({}, evidence=_evidence(None, None))
+        _identify({}, evidence=_evidence(None, None), compilation=True)
     abort = e.value
     assert isinstance(abort, RipAborted) and abort.code == EXIT_INVESTIGATE
 
@@ -724,10 +752,16 @@ def test_nothing_named_aborts_unattended(monkeypatch: pytest.MonkeyPatch) -> Non
 def test_the_tags_name_the_album_when_no_release_does(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """The control: album and artist tags are a deduction; no abort, no question."""
+    """Tags naming the album are not a release: without --compilation the run
+    stops (kgr, 2026-11-29); as a compilation they name it."""
+    from cdda2img.rip_abort import EXIT_FIX_INVOCATION
+
     _wire(monkeypatch, _folder(tagged=None), [0, 1, 2], [])
+    assert (
+        _no_release({}, evidence=_evidence("Obscure", "Nobody")) == EXIT_FIX_INVOCATION
+    )
     prov: dict[str, str] = {}
-    ident = _identify(prov, evidence=_evidence("Obscure", "Nobody"))
+    ident = _identify(prov, evidence=_evidence("Obscure", "Nobody"), compilation=True)
     assert (ident.album, ident.artist) == ("Obscure", "Nobody")
     assert prov["album_source"] == "tags"
 
@@ -760,9 +794,24 @@ def test_interactive_keeps_the_users_words_when_nothing_is_found(
     _wire(monkeypatch, _folder(tagged=None), [0, 1, 2], [])
     with patch("cdda2img.metadata_menu._prompt", side_effect=["Home Tape", "Me"]):
         prov: dict[str, str] = {}
-        ident = _identify(prov, interactive=True, evidence=_evidence(None, None))
+        ident = _identify(
+            prov, interactive=True, evidence=_evidence(None, None), compilation=True
+        )
     assert (ident.meta, ident.album, ident.artist) == (None, "Home Tape", "Me")
     assert prov["album_source"] == "user"
+
+
+def test_interactive_without_compilation_searches_then_stops(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The user is still asked and the answer searched; nothing found stops the
+    run instead of archiving the user's words (kgr, 2026-11-29)."""
+    from cdda2img.rip_abort import EXIT_FIX_INVOCATION
+
+    _wire(monkeypatch, _folder(tagged=None), [0, 1, 2], [])
+    with patch("cdda2img.metadata_menu._prompt", side_effect=["Home Tape", "Me"]):
+        code = _no_release({}, interactive=True, evidence=_evidence(None, None))
+    assert code == EXIT_FIX_INVOCATION
 
 
 def test_a_blank_album_stops_the_run(monkeypatch: pytest.MonkeyPatch) -> None:

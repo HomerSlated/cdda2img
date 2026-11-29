@@ -153,8 +153,12 @@ def parse_args() -> argparse.Namespace:
               --silence-threshold N Silence detection threshold in -dBFS (default: 55)
               --loudness {rg|none}  rg: measure EBU R128 and embed RG block (default)
                                     none: skip loudness analysis
+              --compilation         Make discs of your own (a compilation) from the files,
+                                    laid out by --strategy (default aatc). Without it,
+                                    create archives only a release the files match, and
+                                    stops when they match none (kgr, 2026-11-29)
               --strategy {fcfs,aatc,best,meta}
-                                    Disc batching strategy (default: aatc)
+                                    Disc batching strategy for --compilation (only with it)
                 fcfs  first-come-first-served: fill one disc in input order, stop
                 aatc  all-as-they-come: fill discs in input order, as many as needed
                 best  global bin-packing to minimise total disc count (order not preserved)
@@ -271,10 +275,17 @@ def parse_args() -> argparse.Namespace:
         help="rg: embed EBU R128 ReplayGain block (default); none: skip loudness analysis",
     )
     c.add_argument(
+        "--compilation",
+        action="store_true",
+        help="Make discs of your own from the files, laid out by --strategy; "
+        "without it, create archives only a release the files match",
+    )
+    c.add_argument(
         "--strategy",
-        default=DEFAULT_STRATEGY,
+        default=None,
         choices=["fcfs", "aatc", "best", "meta"],
-        help="Disc batching strategy (default: aatc)",
+        help=f"Disc batching strategy, only with --compilation "
+        f"(default: {DEFAULT_STRATEGY})",
     )
     c.add_argument(
         "--preserve-pregaps",
@@ -741,7 +752,19 @@ def parse_args() -> argparse.Namespace:
         f"(default: {DEFAULT_BURN_SPEED})",
     )
 
-    return parser.parse_args()
+    args = parser.parse_args()
+    if (
+        getattr(args, "cmd", None) == "create"
+        and args.strategy is not None
+        and not args.compilation
+    ):
+        # kgr, 2026-11-29: a strategy's discs are the user's own layout, so it is
+        # asked for only as a compilation. Exit 1 (_Parser.error): fix the command.
+        parser.error(
+            "--strategy lays out a compilation and needs --compilation; "
+            "without it, create archives the release the files match"
+        )
+    return args
 
 
 def _add_release_provenance(provenance: dict, disc: RBIDisc) -> None:  # noqa: C901
@@ -886,6 +909,7 @@ def create_image(
     strategy: str = DEFAULT_STRATEGY,
     output: Path | None = None,
     silence_threshold: int = 55,
+    compilation: bool = False,
     capacity: int = MAX_RUNTIME_MINUTES,
     low_dr_threshold: float = 5.0,
     tui: bool = True,
@@ -918,6 +942,7 @@ def create_image(
         interactive=_interactive(auto),
         tui=tui,
         preferred_country=preferred_country,
+        compilation=compilation,
     )
     batches, disc_metas, shared["disc_layout"] = _create_batches(
         audio, ident, strategy, capacity
@@ -3004,6 +3029,31 @@ def _settle_files(
     )
 
 
+def _no_release(provenance: dict[str, str]) -> RipAborted:
+    """No release matches the files and no compilation was asked for (kgr,
+    2026-11-29): nothing is built. Exit 2 when MusicBrainz did not answer (the
+    same run may find it later), else exit 1 (the command must change)."""
+    why = provenance.get("file_match_rejected") or provenance.get(
+        "release_selection", "no_candidates"
+    )
+    unanswered = why == "unanswered" or provenance.get("file_match_incomplete") == (
+        "errors"
+    )
+    return RipAborted(
+        EXIT_RETRY_LATER if unanswered else EXIT_FIX_INVOCATION,
+        "create: no release matches these files; nothing was written",
+        [
+            f"file_match_rejected={why}",
+            "MusicBrainz did not answer; re-run later."
+            if unanswered
+            else "create archives a release the files match. To make discs of "
+            "your own from them, re-run with --compilation (and --strategy to "
+            "choose how they are laid out).",
+        ],
+        context=dict(provenance),
+    )
+
+
 def _not_identified(provenance: dict[str, str], why: str) -> RipAborted:
     return RipAborted(
         EXIT_INVESTIGATE,
@@ -3024,11 +3074,14 @@ def _ask_album(
     *,
     tui: bool,
     preferred_country: Sequence[str],
+    compilation: bool = True,
 ) -> FileIdentity:
     """Interactive, at the end (kgr, 2026-11-28: *"ask the user at the end, ... not
     at the beginning when the user may genuinely not ever know the answer"*): the
     album and artist, which are then searched for; a release found is offered as
-    usual, else the user's words are the metadata. A blank album stops the run."""
+    usual, else, for a *compilation*, the user's words are the metadata, and
+    otherwise nothing is (the caller stops: no release, no archive). A blank
+    album stops the run."""
     from cdda2img.metadata_menu import _header, _prompt
 
     _header("Album not identified")
@@ -3057,6 +3110,8 @@ def _ask_album(
     if ident.meta is not None and ident.meta.album:
         provenance["album_source"] = "release"
         return ident
+    if not compilation:
+        return ident
     provenance["album_source"] = "user"
     return ident._replace(album=album, artist=artist or None)
 
@@ -3069,11 +3124,17 @@ def _identify_files(
     interactive: bool,
     tui: bool,
     preferred_country: Sequence[str] = (),
+    compilation: bool = False,
 ) -> FileIdentity:
     """``create``: identify the release the whole input is (trust_model_design.md
     §14), once, before any batching (kgr, 2026-11-28, option 2): the chosen
-    release's media then decide the discs. When nothing names the album and its
-    artist, ``--auto`` aborts and an interactive run asks at the end."""
+    release's media then decide the discs.
+
+    **No release, no archive** (kgr, 2026-11-29): without *compilation* a run whose
+    files match no release stops before anything is built (exit 1: re-run with
+    ``--compilation`` to make discs of one's own; exit 2 when MusicBrainz did not
+    answer). An interactive run whose tags do not name the album is still asked for
+    it, and the answer searched; a release found that way is archived."""
     provenance["lookup_status_acoustid"] = evidence.acoustid_status
     folder, order = evidence.whole, evidence.order
     metas, formats = _gather_tagged(files, provenance)
@@ -3095,6 +3156,19 @@ def _identify_files(
     if ident.meta is not None and ident.meta.album and ident.meta.artist:
         provenance["album_source"] = "release"
         return ident
+    if not compilation:
+        if interactive and not (evidence.album and evidence.artist):
+            ident = _ask_album(
+                folder,
+                order,
+                provenance,
+                tui=tui,
+                preferred_country=preferred_country,
+                compilation=False,
+            )
+            if ident.meta is not None:
+                return ident
+        raise _no_release(provenance)
     if evidence.album and evidence.artist:
         provenance["album_source"] = "tags"
         return ident._replace(album=evidence.album, artist=evidence.artist)
@@ -9396,7 +9470,8 @@ def _dispatch(args: argparse.Namespace) -> int:
             args.input_dir,
             silence_mode=args.silence,
             loudness=args.loudness,
-            strategy=args.strategy,
+            strategy=args.strategy or DEFAULT_STRATEGY,
+            compilation=args.compilation,
             output=args.output,
             silence_threshold=(
                 args.silence_threshold
