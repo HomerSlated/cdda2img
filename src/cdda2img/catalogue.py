@@ -667,3 +667,80 @@ def synthesised_mcn_container(mcn: str, disc_id: str) -> Path | None:
         if ours == disc_id:
             return path
     return None
+
+
+def pressed_isrc_source(
+    disc_id: str, track_count: int
+) -> tuple[Path, dict[int, str]] | None:
+    """The catalogued container with this MusicBrainz *disc_id*, and the ISRCs it
+    records as burned into a **pressed** disc (track -> ISRC); ``None`` when no
+    catalogued container has the disc ID.
+
+    kgr, 2026-11-29: a CD-R's ISRCs are kept "only if the source was pressed
+    disc"; otherwise they are looked-up values our burn copied, and are treated
+    as absent. The source's PROV ``isrc_burned_in`` names its pressed-disc
+    ISRCs; a container written before that key existed counts the tracks with an
+    ``isrc_vote_track_<n>`` beside ``media_type=pressed``. Read-only."""
+    import sqlite3
+
+    from cdda2img.cdrdao_reader import parsed_to_rbi_disc
+    from cdda2img.container import _parse_provenance, read_header
+    from cdda2img.mb_lookup import disc_id_from_rbi
+    from cdda2img.rbi_format import BLOCK_TYPE_PROV, BLOCK_TYPE_TOC
+    from cdda2img.toc_parser import parse_toc
+
+    enabled, cfg_path, _policy = _get_catalogue_config()
+    db_path = cfg_path or catalogue_db_path()
+    if not enabled or not db_path.exists():
+        return None
+    try:
+        with contextlib.closing(
+            sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        ) as conn:
+            rows = conn.execute(
+                "SELECT file_path FROM catalogue WHERE track_count = ?", (track_count,)
+            ).fetchall()
+    except sqlite3.Error as exc:
+        log.warning("Catalogue not readable for the ISRC check: %s", exc)
+        return None
+    for (file_path,) in rows:
+        path = Path(file_path)
+        try:
+            header = read_header(path)
+            toc_e = header.find_block(BLOCK_TYPE_TOC)
+            prov_e = header.find_block(BLOCK_TYPE_PROV)
+            if toc_e is None or prov_e is None:
+                continue
+            with path.open("rb") as f:
+                f.seek(toc_e.offset)
+                parsed = parse_toc(f.read(toc_e.length))
+                f.seek(prov_e.offset)
+                prov = _parse_provenance(f.read(prov_e.length))
+        except (OSError, ValueError) as exc:
+            log.debug("ISRC check skipped %s: %s", path, exc)
+            continue
+        if disc_id_from_rbi(parsed_to_rbi_disc(parsed)) != disc_id:
+            continue
+        return path, burned_in_isrcs(
+            prov, {t.track_number: t.isrc for t in parsed.tracks}
+        )
+    return None
+
+
+def burned_in_isrcs(
+    prov: dict[str, str], toc_isrcs: dict[int, str | None]
+) -> dict[int, str]:
+    """Track -> ISRC for the TOC ISRCs a container's PROV records as read from a
+    pressed disc (see :func:`pressed_isrc_source`)."""
+    if "isrc_burned_in" in prov:
+        tracks = {int(n) for n in prov["isrc_burned_in"].split(",") if n.isdigit()}
+    elif prov.get("media_type") == "pressed":
+        prefix = "isrc_vote_track_"
+        tracks = {
+            int(k[len(prefix) :])
+            for k in prov
+            if k.startswith(prefix) and k[len(prefix) :].isdigit()
+        }
+    else:
+        tracks = set()
+    return {n: code for n in tracks if (code := toc_isrcs.get(n))}

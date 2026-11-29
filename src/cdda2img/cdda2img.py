@@ -4818,6 +4818,57 @@ def _ignore_our_synthesised_mcn(disc: RBIDisc, provenance: dict[str, str]) -> No
     disc.catalog = None
 
 
+def _ignore_looked_up_cdr_isrcs(disc: RBIDisc, provenance: dict[str, str]) -> None:
+    """A CD-R's ISRCs are kept only where our catalogued container of the pressed
+    disc records them as read from it (kgr, 2026-11-29: "keep them only if the
+    source was pressed disc, otherwise we'll use the looked-up values"). Every
+    other ISRC the CD-R carries is a looked-up value our burn copied, and is
+    treated as absent: no vote, score or tally, and a fresh lookup supplies the
+    track's ISRC. A kept one is marked burned in.
+
+    Unknown provenance (no catalogued container with this disc ID) counts as not
+    pressed: unlike the MCN rule, where not knowing lets the MCN stand, this rule
+    keeps an ISRC only on positive evidence. PROV ``isrc_ignored`` (the source,
+    or ``no_catalogued_source``) and ``isrc_ignored_track_<n>`` (the value); the
+    track's ``isrc_vote_track_<n>`` keys go, since its TOC ISRC is no longer the
+    one read."""
+    from cdda2img.catalogue import pressed_isrc_source
+    from cdda2img.mb_lookup import disc_id_from_rbi
+
+    if not any(t.isrc for t in disc.tracks):
+        return
+    disc_id = disc_id_from_rbi(disc)
+    found = pressed_isrc_source(disc_id, len(disc.tracks)) if disc_id else None
+    pressed = found[1] if found is not None else {}
+    ignored = []
+    for t in disc.tracks:
+        if not t.isrc:
+            continue
+        if pressed.get(t.track_number) == t.isrc:
+            t.isrc_burned_in = True
+            continue
+        ignored.append(t.track_number)
+        provenance[f"isrc_ignored_track_{t.track_number}"] = t.isrc
+        provenance.pop(f"isrc_vote_track_{t.track_number}", None)
+        provenance.pop(f"isrc_vote_track_{t.track_number}_runner_up", None)
+        t.isrc = None
+        t.isrc_burned_in = False
+    if ignored:
+        provenance["isrc_ignored"] = (
+            f"looked_up:{found[0].name}"
+            if found is not None
+            else "no_catalogued_source"
+        )
+        print(
+            f"  {len(ignored)} CD-R ISRC(s) ignored: "
+            + (
+                f"{found[0].name} records them as looked up, not read from a pressed disc."
+                if found is not None
+                else "no catalogued container shows they came from a pressed disc."
+            )
+        )
+
+
 def _require_media_decision(kind: str, evidence: str, override: str | None) -> None:
     """Refuse a disc whose type needs the user's word (kgr, 2026-11-21).
 
@@ -8995,6 +9046,8 @@ def rip_image(  # noqa: C901
         _require_every_track_verified(ar_verify.tracks, recovery_outcomes, provenance)
         if media.kind == "recordable" and disc.catalog:
             _ignore_our_synthesised_mcn(disc, provenance)
+        if media.kind != "pressed" and not digital_media:
+            _ignore_looked_up_cdr_isrcs(disc, provenance)
         rbi_path = _finalize_import(
             disc,
             temp.pcm_file,
