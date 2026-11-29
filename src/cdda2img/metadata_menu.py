@@ -876,3 +876,7 @@ def _record_pressing_outcome(provenance: dict[str, str], ctl) -> None:
         # release — including the single-match path, where this controller has
         # no candidate list to read it from.
         provenance["release_disambiguation"] = ctl.pressing_selected.disambiguation
+    if ctl.pressing_selected is not None:
+        from cdda2img.isrc_choice import note_in_provenance
+
+        note_in_provenance(provenance, ctl.pressing_selected.isrc_choice)

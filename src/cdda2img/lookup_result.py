@@ -78,6 +78,9 @@ class DiscMeta:
     # The id is gnudb's own entry id, the one its web pages are addressed by
     # (https://gnudb.org/cd/<id>), not necessarily the computed disc ID.
     cddb_entry: str | None = None
+    # MusicBrainz only: how each track's ISRC was chosen among its recording's
+    # (``isrc_choice.Choice.how``), ``None`` when no track had a choice.
+    isrc_choice: str | None = None
     tracks: list[TrackMeta] = field(default_factory=list)
 
     def __post_init__(self) -> None:

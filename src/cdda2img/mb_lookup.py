@@ -343,6 +343,19 @@ def _parse_track_number(track: dict) -> int | None:
         return None
 
 
+def _choose_isrcs(tracks: list[TrackMeta]) -> str | None:
+    """Set each track's ``isrc`` to the one :func:`isrc_choice.choose` picks for
+    the medium as a whole (kgr, 2026-11-29); ``isrcs`` keeps every code. Returns
+    how it decided, ``None`` when no track has a choice to make."""
+    from cdda2img.isrc_choice import choose
+
+    numbered = {t.number: t for t in tracks if t.number is not None}
+    choice = choose({n: t.isrcs for n, t in numbered.items()})
+    for n, code in choice.isrcs.items():
+        numbered[n].isrc = code
+    return None if choice.how == "unique" else choice.how
+
+
 def _parse_release(
     release: dict,
     _disc_id: str | None = None,
@@ -384,7 +397,9 @@ def _parse_release(
     from cdda2img.validators import validate_isrc
 
     tracks: list[TrackMeta] = []
+    isrc_choice: str | None = None
     for medium in matched_mediums:
+        medium_tracks: list[TrackMeta] = []
         for track in medium.get("track-list") or []:
             recording = track.get("recording") or {}
             isrc_list = recording.get("isrc-list") or []
@@ -404,7 +419,7 @@ def _parse_release(
             isrcs = tuple(
                 v for v in (validate_isrc(i) for i in isrc_list) if v is not None
             )
-            tracks.append(
+            medium_tracks.append(
                 TrackMeta(
                     number=_parse_track_number(track),
                     title=track.get("title") or recording.get("title"),
@@ -415,6 +430,8 @@ def _parse_release(
                     recording_id=recording.get("id") or None,
                 )
             )
+        isrc_choice = _choose_isrcs(medium_tracks) or isrc_choice
+        tracks.extend(medium_tracks)
 
     from cdda2img.barcode import normalize_barcode
 
@@ -458,6 +475,7 @@ def _parse_release(
         disambiguation=release.get("disambiguation") or None,
         annotation=(release.get("annotation") or {}).get("text") or None,
         tracks=tracks,
+        isrc_choice=isrc_choice,
     )
 
 

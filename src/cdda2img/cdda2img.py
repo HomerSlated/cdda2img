@@ -3129,6 +3129,10 @@ def _emit_mb_provenance(
         # description". One signal, two causes: the shape N4 was about.
         # `_record_pressing_outcome` overwrites this on a manual pick.
         provenance["release_disambiguation"] = mb_result.meta.disambiguation
+    if mb_result.meta is not None:
+        from cdda2img.isrc_choice import note_in_provenance
+
+        note_in_provenance(provenance, mb_result.meta.isrc_choice)
     if mb_result.rejected_inconsistent:
         # Unit G: record that N MB candidates were discarded for contradicting a
         # gospel on-disc MCN/ISRC — preserves the *why* behind a blanked field.
@@ -5686,11 +5690,16 @@ def _candidate(candidates: list[DiscMeta], mbid: str | None) -> DiscMeta | None:
 
 def _describe_pressing(provenance: dict[str, str], meta: DiscMeta | None) -> None:
     """``release_disambiguation`` for the pressing the container now claims: its
-    own MusicBrainz description, or none (the pinned pressing's would mislead)."""
+    own MusicBrainz description, or none (the pinned pressing's would mislead).
+    Also ``isrc_choice`` for that pressing's ISRCs."""
     if meta is not None and meta.disambiguation:
         provenance["release_disambiguation"] = meta.disambiguation
     else:
         provenance.pop("release_disambiguation", None)
+    if meta is not None:
+        from cdda2img.isrc_choice import note_in_provenance
+
+        note_in_provenance(provenance, meta.isrc_choice)
 
 
 def _pair_unattended(
