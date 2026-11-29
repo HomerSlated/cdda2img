@@ -200,3 +200,28 @@ def test_provenance_follows_the_release_applied() -> None:
     assert prov["isrc_choice"] == "registrant:SEAYD 19/19"
     note_in_provenance(prov, None)  # a release whose tracks had no choice
     assert "isrc_choice" not in prov
+
+
+def test_create_and_stage_7_record_the_choice() -> None:
+    import inspect
+
+    from cdda2img import cdda2img as app
+
+    create = inspect.getsource(app.create_image)
+    assert "_note_create_isrc_choice(provenance, tag_meta)" in create
+    lookups = inspect.getsource(app._run_metadata_lookups)
+    assert "note_unless_set(provenance, stage7_meta.isrc_choice)" in lookups
+    prov: dict[str, str] = {}
+    app._note_create_isrc_choice(prov, None)
+    assert prov == {}
+
+
+def test_a_fill_blank_source_does_not_overwrite_the_recorded_choice() -> None:
+    from cdda2img.isrc_choice import note_unless_set
+
+    prov = {"isrc_choice": "first"}
+    note_unless_set(prov, "run:USJT105 20/20")
+    assert prov["isrc_choice"] == "first"
+    prov = {}
+    note_unless_set(prov, "run:USJT105 20/20")
+    assert prov["isrc_choice"] == "run:USJT105 20/20"

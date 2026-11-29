@@ -156,3 +156,34 @@ def test_the_rule_runs_for_every_non_pressed_rip_but_digital_media() -> None:
         )
     ]
     assert ast.unparse(call.test) == "media.kind != 'pressed' and (not digital_media)"
+
+
+def test_every_catalogued_rip_of_the_disc_is_consulted(tmp_path, cat) -> None:
+    # A looked-up rip registered first must not hide a pressed one: the
+    # catalogue returns rows in no particular order.
+    looked = _container(tmp_path, "looked", {"media_type": "pressed"})
+    pressed = _container(tmp_path, "pressed", {"isrc_burned_in": "1,2"})
+    for rbi in (looked, pressed):
+        catalogue.register_rbi(rbi, catalogue_path=cat, duplicate_policy="add")
+    disc, prov = _disc(), {}
+    app._ignore_looked_up_cdr_isrcs(disc, prov)
+    assert [t.isrc for t in disc.tracks] == [_A, _B]
+    assert "isrc_ignored" not in prov
+
+
+def test_clearing_the_menus_metadata_keeps_what_the_disc_carries() -> None:
+    from cdda2img.metadata_menu import _clear_disc
+
+    disc = _disc()
+    disc.tracks[0].isrc_burned_in = True
+    disc.tracks[0].pre_emphasis = True
+    disc.tracks[0].index_points = [100]
+    cleared = _clear_disc(disc)
+    t1, t2 = cleared.tracks
+    assert (t1.isrc, t1.pre_emphasis, t1.index_points, t1.title) == (
+        _A,
+        True,
+        [100],
+        "",
+    )
+    assert t2.isrc is None  # a looked-up ISRC is metadata, and goes

@@ -671,10 +671,13 @@ def synthesised_mcn_container(mcn: str, disc_id: str) -> Path | None:
 
 def pressed_isrc_source(
     disc_id: str, track_count: int
-) -> tuple[Path, dict[int, str]] | None:
-    """The catalogued container with this MusicBrainz *disc_id*, and the ISRCs it
-    records as burned into a **pressed** disc (track -> ISRC); ``None`` when no
-    catalogued container has the disc ID.
+) -> tuple[list[Path], dict[int, set[str]]] | None:
+    """Every catalogued container with this MusicBrainz *disc_id*, and the ISRCs
+    any of them records as burned into a **pressed** disc (track -> ISRCs);
+    ``None`` when no catalogued container has the disc ID. Every one is read, not
+    the first found: a disc is often catalogued several times (Tracy Chapman: a
+    pressed rip and a rip of its CD-R), and the catalogue returns rows in no
+    particular order.
 
     kgr, 2026-11-29: a CD-R's ISRCs are kept "only if the source was pressed
     disc"; otherwise they are looked-up values our burn copied, and are treated
@@ -703,6 +706,8 @@ def pressed_isrc_source(
     except sqlite3.Error as exc:
         log.warning("Catalogue not readable for the ISRC check: %s", exc)
         return None
+    sources: list[Path] = []
+    pressed: dict[int, set[str]] = {}
     for (file_path,) in rows:
         path = Path(file_path)
         try:
@@ -721,10 +726,11 @@ def pressed_isrc_source(
             continue
         if disc_id_from_rbi(parsed_to_rbi_disc(parsed)) != disc_id:
             continue
-        return path, burned_in_isrcs(
-            prov, {t.track_number: t.isrc for t in parsed.tracks}
-        )
-    return None
+        sources.append(path)
+        toc_isrcs = {t.track_number: t.isrc for t in parsed.tracks}
+        for n, code in burned_in_isrcs(prov, toc_isrcs).items():
+            pressed.setdefault(n, set()).add(code)
+    return (sources, pressed) if sources else None
 
 
 def burned_in_isrcs(

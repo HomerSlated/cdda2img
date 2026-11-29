@@ -1009,3 +1009,53 @@ def test_without_discogs_one_linked_pressing_is_not_a_unique_pair(
     app._pair_unattended(disc, prov, BIA, "CD")
     assert prov["release_pairs"].endswith("+")  # incomplete
     assert prov["release_selection"] == "release_group_only"
+
+
+# ---- a burned-in ISRC through an unattended settlement (kgr, 2026-11-29) -----------
+
+
+def test_a_burned_in_isrc_survives_a_settled_pressing_into_the_toc(services) -> None:
+    """The unique pair replaces everything from the pressing (_take_pair's
+    overwrite), but an ISRC read from a pressed disc stays, even one MusicBrainz
+    does not list, and PROV names it."""
+    from cdda2img.lookup_result import TrackMeta
+    from cdda2img.rbi_format import RBITocEntry
+    from cdda2img.toc import generate_toc
+
+    services.links = {}
+    services.versions = [
+        _v(7, catno="9 25264-2", label="Warner Bros.", country="US", year="1985")
+    ]
+    services.details = {
+        7: _details(
+            7, barcodes=(), catno="9 25264-2", label="Warner Bros.", country="US"
+        )
+    }
+    us = replace(
+        BIA[0],
+        tracks=[
+            TrackMeta(number=1, title="So Far Away", isrc="USWB10000001"),
+            TrackMeta(number=2, title="Money for Nothing", isrc="USWB10000002"),
+        ],
+    )
+    disc = _disc(mbid="5a5330cd")
+    disc.tracks = [
+        RBITocEntry(1, "", "", 0, 300, isrc="GBF088590110", isrc_burned_in=True),
+        RBITocEntry(2, "", "", 300, 300),
+    ]
+    prov: dict[str, str] = {}
+    disc = app._pair_unattended(disc, prov, [us, BIA[1]], "CD")
+    assert prov["release_selection"] == "paired"
+    assert [t.isrc for t in disc.tracks] == ["GBF088590110", "USWB10000002"]
+    assert disc.tracks[0].title == "So Far Away"  # the rest was replaced
+    app._finalize_identifiers(prov, disc)
+    assert prov["isrc_burned_in"] == "1"
+    toc = generate_toc(disc).decode()
+    assert 'ISRC "GBF088590110"' in toc
+    assert 'ISRC "USWB10000002"' in toc
+    # Control: the same ISRC NOT burned in is replaced, so the mark is what
+    # kept it.
+    plain = _disc(mbid="5a5330cd")
+    plain.tracks = [RBITocEntry(1, "", "", 0, 300, isrc="GBF088590110")]
+    plain = app._pair_unattended(plain, {}, [us, BIA[1]], "CD")
+    assert plain.tracks[0].isrc == "USWB10000001"

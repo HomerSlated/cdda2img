@@ -979,6 +979,8 @@ def create_image(
                 ),
                 group_only=ident.group_only,
             )
+            # Every ISRC a created disc carries is a chosen one (isrc_choice).
+            _note_create_isrc_choice(provenance, tag_meta)
             # Every track was fingerprinted by the file match; its verdict on the
             # chosen release is AcoustID's corroboration (match_distance reads it).
             if ident.fingerprint in ("match", "contradict"):
@@ -2051,6 +2053,13 @@ def _create_batches(
     kept = [audio[i] for i in ident.keep]
     batches = select_batches(kept, strategy, capacity_minutes=capacity)
     return batches, [None] * len(batches), f"strategy:{strategy}"
+
+
+def _note_create_isrc_choice(provenance: dict[str, str], meta: DiscMeta | None) -> None:
+    """PROV ``isrc_choice`` for the release ``create`` applied, if any."""
+    from cdda2img.isrc_choice import note_in_provenance
+
+    note_in_provenance(provenance, meta.isrc_choice if meta is not None else None)
 
 
 def _build_create_disc(
@@ -3689,6 +3698,9 @@ def _run_metadata_lookups(
             provenance.setdefault("mb_identified_via", "duration_match")
             stage7_meta = strip_pressing_mbid(dm)
             disc = _merge_into_disc(stage7_meta, disc)
+            from cdda2img.isrc_choice import note_unless_set
+
+            note_unless_set(provenance, stage7_meta.isrc_choice)
             mb_result = mb_result._replace(fallback_meta=stage7_meta)
 
     # --digital-media: the data that belongs to a digital release is its own
@@ -4844,7 +4856,7 @@ def _ignore_looked_up_cdr_isrcs(disc: RBIDisc, provenance: dict[str, str]) -> No
     for t in disc.tracks:
         if not t.isrc:
             continue
-        if pressed.get(t.track_number) == t.isrc:
+        if t.isrc in pressed.get(t.track_number, ()):
             t.isrc_burned_in = True
             continue
         ignored.append(t.track_number)
@@ -4854,15 +4866,15 @@ def _ignore_looked_up_cdr_isrcs(disc: RBIDisc, provenance: dict[str, str]) -> No
         t.isrc = None
         t.isrc_burned_in = False
     if ignored:
+        names = ",".join(p.name for p in found[0]) if found is not None else ""
         provenance["isrc_ignored"] = (
-            f"looked_up:{found[0].name}"
-            if found is not None
-            else "no_catalogued_source"
+            f"looked_up:{names}" if found is not None else "no_catalogued_source"
         )
         print(
             f"  {len(ignored)} CD-R ISRC(s) ignored: "
             + (
-                f"{found[0].name} records them as looked up, not read from a pressed disc."
+                f"no catalogued rip of this disc ({names}) read them from a"
+                " pressed disc."
                 if found is not None
                 else "no catalogued container shows they came from a pressed disc."
             )

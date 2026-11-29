@@ -13,6 +13,7 @@ Menu structure:
 
 from __future__ import annotations
 
+import dataclasses
 import shutil
 import wave
 from collections.abc import Sequence
@@ -25,7 +26,6 @@ from cdda2img.rbi_format import (
     PCM_CHANNELS,
     PCM_SAMPLE_RATE,
     RBIDisc,
-    RBITocEntry,
     format_disc_metadata,
 )
 
@@ -677,15 +677,11 @@ def _confirm_original(selected: DiscMeta) -> bool:
 
 def _clear_disc(disc: RBIDisc) -> RBIDisc:
     """Return a new RBIDisc with all metadata cleared; timing and structure preserved."""
+    # replace(), not a new entry: CONTROL flags, INDEX points and an ISRC burned
+    # into a pressed disc are physical, like pre_emphasis below, and survive.
     cleared_tracks = [
-        RBITocEntry(
-            track_number=t.track_number,
-            title="",
-            performer="",
-            start_frame=t.start_frame,
-            duration_frames=t.duration_frames,
-            pregap_frames=t.pregap_frames,
-            isrc=None,
+        dataclasses.replace(
+            t, title="", performer="", isrc=t.isrc if t.isrc_burned_in else None
         )
         for t in disc.tracks
     ]

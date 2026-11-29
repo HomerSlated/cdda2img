@@ -167,3 +167,10 @@ def note_in_provenance(provenance: dict[str, str], how: str | None) -> None:
         provenance["isrc_choice"] = how
     else:
         provenance.pop("isrc_choice", None)
+
+
+def note_unless_set(provenance: dict[str, str], how: str | None) -> None:
+    """PROV ``isrc_choice`` for a fill-blank source (the stage-7 duration match):
+    written only when nothing has recorded a choice yet."""
+    if how and "isrc_choice" not in provenance:
+        provenance["isrc_choice"] = how

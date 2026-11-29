@@ -69,6 +69,27 @@ def _as_ripped(disc, prov: dict[str, str], *, keep_isrcs: bool = False):
     return dataclasses.replace(disc, **blank, tracks=tracks)
 
 
+def _isrcs_as_the_rip_judges_them(
+    app, disc, stored: dict[str, str], *, keep_isrcs: bool, digital_media: bool
+) -> dict[str, str]:
+    """Apply the rip's ISRC rules (kgr, 2026-11-29) to the replayed disc, so the
+    replay measures the pipeline a rip runs: a pressed disc's read ISRCs are
+    marked burned in (kept through every lookup); a CD-R's (``--keep-isrcs``, a
+    copy burned from this RBI, or ``media_type=recordable``) are kept only where
+    a catalogued rip read them from a pressed disc, the rest treated as absent.
+    A container with no ``media_type`` (before 2026-11-21) is neither: its read
+    ISRCs are kept unmarked. Returns the PROV keys the rules wrote."""
+    prov: dict[str, str] = {}
+    media = stored.get("media_type")
+    if media == "pressed" and not keep_isrcs:
+        app._mark_burned_in_isrcs(disc, "pressed")
+    elif not digital_media and (keep_isrcs or media == "recordable"):
+        app._ignore_looked_up_cdr_isrcs(disc, prov)
+    burned = sum(1 for t in disc.tracks if t.isrc_burned_in)
+    print(f"-- ISRCs burned in: {burned}; {prov.get('isrc_ignored', 'none ignored')}")
+    return prov
+
+
 def _read_prov(f, header) -> dict[str, str]:
     from cdda2img.rbi_format import BLOCK_TYPE_PROV
 
@@ -109,6 +130,9 @@ def replay(
             stored,
             keep_isrcs=keep_isrcs,
         )
+        isrc_prov = _isrcs_as_the_rip_judges_them(
+            app, disc, stored, keep_isrcs=keep_isrcs, digital_media=digital_media
+        )
         print(
             f"-- {rbi.name} as ripped: MCN {disc.catalog or 'none'}, ISRCs on"
             f" {sum(1 for t in disc.tracks if t.isrc)}/{len(disc.tracks)} tracks"
@@ -127,7 +151,7 @@ def replay(
                 lsns.append(t.start_frame + t.pregap_frames)
                 lba = t.start_frame + t.pregap_frames + t.duration_frames
             query_log.start()
-            prov: dict[str, str] = {}
+            prov: dict[str, str] = dict(isrc_prov)
             disc, mb_result = app._run_metadata_lookups(
                 disc,
                 pcm,
