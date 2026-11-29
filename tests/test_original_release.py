@@ -607,7 +607,27 @@ def test_r3_verifier_scales_duration_tolerance_with_track_count() -> None:
 
 
 def test_r3_verifier_rejects_isrc_total_disagreement() -> None:
-    """When both sides have ≥2 ISRCs and zero agree → reject."""
+    """When the disc has ≥2 BURNED-IN ISRCs, the release ≥2, and none agree →
+    reject."""
+    from cdda2img.original_release import _verify_release_matches_disc
+
+    disc = _disc_with_tracks([
+        (1, 18000, "T1", "USAA10100001"),
+        (2, 18000, "T2", "USAA10100002"),
+    ])
+    for t in disc.tracks:
+        t.isrc_burned_in = True
+    meta = _meta_with_tracks([
+        (1, None, None, "USBB10100001"),
+        (2, None, None, "USBB10100002"),
+    ])
+    assert _verify_release_matches_disc(meta, disc) is False
+
+
+def test_r3_looked_up_isrcs_never_reject() -> None:
+    """kgr, 2026-11-29, option (c): ISRCs a lookup filled in are MusicBrainz's
+    own, so they cannot reject MusicBrainz's answer (a remaster's new recording,
+    say). The same disc as above, not burned in, passes the gate."""
     from cdda2img.original_release import _verify_release_matches_disc
 
     disc = _disc_with_tracks([
@@ -618,7 +638,9 @@ def test_r3_verifier_rejects_isrc_total_disagreement() -> None:
         (1, None, None, "USBB10100001"),
         (2, None, None, "USBB10100002"),
     ])
-    assert _verify_release_matches_disc(meta, disc) is False
+    assert _verify_release_matches_disc(meta, disc) is True
+    disc.tracks[0].isrc_burned_in = True  # one burned-in code is below the floor
+    assert _verify_release_matches_disc(meta, disc) is True
 
 
 def test_r3_verifier_accepts_isrc_partial_agreement() -> None:

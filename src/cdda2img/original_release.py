@@ -24,6 +24,7 @@ from __future__ import annotations
 import logging
 import re
 import unicodedata
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from cdda2img import query_log
@@ -125,7 +126,10 @@ def _r3_reject_reason(
       track count, ISRC, and title are all pressing-stable.
     * **Per-track ISRC** — agreement at matching track numbers when both
       sides have ISRCs. Reuses R1's helper. Positive evidence of identity
-      when present; absent ISRCs skip.
+      when present; absent ISRCs skip. Only ISRCs **burned into the disc**
+      (``isrc_burned_in``) count on the disc's side (kgr, 2026-11-29, option
+      (c)): a looked-up ISRC is MusicBrainz's own, so it cannot reject
+      MusicBrainz's answer.
     * **Per-track title fuzzy** — aggregate token_set_ratio ≥ 80 across
       tracks where both sides have titles. Skip when either side has no
       titles or no overlap.
@@ -181,11 +185,19 @@ def _r3_reject_reason(
 
     # Gate 3: ISRC overlap. Use R1's helper. Score == 0 means either side
     # had no ISRCs, or none agreed — only reject when we have ISRCs on
-    # both sides AND none agreed (strong contradiction).
-    disc_isrc_count = sum(1 for t in disc.tracks if t.isrc)
+    # both sides AND none agreed (strong contradiction). The disc's side is
+    # its BURNED-IN ISRCs only (kgr, 2026-11-29, option (c)): by now the disc's
+    # other ISRCs were filled in from MusicBrainz, and MusicBrainz's own codes
+    # must not reject MusicBrainz's answer (a remaster's new recording among
+    # them).
+    burned = replace(
+        disc,
+        tracks=[t if t.isrc_burned_in else replace(t, isrc=None) for t in disc.tracks],
+    )
+    disc_isrc_count = sum(1 for t in burned.tracks if t.isrc)
     meta_isrc_count = sum(1 for t in meta.tracks if t.isrc)
     if disc_isrc_count >= 2 and meta_isrc_count >= 2:
-        score = _score_candidate_by_isrcs(meta, disc)
+        score = _score_candidate_by_isrcs(meta, burned)
         if score == 0:
             log.debug(
                 "R3 reject (ISRC overlap): %d / %d disc ISRCs scored zero "
