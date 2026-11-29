@@ -331,3 +331,58 @@ def test_recording_isrcs_parses_and_validates(monkeypatch) -> None:
         },
     )
     assert mb_lookup.recording_isrcs("r1") == ("USAAA0000001",)
+
+
+# ---- review fixes ---------------------------------------------------------------
+
+
+def _plan(number: int, total: int, *, compilation: bool = False) -> cli.DiscPlan:
+    return cli.DiscPlan(
+        [], None, cli.FileIdentity(None, []), {}, number, total, compilation
+    )
+
+
+def test_an_explicit_output_file_never_repeats_a_name(tmp_path) -> None:
+    # A one-disc release matched beside a one-disc compilation: both number 1/1,
+    # so their own numbers would give mix.rbi twice and one would overwrite.
+    plans = [_plan(1, 1), _plan(1, 1, compilation=True)]
+    assert cli._disc_suffixes(plans, tmp_path / "mix.rbi") == ["_disc1", "_disc2"]
+    # Derived names are made unique on disk; a release's discs keep their numbers.
+    assert cli._disc_suffixes(plans, None) == ["", ""]
+    assert cli._disc_suffixes([_plan(2, 3)], tmp_path / "x.rbi") == ["_disc2"]
+    assert cli._disc_suffixes([_plan(1, 1)], tmp_path / "x.rbi") == [""]
+
+
+def test_a_title_comes_from_the_one_fingerprint_match(monkeypatch) -> None:
+    from cdda2img import metadata
+
+    tags = [metadata.FileTags(Path("a"), None, 1, None)]
+    monkeypatch.setattr(metadata, "read_file_tracks", lambda b: (tags, None))
+    disc = RBIDisc(
+        album="M", artist="VA", tracks=[RBITocEntry(1, "01 track", "VA", 0, 75)]
+    )
+    cli._compilation_tracks(disc, [Path("a")], ["Another World"])
+    assert disc.tracks[0].title == "Another World"
+    one = fm.FileTrack(0, "a", fp_recordings=frozenset({"r"}), fp_titles=("T",))
+    two = fm.FileTrack(
+        0, "a", fp_recordings=frozenset({"r", "s"}), fp_titles=("T", "U")
+    )
+    assert (cli._one_fp_title(one), cli._one_fp_title(two)) == ("T", None)
+
+
+def test_an_unanswered_isrc_lookup_is_not_none_held(monkeypatch) -> None:
+    from cdda2img import mb_lookup
+
+    monkeypatch.setattr(mb_lookup, "recording_isrcs", lambda r: None)
+    disc = RBIDisc(album="M", artist="VA", tracks=[RBITocEntry(1, "a", "VA", 0, 75)])
+    prov: dict[str, str] = {}
+    cli._compilation_isrcs(disc, ["r1"], prov)
+    assert prov["compilation_isrcs"] == "0/1,unanswered:1"
+
+
+@pytest.mark.parametrize(
+    ("auto", "says"), [(True, "--auto cannot name"), (False, "named at a terminal")]
+)
+def test_the_skip_message_names_its_cause(auto: bool, says: str) -> None:
+    abort = cli._compilation_not_named([[Path("a.flac")]], {}, auto=auto)
+    assert any(says in d for d in abort.details)

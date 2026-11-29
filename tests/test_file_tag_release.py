@@ -173,7 +173,6 @@ def _identify(
     *,
     interactive: bool = False,
     evidence=None,
-    compilation: bool = False,
 ) -> cli.FileIdentity:
     return cli._identify_files(
         [],
@@ -181,7 +180,6 @@ def _identify(
         evidence=evidence or _evidence(),
         interactive=interactive,
         tui=False,
-        compilation=compilation,
     )
 
 
@@ -736,34 +734,26 @@ def test_the_real_release_screen(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_nothing_named_aborts_unattended(monkeypatch: pytest.MonkeyPatch) -> None:
-    """No release and no album/artist tags: --auto writes nothing. Without
-    --compilation that is exit 1 (kgr, 2026-11-29: no release, no archive); as a
-    compilation, still exit 3 (nothing names it)."""
-    from cdda2img.rip_abort import EXIT_FIX_INVOCATION, EXIT_INVESTIGATE, RipAborted
+    """No release and no album/artist tags: --auto writes nothing, exit 1 (kgr,
+    2026-11-29: no release, no archive; a compilation is --compilation's)."""
+    from cdda2img.rip_abort import EXIT_FIX_INVOCATION
 
     _wire(monkeypatch, _folder(tagged=None), [0, 1, 2], [])
     assert _no_release({}, evidence=_evidence(None, None)) == EXIT_FIX_INVOCATION
-    with pytest.raises(RipAborted) as e:
-        _identify({}, evidence=_evidence(None, None), compilation=True)
-    abort = e.value
-    assert isinstance(abort, RipAborted) and abort.code == EXIT_INVESTIGATE
 
 
 def test_the_tags_name_the_album_when_no_release_does(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Tags naming the album are not a release: without --compilation the run
-    stops (kgr, 2026-11-29); as a compilation they name it."""
+    """Tags naming the album are not a release: the run stops (kgr, 2026-11-29),
+    and nobody is asked, since the tags already searched."""
     from cdda2img.rip_abort import EXIT_FIX_INVOCATION
 
     _wire(monkeypatch, _folder(tagged=None), [0, 1, 2], [])
     assert (
-        _no_release({}, evidence=_evidence("Obscure", "Nobody")) == EXIT_FIX_INVOCATION
+        _no_release({}, interactive=True, evidence=_evidence("Obscure", "Nobody"))
+        == EXIT_FIX_INVOCATION
     )
-    prov: dict[str, str] = {}
-    ident = _identify(prov, evidence=_evidence("Obscure", "Nobody"), compilation=True)
-    assert (ident.album, ident.artist) == ("Obscure", "Nobody")
-    assert prov["album_source"] == "tags"
 
 
 def test_interactive_asks_at_the_end_and_searches(
@@ -786,19 +776,6 @@ def test_interactive_asks_at_the_end_and_searches(
     assert searched[-1] == ("Night and Day", "Joe Jackson", True)
     assert ident.meta is not None and ident.meta.mb_release_id == RID
     assert prov["album_source"] == "release"
-
-
-def test_interactive_keeps_the_users_words_when_nothing_is_found(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    _wire(monkeypatch, _folder(tagged=None), [0, 1, 2], [])
-    with patch("cdda2img.metadata_menu._prompt", side_effect=["Home Tape", "Me"]):
-        prov: dict[str, str] = {}
-        ident = _identify(
-            prov, interactive=True, evidence=_evidence(None, None), compilation=True
-        )
-    assert (ident.meta, ident.album, ident.artist) == (None, "Home Tape", "Me")
-    assert prov["album_source"] == "user"
 
 
 def test_interactive_without_compilation_searches_then_stops(

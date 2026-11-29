@@ -961,9 +961,10 @@ def create_image(
         plans, skipped = _release_plans(audio, ident, strategy, capacity, shared), []
 
     temp_base = resolve_temp_dir()
-    for plan in plans:
+    for plan, suffix in zip(plans, _disc_suffixes(plans, output), strict=True):
         _create_one_disc(
             plan,
+            suffix=suffix,
             input_dir=input_dir,
             temp_base=temp_base,
             silence_mode=silence_mode,
@@ -977,7 +978,19 @@ def create_image(
             output=output,
         )
     if skipped:
-        raise _compilation_not_named(skipped, shared)
+        raise _compilation_not_named(skipped, shared, auto=auto)
+
+
+def _disc_suffixes(plans: Sequence[DiscPlan], output: Path | None) -> list[str]:
+    """Each disc's file-name suffix: ``_disc<n>`` by its own numbering when its
+    total is over one. An explicit ``--output`` file is used as named, so a run of
+    several discs (a compilation beside the releases it matched, each numbered on
+    its own) numbers them by their place in the run instead: their own numbers
+    could repeat and one container would overwrite another. Derived names need
+    no help: they are made unique on disk."""
+    if output is not None and not output.is_dir() and len(plans) > 1:
+        return [f"_disc{k}" for k in range(1, len(plans) + 1)]
+    return ["" if p.total == 1 else f"_disc{p.number}" for p in plans]
 
 
 def _create_one_disc(
@@ -994,6 +1007,7 @@ def _create_one_disc(
     duplicate_policy: str | None,
     network_preflight: str | None,
     output: Path | None,
+    suffix: str = "",
 ) -> None:
     """Build and write one ``create`` disc from its plan: transcode, lay out,
     the metadata menu, loudness, the container, the catalogue."""
@@ -1050,7 +1064,7 @@ def _create_one_disc(
             group_only=plan.ident.group_only,
         )
         if plan.compilation:
-            _compilation_tracks(disc, batch)
+            _compilation_tracks(disc, batch, plan.fp_titles)
             _compilation_isrcs(disc, plan.recordings, provenance)
         # Every ISRC a created disc carries is a chosen one (isrc_choice).
         _note_create_isrc_choice(provenance, tag_meta)
@@ -1150,7 +1164,7 @@ def _create_one_disc(
         _finalize_identifiers(provenance, disc)
         toc_data = generate_toc(disc, raw_titles=raw_titles)
 
-        disc_suffix = "" if plan.total == 1 else f"_disc{plan.number}"
+        disc_suffix = suffix
         output_file = _resolve_output_path(
             output, disc.album or input_dir.name, disc_suffix
         )
@@ -2144,8 +2158,10 @@ class DiscPlan(NamedTuple):
     total: int
     compilation: bool = False
     #: A compilation's tracks: each file's MusicBrainz recording, when one is
-    #: known without doubt (its tag, else a single fingerprint match).
+    #: known without doubt (its tag, else a single fingerprint match), and that
+    #: fingerprint match's title (for a file with no title tag).
     recordings: tuple[str | None, ...] = ()
+    fp_titles: tuple[str | None, ...] = ()
 
 
 def _release_plans(
@@ -2238,9 +2254,17 @@ def _compilation_plans(
                 len(unmatched),
                 compilation=True,
                 recordings=tuple(_one_recording(by_path[f]) for f in batch),
+                fp_titles=tuple(_one_fp_title(by_path[f]) for f in batch),
             )
         )
     return plans, []
+
+
+def _one_fp_title(track: file_match.FileTrack) -> str | None:
+    """The title of the one recording the file's fingerprint matched, if one."""
+    if len(track.fp_recordings) == 1 and track.fp_titles:
+        return track.fp_titles[0]
+    return None
 
 
 def _one_recording(track: file_match.FileTrack) -> str | None:
@@ -2265,16 +2289,21 @@ def _compilation_isrcs(
     from cdda2img.mb_lookup import recording_isrcs
 
     candidates: dict[int, tuple[str, ...]] = {}
+    unanswered = 0
     for track, rec in zip(disc.tracks, recordings, strict=False):
-        codes = recording_isrcs(rec) if rec else None
-        if codes:
+        codes = recording_isrcs(rec) if rec else ()
+        if codes is None:
+            unanswered += 1  # could not ask: not the same as "holds none"
+        elif codes:
             candidates[track.track_number] = codes
     choice = choose(candidates)
     for track in disc.tracks:
         track.isrc = choice.isrcs.get(track.track_number)
         track.isrc_burned_in = False
     note_in_provenance(provenance, None if choice.how == "unique" else choice.how)
-    provenance["compilation_isrcs"] = f"{len(choice.isrcs)}/{len(disc.tracks)}"
+    provenance["compilation_isrcs"] = f"{len(choice.isrcs)}/{len(disc.tracks)}" + (
+        f",unanswered:{unanswered}" if unanswered else ""
+    )
 
 
 def _batch_folder(
@@ -2381,30 +2410,37 @@ def _ask_compilation_name(files: list[Path]) -> tuple[str, str]:
     return name, artist
 
 
-def _compilation_tracks(disc: RBIDisc, batch: list[Path]) -> None:
-    """A compilation's tracks take their own files' tags: the title tag (else the
-    name the file gave), and the artist tag, else the compilation's artist."""
+def _compilation_tracks(
+    disc: RBIDisc, batch: list[Path], fp_titles: Sequence[str | None] = ()
+) -> None:
+    """A compilation's tracks take their own files' tags: the title tag, else the
+    title of the one recording the file's fingerprint matched, else the name the
+    file gave; and the artist tag, else the compilation's artist."""
     from cdda2img.metadata import read_file_tracks
 
     tags, _album = read_file_tracks(batch)
-    for track, tag in zip(disc.tracks, tags, strict=True):
-        if tag.title:
-            track.title = tag.title
+    titles = list(fp_titles) + [None] * (len(tags) - len(fp_titles))
+    for track, tag, fp_title in zip(disc.tracks, tags, titles, strict=True):
+        if tag.title or fp_title:
+            track.title = tag.title or fp_title or track.title
         track.performer = tag.artist or disc.artist
 
 
 def _compilation_not_named(
-    skipped: list[list[Path]], shared: dict[str, str]
+    skipped: list[list[Path]], shared: dict[str, str], *, auto: bool
 ) -> RipAborted:
-    """Unattended, batches that matched no release cannot be named: they are not
-    written, after every matched disc was (kgr, 2026-11-29). Exit 3."""
+    """Unattended (``--auto``, or no terminal), batches that matched no release
+    cannot be named: they are not written, after every matched disc was (kgr,
+    2026-11-29). Exit 3."""
     return RipAborted(
         EXIT_INVESTIGATE,
         f"create --compilation: {len(skipped)} disc(s) matched no release and were "
         "not written",
         [
             *(f"{len(b)} files from {b[0].name} to {b[-1].name}" for b in skipped),
-            "--auto cannot name a compilation; run without --auto to name it.",
+            "--auto cannot name a compilation; run without --auto to name it."
+            if auto
+            else "A compilation is named at a terminal; run it in one.",
         ],
         context=dict(shared),
     )
@@ -3409,14 +3445,13 @@ def _ask_album(
     *,
     tui: bool,
     preferred_country: Sequence[str],
-    compilation: bool = True,
 ) -> FileIdentity:
     """Interactive, at the end (kgr, 2026-11-28: *"ask the user at the end, ... not
     at the beginning when the user may genuinely not ever know the answer"*): the
     album and artist, which are then searched for; a release found is offered as
-    usual, else, for a *compilation*, the user's words are the metadata, and
-    otherwise nothing is (the caller stops: no release, no archive). A blank
-    album stops the run."""
+    usual. Nothing found returns no release, and the caller stops (kgr,
+    2026-11-29: no release, no archive; a compilation is asked for with
+    ``--compilation``). A blank album stops the run."""
     from cdda2img.metadata_menu import _header, _prompt
 
     _header("Album not identified")
@@ -3444,11 +3479,7 @@ def _ask_album(
     )
     if ident.meta is not None and ident.meta.album:
         provenance["album_source"] = "release"
-        return ident
-    if not compilation:
-        return ident
-    provenance["album_source"] = "user"
-    return ident._replace(album=album, artist=artist or None)
+    return ident
 
 
 def _identify_files(
@@ -3459,7 +3490,6 @@ def _identify_files(
     interactive: bool,
     tui: bool,
     preferred_country: Sequence[str] = (),
-    compilation: bool = False,
 ) -> FileIdentity:
     """``create``: identify the release the whole input is (trust_model_design.md
     §14), once, before any batching (kgr, 2026-11-28, option 2): the chosen
@@ -3491,33 +3521,13 @@ def _identify_files(
     if ident.meta is not None and ident.meta.album and ident.meta.artist:
         provenance["album_source"] = "release"
         return ident
-    if not compilation:
-        if interactive and not (evidence.album and evidence.artist):
-            ident = _ask_album(
-                folder,
-                order,
-                provenance,
-                tui=tui,
-                preferred_country=preferred_country,
-                compilation=False,
-            )
-            if ident.meta is not None:
-                return ident
-        raise _no_release(provenance)
-    if evidence.album and evidence.artist:
-        provenance["album_source"] = "tags"
-        return ident._replace(album=evidence.album, artist=evidence.artist)
-    if not interactive:
-        raise _not_identified(
-            provenance, f"file_match_rejected={provenance.get('file_match_rejected')}"
+    if interactive and not (evidence.album and evidence.artist):
+        ident = _ask_album(
+            folder, order, provenance, tui=tui, preferred_country=preferred_country
         )
-    return _ask_album(
-        folder,
-        order,
-        provenance,
-        tui=tui,
-        preferred_country=preferred_country,
-    )
+        if ident.meta is not None:
+            return ident
+    raise _no_release(provenance)
 
 
 def _emit_mb_provenance(
