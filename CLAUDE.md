@@ -8,6 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - **`rip`** — rip a physical disc via AccuDisc (single pass: audio + C2 + subchannel + lead-in)
 - **`create`** — create one or more RBIs from a directory of audio files
+- **`identify`** — report what the disc in the drive is without ripping it (kgr, 2026-11-29; `identify.py`): the MusicBrainz release group (album, artist, ID, URL), its Discogs master, the gnudb entries (`https://gnudb.org/cd/<id>`, the id gnudb's query answers with, not the computed disc ID), the MCN and ISRCs **burned into the disc** only, CD-Text yes/no, and each track's title with its source (CD-Text preferred). Q frames are voted as the rip does (`subchannel.scan_subcode`); by default sampled from the middle of each track (`SAMPLE_SKIP` 150 past INDEX 01, up to `SAMPLE_CAP` 1500 sectors, stopping once a lead has 3 frames and twice its rival) through `accudisc_reader.open_subchannel_reader`, `--full` reads the whole session. Never AccuDisc's `scan_isrc`/`scan_mcn` (first CRC-valid frame, unvoted: the cdrdao #75 rule). `not present` only when the Q read was readable, else `unknown (<reason>)`
 - **`import`** — import a foreign disc image (cdrdao TOC+BIN, DDP 2.0 / GEAR Pro, Nero NRG, CloneCD CCD/IMG, or PlexTools PXI)
 - **`extract`** — extract to per-track FLAC + CUE, or a TOC + s16le WAV image, or both
 - **`list`** — list container sections and track index with offsets and checksums

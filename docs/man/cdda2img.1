@@ -9,6 +9,9 @@ cdda2img \- create and extract RBI audio CD archive images
 .B "cdda2img rip"
 .RI [ options ]
 .br
+.B "cdda2img identify"
+.RI [ options ]
+.br
 .B "cdda2img create"
 .RI [ options ]
 .I INPUT_DIR
@@ -54,13 +57,47 @@ An RBI file stores the disc\(cqs raw PCM audio (signed 16\-bit little\-endian,
 44100\~Hz stereo), an embedded cdrdao\-format TOC, optional blocks for EBU\~R128
 ReplayGain data, AccurateRip verification results, rip provenance, and rip log,
 and per\-block BLAKE3 integrity checksums in a single self\-contained file.
-The current format version is RBI v6.0.
+The current format version is RBI v6.1.
 .PP
 Metadata \(em album title, artist, per\-track titles, ISRC codes, and original\-release
 provenance \(em is sourced interactively from MusicBrainz, AcoustID, and Discogs
 lookups and embedded in the TOC block.
 .\"
 .SH SUBCOMMANDS
+.SS identify \(em Identify
+Reports what the disc in the drive is, without ripping it and without writing
+any file: the album and artist (the MusicBrainz release group, never one
+pressing), the MusicBrainz release group, Discogs master and gnudb entries with
+their URLs, the MusicBrainz and CDDB disc IDs, the MCN and per\-track ISRCs
+.B burned into the disc
+(never looked up), whether the disc carries CD\-Text, and each track\(cqs title
+with its source in brackets (CD\-Text when the disc has it, else MusicBrainz,
+else CDDB).
+.PP
+The MCN and ISRCs are decoded from subchannel Q and majority\-voted exactly as
+.B rip
+does.
+By default a few seconds are read from the middle of each track, away from the
+track boundaries where a drive can still report the previous track\(cqs ISRC;
+.B \-\-full
+reads the whole audio session instead.
+A value is reported as
+.B not present
+only when the frames read were readable; otherwise it is
+.B unknown
+with the reason, since a sample that read nothing is not evidence of absence.
+.TP
+.BI \-\-device " DEVICE"
+Optical drive (default: config
+.BR default_device ,
+then
+.IR /dev/sr0 ).
+.TP
+.B \-\-full
+Read the subchannel of the whole disc, as a rip does.
+.PP
+Exits 1 when the drive is empty, holds no audio, or cannot be read.
+.\"
 .SS rip \(em Rip
 Rips a physical CD\-DA disc to an RBI image.
 Rip captures audio verbatim: raw PCM is encapsulated in the RBI container

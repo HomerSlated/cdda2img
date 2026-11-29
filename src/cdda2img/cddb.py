@@ -443,6 +443,8 @@ def _query_cddb_session(
                 log.warning("CDDB: unexpected read response: %r", r2)
                 continue
             xmcd_lines = sess.read_until_dot()
-            results.append(_parse_xmcd(xmcd_lines, n))
+            meta = _parse_xmcd(xmcd_lines, n)
+            meta.cddb_entry = f"{category} {cid}"
+            results.append(meta)
 
         return results

@@ -726,6 +726,45 @@ def discogs_master_of_release_group(release_group_id: str) -> int | None:
     return None
 
 
+class ReleaseGroupSummary(NamedTuple):
+    """A release group's title, artist credit and Discogs master link."""
+
+    title: str | None
+    artist: str | None
+    discogs_master_id: int | None
+
+
+def release_group_summary(release_group_id: str) -> ReleaseGroupSummary | None:
+    """One ``inc=artists+url-rels`` fetch of a release group (``cdda2img
+    identify``): what the album is called, by whom, and the Discogs master
+    MusicBrainz links it to. ``None`` on a failed lookup."""
+    _setup_useragent()
+    try:
+        result = query_log.call(
+            "MusicBrainz",
+            musicbrainzngs.get_release_group_by_id,
+            release_group_id,
+            includes=["artists", "url-rels"],
+        )
+    except (musicbrainzngs.ResponseError, musicbrainzngs.NetworkError) as exc:
+        log.debug("MusicBrainz release group %s failed: %s", release_group_id, exc)
+        return None
+    group = result.get("release-group") or {}
+    master = None
+    for rel in group.get("url-relation-list") or []:
+        if (rel.get("type") or "").lower() != "discogs":
+            continue
+        m = _DISCOGS_MASTER_RE.search(rel.get("target") or "")
+        if m:
+            master = int(m.group(1))
+            break
+    return ReleaseGroupSummary(
+        title=group.get("title") or None,
+        artist=_artist_credit_name(group.get("artist-credit") or []) or None,
+        discogs_master_id=master,
+    )
+
+
 class ReleaseIdentity(NamedTuple):
     """What MusicBrainz says a release IS: its media formats and Discogs link."""
 

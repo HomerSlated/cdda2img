@@ -3534,3 +3534,80 @@ def park_spindle(device: str) -> None:
     stop, and that is not a failure to report.
     """
     _best_effort_device_op(device, "stop", "park_spindle")
+
+
+# ---- identify: the lead-in and sampled raw subchannel (kgr, 2026-11-29) ---------
+
+
+class SubchannelReader:
+    """Raw P-W subchannel reads of chosen spans, on one open ``Device``.
+
+    Handed out by :func:`open_subchannel_reader` for ``cdda2img identify``, which
+    reads a few hundred sectors from the middle of each track instead of the whole
+    disc. No audio, no C2: the request is ``Sub.RAW`` alone, so the engine's
+    Q-position rescue still runs (as on every raw-sub read) and every read is
+    bounded to the audio session, as the rip's are.
+
+    We decode and vote on the Q frames ourselves (``subchannel.scan_subcode``)
+    rather than call ``Device.scan_isrc``/``scan_mcn``: those return the first
+    CRC-valid frame of the asked type with no vote and no check of the track it
+    sits in, the first-wins rule behind cdrdao bug #75.
+    """
+
+    def __init__(self, module: Any, dev: Any, readable: tuple[int, int] | None) -> None:
+        self._module = module
+        self._dev = dev
+        self._readable = readable
+        self.sectors_read = 0
+
+    def read(self, lba: int, count: int) -> bytes:
+        """``count`` sectors of raw subchannel from *lba*, 96 bytes each."""
+        module = self._module
+        out = bytearray()
+
+        def sink(chunk: Any) -> None:
+            for i in range(chunk.nsec):
+                off = i * chunk.sector_len + chunk.audio_len + chunk.c2_len
+                out.extend(chunk.data[off : off + chunk.sub_len])
+
+        def run() -> Any:
+            with _cancellable(module) as cancel:
+                return self._dev.read(
+                    lba,
+                    count,
+                    sink=sink,
+                    copy=False,
+                    c2=module.C2.NONE,
+                    sub=module.Sub.RAW,
+                    **_readable_kw(module, self._readable),
+                    **cancel,
+                )
+
+        result = _call(module, "subchannel read", run)
+        _log_read_caveats(result.stats, "subchannel read", module)
+        if len(out) != count * _SUB_BYTES:
+            msg = (
+                f"subchannel read from lba {lba} delivered {len(out)} bytes for "
+                f"{count} sectors; refusing a short or misframed read"
+            )
+            raise RuntimeError(msg)
+        self.sectors_read += count
+        return bytes(out)
+
+
+@contextlib.contextmanager
+def open_subchannel_reader(
+    device: str,
+) -> Iterator[tuple[bytes, bytes | None, SubchannelReader]]:
+    """Open *device* once: yield its full TOC and CD-Text (raw, from the lead-in)
+    and a :class:`SubchannelReader` bounded to the audio session.
+
+    ``None`` for CD-Text is absence. A drive that refuses the CD-Text command, or
+    any other device failure, raises ``RuntimeError`` (``_call``)."""
+    module = _binding("identify")
+    dev = _call(module, "open", lambda: module.Device(device))
+    with dev:
+        fulltoc = _call(module, "full TOC read", dev.read_full_toc_raw)
+        cdtext = _call(module, "CD-Text read", dev.read_cdtext_raw)
+        readable = readable_extent(fulltoc)
+        yield fulltoc, cdtext, SubchannelReader(module, dev, readable)

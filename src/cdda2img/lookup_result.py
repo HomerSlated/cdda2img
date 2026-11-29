@@ -74,6 +74,10 @@ class DiscMeta:
     # glass-master dates. Prefer the annotation; fall back to disambiguation.
     disambiguation: str | None = None
     annotation: str | None = None  # raw MediaWiki-ish markup; strip before display
+    # CDDB only: the entry's ``<category> <id>``, as gnudb's query answered it.
+    # The id is gnudb's own entry id, the one its web pages are addressed by
+    # (https://gnudb.org/cd/<id>), not necessarily the computed disc ID.
+    cddb_entry: str | None = None
     tracks: list[TrackMeta] = field(default_factory=list)
 
     def __post_init__(self) -> None:

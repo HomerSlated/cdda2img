@@ -184,6 +184,13 @@ def parse_args() -> argparse.Namespace:
               --output <path>       Output .rbi file, or a directory to receive an album-derived filename (default: CWD, name from album)
               Note: rip captures audio verbatim (1:1 via AccuDisc, single pass); no silence trim or gap insertion
 
+            identify options:
+              --device DEVICE       CD drive device (default: from config default_device, fallback /dev/sr0)
+              --full                Read the whole disc's subchannel, as a rip does
+              Prints the release group, MusicBrainz/Discogs/CDDB IDs and URLs, the MCN
+              and ISRCs burned into the disc (never looked up), whether it has CD-Text,
+              and each track's title with its source (CD-Text preferred). Writes nothing.
+
             import options:
               --loudness {rg|none}  rg: embed EBU R128 ReplayGain block (default); none: skip
               --output <path>       Output .rbi file, or a directory to receive an album-derived filename (default: CWD, name from album)
@@ -390,6 +397,23 @@ def parse_args() -> argparse.Namespace:
     t_cmd = sub.add_parser("test", help="Test/validate an RBI image against the spec")
     t_cmd.add_argument("rbi_file", type=Path, help="RBI file to validate")
 
+    id_cmd = sub.add_parser(
+        "identify",
+        help="Identify the disc in the drive (album, IDs, burned-in MCN and ISRCs) "
+        "without ripping it",
+    )
+    id_cmd.add_argument(
+        "--device",
+        default=None,
+        metavar="DEVICE",
+        help="Optical drive device (default: from config default_device, fallback /dev/sr0)",
+    )
+    id_cmd.add_argument(
+        "--full",
+        action="store_true",
+        help="Read the subchannel of the whole disc, as a rip does, instead of "
+        "sampling the middle of each track",
+    )
     r_cmd = sub.add_parser("rip", help="Rip a physical CD-DA disc to an RBI container")
     r_cmd.add_argument(
         "--profile",
@@ -9300,6 +9324,16 @@ def _dispatch(args: argparse.Namespace) -> int:
             auto=auto,
             network_preflight=preflight,
             preferred_country=cfg.preferred_country,
+        )
+    elif args.cmd == "identify":
+        from cdda2img.config import load_config
+        from cdda2img.identify import identify
+
+        cfg = load_config()
+        return identify(
+            args.device or cfg.default_device,
+            full=args.full,
+            cddb_server=cfg.cddb_server,
         )
     elif args.cmd == "rip":
         from cdda2img.config import load_config
