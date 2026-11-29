@@ -744,6 +744,28 @@ def discogs_master_of_release_group(release_group_id: str) -> int | None:
     return None
 
 
+def recording_isrcs(recording_id: str) -> tuple[str, ...] | None:
+    """Every valid ISRC MusicBrainz holds for a recording, in its order
+    (alphabetical); ``()`` when it holds none, ``None`` on a failed lookup.
+    For a compilation's tracks (kgr, 2026-11-29: an ISRC identifies the
+    recording, so it is as valid on a compilation as on the album)."""
+    from cdda2img.validators import validate_isrc
+
+    _setup_useragent()
+    try:
+        result = query_log.call(
+            "MusicBrainz",
+            musicbrainzngs.get_recording_by_id,
+            recording_id,
+            includes=["isrcs"],
+        )
+    except (musicbrainzngs.ResponseError, musicbrainzngs.NetworkError) as exc:
+        log.debug("MusicBrainz recording %s failed: %s", recording_id, exc)
+        return None
+    codes = (result.get("recording") or {}).get("isrc-list") or []
+    return tuple(v for v in (validate_isrc(c) for c in codes) if v is not None)
+
+
 class ReleaseGroupSummary(NamedTuple):
     """A release group's title, artist credit and Discogs master link."""
 

@@ -68,8 +68,8 @@ F1-F12 with kgr's rulings (F1, F4, F11, F12 built; F3, F9 removed; F2, F7 no cha
   built (exit 1, or 2 when MusicBrainz did not answer, BUILT). Per-batch check BUILT: one
   medium exactly, every track, same order; matched batches take the normal disambiguation
   path; unmatched ones named by the user once, and under `--auto` not written (exit 3 after
-  the matched ones); §14.13's one-album checks skipped. Next: compilations keep
-  recording-level ISRCs. Open with kgr: a compilation's cover art (today the first file's
+  the matched ones); §14.13's one-album checks skipped; compilations keep recording-level
+  ISRCs (BUILT). Open with kgr: a compilation's cover art (today the first file's
   embedded cover, i.e. one source album's). Then replace OR-Tools (`best`). Earlier note:
 - ⏸ **`create --strategy`: compilations, not archives** (not high priority). Since §14.12
   a release's media decide `create`'s discs, so `--strategy` batches only an input no

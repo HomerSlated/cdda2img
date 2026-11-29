@@ -280,3 +280,54 @@ def test_the_menu_offers_nothing_that_claims_a_release(capsys) -> None:
     with patch("cdda2img.metadata_menu._prompt", return_value="f"):
         assert isinstance(MainScreen().handle_input(ctl), Stay)
     assert "claims no release" in ctl.banner
+
+
+# ---- a compilation keeps its tracks' ISRCs (kgr, 2026-11-29) ---------------------
+
+
+def test_a_recording_is_taken_only_without_doubt() -> None:
+    assert cli._one_recording(fm.FileTrack(0, "a", tag_recording="r1")) == "r1"
+    assert (
+        cli._one_recording(fm.FileTrack(0, "a", fp_recordings=frozenset({"r2"})))
+        == "r2"
+    )
+    two = fm.FileTrack(0, "a", fp_recordings=frozenset({"r2", "r3"}))
+    assert cli._one_recording(two) is None
+
+
+def test_compilation_isrcs_are_the_recordings_and_never_burned_in(
+    monkeypatch,
+) -> None:
+    from cdda2img import mb_lookup
+
+    codes = {"r1": ("USAAA0000001", "GBBBB0000009"), "r2": ()}
+    monkeypatch.setattr(mb_lookup, "recording_isrcs", lambda r: codes.get(r))
+    disc = RBIDisc(
+        album="My Mix",
+        artist="VA",
+        tracks=[
+            RBITocEntry(1, "a", "VA", 0, 75, isrc_burned_in=True),
+            RBITocEntry(2, "b", "VA", 75, 75),
+            RBITocEntry(3, "c", "VA", 150, 75),
+        ],
+    )
+    prov: dict[str, str] = {}
+    cli._compilation_isrcs(disc, ["r1", "r2", None], prov)
+    # Alphabetically first of track 1's two codes; none held for 2; 3 unknown.
+    assert [t.isrc for t in disc.tracks] == ["GBBBB0000009", None, None]
+    assert not any(t.isrc_burned_in for t in disc.tracks)
+    assert prov["compilation_isrcs"] == "1/3"
+
+
+def test_recording_isrcs_parses_and_validates(monkeypatch) -> None:
+    from cdda2img import mb_lookup
+
+    monkeypatch.setattr(mb_lookup, "_setup_useragent", lambda: None)
+    monkeypatch.setattr(
+        mb_lookup.musicbrainzngs,
+        "get_recording_by_id",
+        lambda rid, includes: {
+            "recording": {"isrc-list": ["USAAA0000001", "not-an-isrc"]}
+        },
+    )
+    assert mb_lookup.recording_isrcs("r1") == ("USAAA0000001",)

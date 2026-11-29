@@ -1051,6 +1051,7 @@ def _create_one_disc(
         )
         if plan.compilation:
             _compilation_tracks(disc, batch)
+            _compilation_isrcs(disc, plan.recordings, provenance)
         # Every ISRC a created disc carries is a chosen one (isrc_choice).
         _note_create_isrc_choice(provenance, tag_meta)
         # Every track was fingerprinted by the file match; its verdict on the
@@ -2142,6 +2143,9 @@ class DiscPlan(NamedTuple):
     number: int
     total: int
     compilation: bool = False
+    #: A compilation's tracks: each file's MusicBrainz recording, when one is
+    #: known without doubt (its tag, else a single fingerprint match).
+    recordings: tuple[str | None, ...] = ()
 
 
 def _release_plans(
@@ -2225,9 +2229,52 @@ def _compilation_plans(
         prov.update(compilation="yes", album_source="user")
         ident = FileIdentity(None, list(range(len(batch))), album=album, artist=artist)
         plans.append(
-            DiscPlan(batch, None, ident, prov, j, len(unmatched), compilation=True)
+            DiscPlan(
+                batch,
+                None,
+                ident,
+                prov,
+                j,
+                len(unmatched),
+                compilation=True,
+                recordings=tuple(_one_recording(by_path[f]) for f in batch),
+            )
         )
     return plans, []
+
+
+def _one_recording(track: file_match.FileTrack) -> str | None:
+    """The file's recording when known without doubt: its tag, else the one
+    recording its fingerprint matched."""
+    if track.tag_recording:
+        return track.tag_recording
+    if len(track.fp_recordings) == 1:
+        return next(iter(track.fp_recordings))
+    return None
+
+
+def _compilation_isrcs(
+    disc: RBIDisc, recordings: Sequence[str | None], provenance: dict[str, str]
+) -> None:
+    """A compilation's ISRCs (kgr, 2026-11-29: "keep the ISRCs"): each track's
+    recording's codes from MusicBrainz, chosen as a set by ``isrc_choice``
+    (a compilation rarely has a run, so mostly the alphabetically first). Never
+    burned in: they were looked up. PROV ``isrc_choice``; ``compilation_isrcs``
+    = ``<with an ISRC>/<tracks>``."""
+    from cdda2img.isrc_choice import choose, note_in_provenance
+    from cdda2img.mb_lookup import recording_isrcs
+
+    candidates: dict[int, tuple[str, ...]] = {}
+    for track, rec in zip(disc.tracks, recordings, strict=False):
+        codes = recording_isrcs(rec) if rec else None
+        if codes:
+            candidates[track.track_number] = codes
+    choice = choose(candidates)
+    for track in disc.tracks:
+        track.isrc = choice.isrcs.get(track.track_number)
+        track.isrc_burned_in = False
+    note_in_provenance(provenance, None if choice.how == "unique" else choice.how)
+    provenance["compilation_isrcs"] = f"{len(choice.isrcs)}/{len(disc.tracks)}"
 
 
 def _batch_folder(
