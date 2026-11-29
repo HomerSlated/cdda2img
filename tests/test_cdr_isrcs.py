@@ -187,3 +187,16 @@ def test_clearing_the_menus_metadata_keeps_what_the_disc_carries() -> None:
         "",
     )
     assert t2.isrc is None  # a looked-up ISRC is metadata, and goes
+
+
+def test_digital_media_isrcs_feed_the_tally_but_are_never_burned_in() -> None:
+    """kgr, 2026-11-29, ruling (a): a --digital-media disc is a CD-R, but its
+    ISRCs are how its digital release is identified (the ISRC tally), so the CD-R
+    rule does not clear them; nor is any marked burned in."""
+    disc = _disc()
+    app._mark_burned_in_isrcs(disc, "recordable")
+    assert [t.isrc for t in disc.tracks] == [_A, _B]  # kept for the tally
+    assert not any(t.isrc_burned_in for t in disc.tracks)
+    prov: dict[str, str] = {}
+    app._finalize_identifiers(prov, disc)
+    assert "isrc_burned_in" not in prov

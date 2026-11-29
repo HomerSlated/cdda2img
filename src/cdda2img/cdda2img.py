@@ -9058,6 +9058,9 @@ def rip_image(  # noqa: C901
         _require_every_track_verified(ar_verify.tracks, recovery_outcomes, provenance)
         if media.kind == "recordable" and disc.catalog:
             _ignore_our_synthesised_mcn(disc, provenance)
+        # Not under --digital-media (kgr, 2026-11-29): its ISRCs feed the ISRC
+        # tally that identifies the digital release, and are never marked burned
+        # in (_mark_burned_in_isrcs marks only a pressed disc's).
         if media.kind != "pressed" and not digital_media:
             _ignore_looked_up_cdr_isrcs(disc, provenance)
         rbi_path = _finalize_import(

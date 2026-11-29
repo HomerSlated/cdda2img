@@ -309,6 +309,33 @@ def read_cdtext(raw: bytes | None, numbers: Sequence[int]) -> CdText:
     )
 
 
+def cdr_isrc_notes(q: QReport, disc: RBIDisc) -> dict[int, str]:
+    """On a disc that is not pressed: where each burned ISRC came from, by the
+    catalogue check a ``--cdr`` rip makes (kgr, 2026-11-29). Kept by such a rip
+    only when one of our catalogued rips of this disc read it from a pressed
+    disc; a looked-up value our burn copied, or one of unknown origin, is ignored."""
+    from cdda2img.catalogue import pressed_isrc_source
+    from cdda2img.mb_lookup import disc_id_from_rbi
+
+    present = {n: f.value for n, f in q.isrcs.items() if f.state == "present"}
+    if not present:
+        return {}
+    disc_id = disc_id_from_rbi(disc)
+    found = pressed_isrc_source(disc_id, len(disc.tracks)) if disc_id else None
+    if found is None:
+        return dict.fromkeys(
+            present,
+            "origin unknown, no catalogued rip of this disc: a --cdr rip ignores it",
+        )
+    names = ", ".join(p.name for p in found[0])
+    return {
+        n: f"read from a pressed disc, per {names}"
+        if code in found[1].get(n, ())
+        else f"looked up, per {names}: a --cdr rip ignores it"
+        for n, code in present.items()
+    }
+
+
 # ---------------------------------------------------------------------------
 # Online
 # ---------------------------------------------------------------------------
@@ -454,7 +481,9 @@ _CD_TEXT_STATE = {
 }
 
 
-def _track_line(n: int, cdtext: CdText, q: QReport, online: Online) -> str:
+def _track_line(
+    n: int, cdtext: CdText, q: QReport, online: Online, note: str | None
+) -> str:
     title, source = next(
         (
             (titles[n], name)
@@ -469,6 +498,8 @@ def _track_line(n: int, cdtext: CdText, q: QReport, online: Online) -> str:
     )
     isrc = q.isrcs.get(n)
     isrc_text = isrc.text() if isrc is not None else "unknown (not read)"
+    if note:
+        isrc_text += f" [{note}]"
     return f"Track {n:02d}: {title} [{source}] : ISRC {isrc_text}"
 
 
@@ -478,8 +509,11 @@ def render(
     cdtext: CdText,
     q: QReport,
     online: Online,
+    isrc_notes: dict[int, str] | None = None,
 ) -> list[str]:
-    """The report, one line per fact, in kgr's order."""
+    """The report, one line per fact, in kgr's order. *isrc_notes* annotates a
+    CD-R's ISRCs with their origin (:func:`cdr_isrc_notes`)."""
+    notes = isrc_notes or {}
     share = q.valid / q.sectors if q.sectors else 0.0
     return [
         _line("Media", media),
@@ -489,7 +523,10 @@ def render(
         _line("MCN", q.mcn.text()),
         _line("CD-Text", _CD_TEXT_STATE[cdtext.state]),
         _line("Q channel", f"{q.method}, {q.sectors} sectors, {share:.0%} readable"),
-        *(_track_line(t.number, cdtext, q, online) for t in tracks),
+        *(
+            _track_line(t.number, cdtext, q, online, notes.get(t.number))
+            for t in tracks
+        ),
     ]
 
 
@@ -578,7 +615,9 @@ def identify(
         park_spindle(device)
 
     cdtext = read_cdtext(cdtext_raw, [t.number for t in tracks])
-    online = look_up(disc_for_lookups(tracks), tracks, leadout, cddb_server)
-    for line in render(media.kind, tracks, cdtext, q, online):
+    disc = disc_for_lookups(tracks)
+    notes = cdr_isrc_notes(q, disc) if media.kind != "pressed" else {}
+    online = look_up(disc, tracks, leadout, cddb_server)
+    for line in render(media.kind, tracks, cdtext, q, online, notes):
         emit(line)
     return 0

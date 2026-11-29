@@ -86,6 +86,12 @@ A value is reported as
 only when the frames read were readable; otherwise it is
 .B unknown
 with the reason, since a sample that read nothing is not evidence of absence.
+On a disc that is not pressed, each ISRC is followed by its origin as the
+catalogue shows it: read from a pressed disc by one of your catalogued rips, a
+looked\-up value that rip wrote and the burn copied, or unknown.
+A
+.B "rip \-\-cdr"
+keeps only the first kind.
 .TP
 .BI \-\-device " DEVICE"
 Optical drive (default: config

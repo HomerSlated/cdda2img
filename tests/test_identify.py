@@ -358,3 +358,64 @@ def test_an_empty_or_non_audio_drive_exits_1(monkeypatch, kind, capsys) -> None:
     )
     assert ident.identify("/dev/sr9") == 1
     assert "identify:" in capsys.readouterr().err
+
+
+# ---------------------------------------------------------------------------
+# A CD-R's ISRCs, flagged by the rip's catalogue check (kgr, 2026-11-29)
+# ---------------------------------------------------------------------------
+
+
+def _q_present(**codes: str) -> QReport:
+    return QReport(
+        "sampled",
+        100,
+        100,
+        ident.Finding(None, "not present", "x"),
+        {int(k[1:]): ident.Finding(v, "present", "3 of 3") for k, v in codes.items()},
+    )
+
+
+def test_a_cd_rs_isrcs_name_their_origin(monkeypatch) -> None:
+    from pathlib import Path as _Path
+
+    from cdda2img import catalogue
+
+    monkeypatch.setattr(
+        catalogue,
+        "pressed_isrc_source",
+        lambda _d, _n: ([_Path("Tracy Chapman.rbi")], {1: {"USEE10100547"}}),
+    )
+    disc = ident.disc_for_lookups(_TRACKS[:2])
+    notes = ident.cdr_isrc_notes(_q_present(t1="USEE10100547", t2="USEE10180719"), disc)
+    assert notes[1] == "read from a pressed disc, per Tracy Chapman.rbi"
+    assert notes[2] == "looked up, per Tracy Chapman.rbi: a --cdr rip ignores it"
+    q = _q_present(t1="USEE10100547")
+    line = ident.render("recordable", _TRACKS[:1], CdText("no"), q, Online(), notes)[-1]
+    assert line.endswith(
+        "ISRC USEE10100547 [read from a pressed disc, per Tracy Chapman.rbi]"
+    )
+
+
+def test_a_cd_r_of_unknown_origin_says_so(monkeypatch) -> None:
+    from cdda2img import catalogue
+
+    monkeypatch.setattr(catalogue, "pressed_isrc_source", lambda _d, _n: None)
+    notes = ident.cdr_isrc_notes(
+        _q_present(t1="USEE10100547"), ident.disc_for_lookups(_TRACKS[:1])
+    )
+    assert notes[1].startswith("origin unknown")
+
+
+def test_no_isrcs_no_catalogue_question(monkeypatch) -> None:
+    from cdda2img import catalogue
+
+    asked: list[object] = []
+    monkeypatch.setattr(catalogue, "pressed_isrc_source", lambda *a: asked.append(a))
+    q = QReport("sampled", 1, 1, ident.Finding(None, "not present", ""), {})
+    assert ident.cdr_isrc_notes(q, ident.disc_for_lookups(_TRACKS[:1])) == {}
+    assert asked == []
+
+
+def test_only_a_disc_that_is_not_pressed_is_flagged() -> None:
+    src = inspect.getsource(ident.identify)
+    assert 'cdr_isrc_notes(q, disc) if media.kind != "pressed" else {}' in src
