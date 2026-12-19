@@ -233,3 +233,18 @@ def test_a_release_group_s_discogs_master_alike(monkeypatch) -> None:
         lambda: mb_lookup.discogs_master_of_release_group(rg),
     )
     assert a == b == 105802
+
+
+def test_a_multi_disc_release_s_disc_id_answer_parses_alike() -> None:
+    """The second CD of a three-CD release (Fame has one medium, which cannot
+    tell a medium count from a list length): the disc's own number, the set's
+    total and the matched medium's tracks."""
+    disc_id = "N0dMKPLryhN9mmqqd0YKw.jHSMs-"
+    ngs = _ngs("discid_platinum_d2")["disc"]["release-list"]
+    ours = mb_json.disc(_json("discid_platinum_d2"))["disc"]["release-list"]
+    a = [mb_lookup._parse_release(r, _disc_id=disc_id) for r in ngs]
+    b = [mb_lookup._parse_release(r, _disc_id=disc_id) for r in ours]
+    assert a == b
+    platinum = next(m for m in a if m.mb_release_id == PLATINUM)
+    assert (platinum.disc_number, platinum.disc_total) == (2, 3)
+    assert platinum.tracks

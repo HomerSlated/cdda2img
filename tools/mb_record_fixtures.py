@@ -40,6 +40,7 @@ FAME_RG = "06b6db80-51ef-3d21-81e1-150c246fc6c9"
 TRACY_RG = "a738bdf1-f610-30aa-9ae7-9a4f90d6f2d7"  # links Discogs master 105802
 FAME_T1 = None  # filled from the release: track 1's recording
 PLATINUM = "de5a11c6-3056-4194-ae91-eecf92a1558c"  # three CDs
+PLATINUM_D2 = "N0dMKPLryhN9mmqqd0YKw.jHSMs-"  # its second CD
 DISC_INC = [
     "artists",
     "recordings",
@@ -55,6 +56,11 @@ CASES: dict[str, tuple] = {
         lambda: musicbrainzngs.get_releases_by_discid(FAME_DISC, includes=DISC_INC),
         f"discid/{FAME_DISC}",
         {"inc": "+".join(DISC_INC)},
+    ),
+    "discid_platinum_d2": (
+        lambda: musicbrainzngs.get_releases_by_discid(PLATINUM_D2, includes=DISC_INC),
+        f"discid/{PLATINUM_D2}",
+        {"inc": "+".join(DISC_INC), "cdstubs": "no"},
     ),
     "release_fame": (
         lambda: musicbrainzngs.get_release_by_id(FAME, includes=DISC_INC),

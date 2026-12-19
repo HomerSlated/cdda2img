@@ -196,3 +196,68 @@ def test_a_search_query_is_built_as_musicbrainzngs_built_it(
     net = _Net(monkeypatch, [{"releases": [], "count": 0}])
     mb_client.search_releases(*args, limit=5, **fields)  # type: ignore[parameter-already-assigned]
     assert net.query()["query"] == [query]
+
+
+class _BadRead(io.BytesIO):
+    def __enter__(self):  # type: ignore[no-untyped-def]
+        return self
+
+    def __exit__(self, *exc):  # type: ignore[no-untyped-def]
+        return False
+
+    def read(self, *_a):  # type: ignore[no-untyped-def]
+        import http.client
+
+        raise http.client.IncompleteRead(b'{"id":', 120)
+
+
+@pytest.mark.parametrize("bad", ["html", "incomplete"])
+def test_a_broken_answer_is_retried_then_unanswered(monkeypatch, bad) -> None:
+    """A 200 that is not JSON, or a reply cut short, is no answer: retried, then
+    NetworkError, which every caller catches. Never an exception they do not."""
+    net = _Net(monkeypatch, [])
+
+    def broken(req, timeout):  # type: ignore[no-untyped-def]
+        net.requests.append(req)
+        if bad == "html":
+            return _Resp(b"<html><body>Down for maintenance</body></html>")
+        return _BadRead()
+
+    monkeypatch.setattr(mb_client, "_urlopen", broken)
+    with pytest.raises(mb_client.NetworkError) as err:
+        mb_client.get_json("release/x", {})
+    assert len(net.requests) == mb_client.MAX_ATTEMPTS
+    assert mb_lookup._mb_error_reason(err.value) == "network"
+
+
+def test_a_broken_answer_then_a_good_one_is_answered(monkeypatch) -> None:
+    # The control: the retry reaches the valid JSON.
+    calls = iter([b"<html>busy</html>", b'{"id": "x"}'])
+    _Net(monkeypatch, [])
+    monkeypatch.setattr(mb_client, "_urlopen", lambda req, timeout: _Resp(next(calls)))
+    assert mb_client.get_json("release/x", {}) == {"id": "x"}
+
+
+@pytest.mark.parametrize(
+    "exc",
+    [
+        mb_client.NetworkError("x", mb_client._Cause(503, "HTTP 503")),
+        mb_client.NetworkError("x", mb_client._Cause(None, "timed out")),
+        mb_client.ResponseError(cause=mb_client._Cause(404, "HTTP 404")),
+    ],
+    ids=["503", "no-answer", "404"],
+)
+def test_a_failed_call_is_logged_unanswered_as_before(exc) -> None:
+    """query_log records any exception as "error: ...", whatever its text, so
+    exit 2 vs 3 and _pair_unattended's `complete` read our errors exactly as they
+    read musicbrainzngs's (a 404 included, as then)."""
+    from cdda2img import query_log
+
+    start = query_log.mark()
+
+    def fail():  # type: ignore[no-untyped-def]
+        raise exc
+
+    with pytest.raises(type(exc)):
+        query_log.call("MusicBrainz", fail)
+    assert query_log.errored_since("MusicBrainz", start)

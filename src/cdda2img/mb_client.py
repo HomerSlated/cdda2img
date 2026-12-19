@@ -20,6 +20,7 @@ server both ways): an include an endpoint refuses is its 400.
 from __future__ import annotations
 
 import contextlib
+import http.client
 import json
 import logging
 import random
@@ -175,6 +176,13 @@ def _attempt(url: str) -> tuple[dict | None, int | None, float, str]:
         TimeoutError,
         ssl.SSLError,
         ConnectionError,
+        # A reply cut short (IncompleteRead), or a 200 that is not JSON (a proxy's
+        # or a maintenance page): no answer either. Left uncaught, either escaped
+        # every caller's except clause and aborted the rip, as musicbrainzngs's
+        # InvalidIncludeError once did.
+        http.client.HTTPException,
+        json.JSONDecodeError,
+        UnicodeDecodeError,
     ) as exc:
         reason = getattr(exc, "reason", None) or exc
         return (
