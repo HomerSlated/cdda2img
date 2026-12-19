@@ -124,3 +124,27 @@ def test_both_release_fetches_ask_for_track_credits() -> None:
     ) as gr:
         lookup_release("c38c1dbf-0edb-4a77-a39a-a6c6eac4e459")
     assert "artist-credits" in gr.call_args.kwargs["includes"]
+
+
+def test_the_join_phrases_musicbrainzngs_returns_as_strings_are_kept() -> None:
+    """musicbrainzngs puts each join phrase between the credit_list as a bare string;
+    reading only a ``joinphrase`` key ran *Fame*'s track 9 together as "Laura
+    DeanIrene CaraPaul McCrane..." (the album credit had the same defect)."""
+    from cdda2img.mb_lookup import _artist_credit_name
+
+    credit_list = [
+        {"artist": {"name": "Laura Dean"}},
+        ", ",
+        {"artist": {"name": "Irene Cara"}},
+        " & ",
+        {"artist": {"name": "Eric Brockington"}},
+    ]
+    rel = _release([
+        _track(9, "I Sing the Body Electric", **{"artist-credit": credit_list})
+    ])
+    assert _parse_release(rel).tracks[0].performer == (
+        "Laura Dean, Irene Cara & Eric Brockington"
+    )
+    assert (
+        _artist_credit_name(credit_list) == "Laura Dean, Irene Cara & Eric Brockington"
+    )

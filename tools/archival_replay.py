@@ -42,7 +42,8 @@ def _as_ripped(disc, prov: dict[str, str], *, keep_isrcs: bool = False):
     rip read it from the Q channel; older rips record no such key, so their
     ISRCs are dropped unless *keep_isrcs*, for a disc known to carry them, e.g.
     a CD-R burned from the RBI's own TOC). CD-Text (album, artist, titles) is
-    kept: the TOC holds what the disc's lead-in carried.
+    kept: the TOC holds what the disc's lead-in carried, unless PROV ``cdtext``
+    says it carried none, when they are the lookups' and are blanked too.
     """
     from cdda2img.rbi_format import RBIDisc
 
@@ -66,6 +67,12 @@ def _as_ripped(disc, prov: dict[str, str], *, keep_isrcs: bool = False):
         else dataclasses.replace(t, isrc=None)
         for t in disc.tracks
     ]
+    # Since v6.1 PROV says whether the lead-in carried CD-Text. Without it, the
+    # TOC's album, artist, titles and performers are the lookups' (Fame,
+    # 2026-12-19: every track's "Michael Gore" was MusicBrainz's release artist).
+    if prov.get("cdtext") in ("absent", "rejected"):
+        blank.update(album=None, artist=None)
+        tracks = [dataclasses.replace(t, title="", performer="") for t in tracks]
     return dataclasses.replace(disc, **blank, tracks=tracks)
 
 

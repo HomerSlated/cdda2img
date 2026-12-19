@@ -268,10 +268,21 @@ def _parse_year(date_str: str | None) -> int | None:
 
 
 def _artist_credit_name(artist_credits: list) -> str:
+    """The credit under each artist's own name. musicbrainzngs returns the join
+    phrases as bare strings between the credits (``[{..}, ", ", {..}]``); the JSON
+    API puts each in its credit's ``joinphrase``. Both are read: until
+    2026-12-19 the strings were dropped, so "A & B" read "AB"."""
+    return _join_credits(artist_credits, credited=False)
+
+
+def _join_credits(artist_credits: list, *, credited: bool) -> str:
     parts: list[str] = []
     for credit in artist_credits:
-        if isinstance(credit, dict):
-            parts.append(credit.get("artist", {}).get("name", ""))
+        if isinstance(credit, str):
+            parts.append(credit)  # a join phrase (musicbrainzngs)
+        elif isinstance(credit, dict):
+            own = credit.get("artist", {}).get("name", "")
+            parts.append((credit.get("name") or own) if credited else own)
             parts.append(credit.get("joinphrase", ""))
     return "".join(parts).strip()
 
@@ -279,14 +290,8 @@ def _artist_credit_name(artist_credits: list) -> str:
 def _credited_name(artist_credits: list) -> str:
     """The artist credit as printed on the release: each artist under the name it
     is credited as (``"Contemporary Gospel Chorus of The High School of Music and
-    Art"``, two artists), else its own name."""
-    parts: list[str] = []
-    for credit in artist_credits:
-        if isinstance(credit, dict):
-            name = credit.get("name") or credit.get("artist", {}).get("name", "")
-            parts.append(name)
-            parts.append(credit.get("joinphrase", ""))
-    return "".join(parts).strip()
+    Art"``, two artists), else its own name, with the join phrases."""
+    return _join_credits(artist_credits, credited=True)
 
 
 def _track_performer(track: dict, recording: dict, release_artist: str) -> str | None:
