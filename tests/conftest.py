@@ -55,3 +55,25 @@ def _no_release_group_browse(monkeypatch):
     release group's releases. Tests stay off the network: the browse fails
     (``None``) unless a test patches ``mb_lookup.release_group_releases``."""
     monkeypatch.setattr("cdda2img.mb_lookup.release_group_releases", lambda _rg: None)
+
+
+@pytest.fixture(autouse=True, scope="session")
+def _no_real_network():
+    """No test reaches a real service (2026-12-19: a guard over the whole suite
+    found two that did, each passing whatever the answer). Connections to this
+    machine stay allowed: several tests run a local server. A test that needs
+    the network fails with the address it tried."""
+    import socket
+
+    real = socket.socket.connect
+
+    def connect(self, address):  # type: ignore[no-untyped-def]
+        host = address[0] if isinstance(address, tuple) else None
+        if host is None or host in ("127.0.0.1", "::1", "localhost"):
+            return real(self, address)
+        msg = f"test tried to reach {address!r}: stub the lookup"
+        raise OSError(msg)
+
+    socket.socket.connect = connect  # type: ignore[method-assign]
+    yield
+    socket.socket.connect = real  # type: ignore[method-assign]
