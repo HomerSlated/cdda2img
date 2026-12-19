@@ -98,9 +98,11 @@ requests on recorded fixtures (`tests/test_mb_json.py`); (3) the transport (`mb_
 the parsers were NOT rewritten; JSON is translated into the dicts they already read, which fixes "busy"
 at a fraction of the risk (native JSON parsers can come later, or in the Rust port). (5) musicbrainzngs removed
 (own exception classes; the search-query and include checks compare against its tables and queries, captured
-first). Open: record the two search fixtures when MusicBrainz's search answers (every search answered 503 on
-2026-12-19), with `uv run --with musicbrainzngs python tools/mb_record_fixtures.py --only search_fame
-search_barcode_fame`.
+first). The two search fixtures were recorded later that evening (both clients, retrying) and caught the one
+regression the replays could not: a search result's track total (`track-count` in JSON,
+`medium-track-count` in musicbrainzngs) was not translated, so the stage-7 duration match, which keeps
+only results with the disc's track count, could never match. Fixed the same evening; stage 7 checked
+live on Fame.
 
 **Not before 2026-12-03** (kgr: wait a week, to let MusicBrainz's search-service changes
 of 2026-11-30 settle). Research: `private/research/incoming/musicbrainzngs-and-mb-api-health.md`

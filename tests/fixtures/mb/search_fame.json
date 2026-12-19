@@ -1,0 +1,407 @@
+{
+  "body": {
+    "count": 13,
+    "created": "2026-12-19T21:53:20.942Z",
+    "offset": 0,
+    "releases": [
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael"
+            },
+            "name": "Michael Gore"
+          }
+        ],
+        "artist-credit-id": "d685dbe1-554c-372a-b455-547aefe523d8",
+        "barcode": "",
+        "count": 1,
+        "country": "FR",
+        "date": "1980",
+        "id": "e11d28a4-ffd4-4eb4-95fb-b60d0ef672b3",
+        "label-info": [
+          {
+            "catalog-number": "2394 265",
+            "label": {
+              "id": "3930d173-b232-4ff8-b2f3-568651924d98",
+              "name": "RSO"
+            }
+          }
+        ],
+        "media": [
+          {
+            "disc-count": 0,
+            "format": "12\" Vinyl",
+            "id": "d1a54bd6-05d1-43b0-8d84-aeead3da456e",
+            "track-count": 9
+          }
+        ],
+        "packaging": "Cardboard/Paper Sleeve",
+        "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+        "release-events": [
+          {
+            "area": {
+              "id": "08310658-51eb-3801-80de-5a0739207115",
+              "iso-3166-1-codes": [
+                "FR"
+              ],
+              "name": "France",
+              "sort-name": "France"
+            },
+            "date": "1980"
+          }
+        ],
+        "release-group": {
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+          "secondary-type-ids": [
+            "22a628ad-c082-3c4f-b1b6-d41665107b88"
+          ],
+          "secondary-types": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture",
+          "type-id": "22a628ad-c082-3c4f-b1b6-d41665107b88"
+        },
+        "score": 100,
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame : Bande originale du film",
+        "track-count": 9
+      },
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael"
+            },
+            "name": "Michael Gore"
+          }
+        ],
+        "artist-credit-id": "d685dbe1-554c-372a-b455-547aefe523d8",
+        "barcode": "",
+        "count": 1,
+        "country": "US",
+        "date": "",
+        "disambiguation": "BMG club edition",
+        "id": "298ba664-89bd-4a81-8bfb-89549c13b558",
+        "label-info": [
+          {
+            "catalog-number": "D 125110",
+            "label": {
+              "id": "132282be-91ba-4185-ae10-0cb570a1288c",
+              "name": "BMG Direct"
+            }
+          },
+          {
+            "catalog-number": "0501",
+            "label": {
+              "id": "ce24ab18-1bd6-4293-a486-546d13d6a5e2",
+              "name": "Polydor"
+            }
+          },
+          {
+            "catalog-number": "800 034-2",
+            "label": {
+              "id": "852f9bc0-d1c9-44e1-9aa5-05ef9dfd97d3",
+              "name": "PolyGram Records"
+            }
+          }
+        ],
+        "media": [
+          {
+            "disc-count": 1,
+            "format": "CD",
+            "id": "d7b339f9-0b69-3ef4-a1a8-f29d152d80b3",
+            "track-count": 9
+          }
+        ],
+        "packaging": "Jewel Case",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "release-events": [
+          {
+            "area": {
+              "id": "489ce91b-6658-3307-9877-795b68554c98",
+              "iso-3166-1-codes": [
+                "US"
+              ],
+              "name": "United States",
+              "sort-name": "United States"
+            },
+            "date": ""
+          }
+        ],
+        "release-group": {
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+          "secondary-type-ids": [
+            "22a628ad-c082-3c4f-b1b6-d41665107b88"
+          ],
+          "secondary-types": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture",
+          "type-id": "22a628ad-c082-3c4f-b1b6-d41665107b88"
+        },
+        "score": 95,
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture",
+        "track-count": 9
+      },
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael"
+            },
+            "name": "Michael Gore"
+          }
+        ],
+        "artist-credit-id": "d685dbe1-554c-372a-b455-547aefe523d8",
+        "barcode": "081227386221",
+        "count": 1,
+        "country": "XE",
+        "date": "2003",
+        "id": "f3e02113-da15-4ae4-bfe6-50798353d09d",
+        "label-info": [
+          {
+            "catalog-number": "8122-73862-2",
+            "label": {
+              "id": "40449f62-e181-46d5-b5a0-8b8783d5cf0c",
+              "name": "Rhino Movie Music"
+            }
+          },
+          {
+            "catalog-number": "8122-73862-2",
+            "label": {
+              "id": "0594827d-e514-4630-9d39-69ff9889a82a",
+              "name": "Turner Classic Movies Music"
+            }
+          }
+        ],
+        "media": [
+          {
+            "disc-count": 1,
+            "format": "CD",
+            "id": "c821449f-7203-34fb-b920-643d6955a437",
+            "track-count": 12
+          }
+        ],
+        "packaging": "Jewel Case",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "release-events": [
+          {
+            "area": {
+              "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+              "iso-3166-1-codes": [
+                "XE"
+              ],
+              "name": "Europe",
+              "sort-name": "Europe"
+            },
+            "date": "2003"
+          }
+        ],
+        "release-group": {
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+          "secondary-type-ids": [
+            "22a628ad-c082-3c4f-b1b6-d41665107b88"
+          ],
+          "secondary-types": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture",
+          "type-id": "22a628ad-c082-3c4f-b1b6-d41665107b88"
+        },
+        "score": 95,
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture",
+        "track-count": 12
+      },
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael"
+            },
+            "name": "Michael Gore"
+          }
+        ],
+        "artist-credit-id": "d685dbe1-554c-372a-b455-547aefe523d8",
+        "asin": "B004LC7Z10",
+        "barcode": "3259180003425",
+        "count": 1,
+        "country": "DE",
+        "date": "1983",
+        "id": "c38c1dbf-0edb-4a77-a39a-a6c6eac4e459",
+        "label-info": [
+          {
+            "catalog-number": "800 034-2",
+            "label": {
+              "id": "3930d173-b232-4ff8-b2f3-568651924d98",
+              "name": "RSO"
+            }
+          }
+        ],
+        "media": [
+          {
+            "disc-count": 1,
+            "format": "CD",
+            "id": "77d2c30c-acb4-3c6d-9332-d6c3b774da71",
+            "track-count": 9
+          }
+        ],
+        "packaging": "Jewel Case",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "release-events": [
+          {
+            "area": {
+              "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+              "iso-3166-1-codes": [
+                "DE"
+              ],
+              "name": "Germany",
+              "sort-name": "Germany"
+            },
+            "date": "1983"
+          }
+        ],
+        "release-group": {
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+          "secondary-type-ids": [
+            "22a628ad-c082-3c4f-b1b6-d41665107b88"
+          ],
+          "secondary-types": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture",
+          "type-id": "22a628ad-c082-3c4f-b1b6-d41665107b88"
+        },
+        "score": 95,
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture",
+        "track-count": 9
+      },
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael"
+            },
+            "name": "Michael Gore"
+          }
+        ],
+        "artist-credit-id": "d685dbe1-554c-372a-b455-547aefe523d8",
+        "asin": "B00008OP1Z",
+        "barcode": "081227386221",
+        "count": 1,
+        "country": "US",
+        "date": "2003-04-22",
+        "disambiguation": "remastered",
+        "id": "5cf1b0d9-748e-4e96-bb4f-e59242aa80ef",
+        "label-info": [
+          {
+            "catalog-number": "R2 73862",
+            "label": {
+              "id": "40449f62-e181-46d5-b5a0-8b8783d5cf0c",
+              "name": "Rhino Movie Music"
+            }
+          },
+          {
+            "catalog-number": "R2 73862",
+            "label": {
+              "id": "0594827d-e514-4630-9d39-69ff9889a82a",
+              "name": "Turner Classic Movies Music"
+            }
+          }
+        ],
+        "media": [
+          {
+            "disc-count": 1,
+            "format": "CD",
+            "id": "c9811508-2d14-33d6-b2ee-acad2717aa7c",
+            "track-count": 12
+          }
+        ],
+        "packaging": "Keep Case",
+        "packaging-id": "bb14bb17-e8ad-375f-a3c6-b1f82fd2bcc4",
+        "release-events": [
+          {
+            "area": {
+              "id": "489ce91b-6658-3307-9877-795b68554c98",
+              "iso-3166-1-codes": [
+                "US"
+              ],
+              "name": "United States",
+              "sort-name": "United States"
+            },
+            "date": "2003-04-22"
+          }
+        ],
+        "release-group": {
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+          "secondary-type-ids": [
+            "22a628ad-c082-3c4f-b1b6-d41665107b88"
+          ],
+          "secondary-types": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture",
+          "type-id": "22a628ad-c082-3c4f-b1b6-d41665107b88"
+        },
+        "score": 95,
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture",
+        "track-count": 12
+      }
+    ]
+  },
+  "status": 200
+}

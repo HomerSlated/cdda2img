@@ -1,0 +1,84 @@
+{
+  "body": {
+    "count": 1,
+    "created": "2026-12-19T21:53:37.230Z",
+    "offset": 0,
+    "releases": [
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael"
+            },
+            "name": "Michael Gore"
+          }
+        ],
+        "artist-credit-id": "d685dbe1-554c-372a-b455-547aefe523d8",
+        "asin": "B004LC7Z10",
+        "barcode": "3259180003425",
+        "count": 1,
+        "country": "DE",
+        "date": "1983",
+        "id": "c38c1dbf-0edb-4a77-a39a-a6c6eac4e459",
+        "label-info": [
+          {
+            "catalog-number": "800 034-2",
+            "label": {
+              "id": "3930d173-b232-4ff8-b2f3-568651924d98",
+              "name": "RSO"
+            }
+          }
+        ],
+        "media": [
+          {
+            "disc-count": 1,
+            "format": "CD",
+            "id": "77d2c30c-acb4-3c6d-9332-d6c3b774da71",
+            "track-count": 9
+          }
+        ],
+        "packaging": "Jewel Case",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "release-events": [
+          {
+            "area": {
+              "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+              "iso-3166-1-codes": [
+                "DE"
+              ],
+              "name": "Germany",
+              "sort-name": "Germany"
+            },
+            "date": "1983"
+          }
+        ],
+        "release-group": {
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+          "secondary-type-ids": [
+            "22a628ad-c082-3c4f-b1b6-d41665107b88"
+          ],
+          "secondary-types": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture",
+          "type-id": "22a628ad-c082-3c4f-b1b6-d41665107b88"
+        },
+        "score": 100,
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture",
+        "track-count": 9
+      }
+    ]
+  },
+  "status": 200
+}

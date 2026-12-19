@@ -1,0 +1,75 @@
+{
+  "release-count": 1,
+  "release-list": [
+    {
+      "artist-credit": [
+        {
+          "artist": {
+            "disambiguation": "composer",
+            "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+            "name": "Michael Gore",
+            "sort-name": "Gore, Michael"
+          },
+          "name": "Michael Gore"
+        }
+      ],
+      "artist-credit-phrase": "Michael Gore",
+      "asin": "B004LC7Z10",
+      "barcode": "3259180003425",
+      "country": "DE",
+      "date": "1983",
+      "ext:score": "100",
+      "id": "c38c1dbf-0edb-4a77-a39a-a6c6eac4e459",
+      "label-info-list": [
+        {
+          "catalog-number": "800 034-2",
+          "label": {
+            "id": "3930d173-b232-4ff8-b2f3-568651924d98",
+            "name": "RSO"
+          }
+        }
+      ],
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "disc-count": 1,
+          "disc-list": [],
+          "format": "CD",
+          "track-count": 9,
+          "track-list": []
+        }
+      ],
+      "medium-track-count": 9,
+      "packaging": "Jewel Case",
+      "release-event-list": [
+        {
+          "area": {
+            "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+            "iso-3166-1-code-list": [
+              "DE"
+            ],
+            "name": "Germany",
+            "sort-name": "Germany"
+          },
+          "date": "1983"
+        }
+      ],
+      "release-group": {
+        "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Soundtrack"
+        ],
+        "title": "Fame: The Original Soundtrack From the Motion Picture",
+        "type": "Soundtrack"
+      },
+      "status": "Official",
+      "tag-list": [],
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Fame: The Original Soundtrack From the Motion Picture"
+    }
+  ]
+}

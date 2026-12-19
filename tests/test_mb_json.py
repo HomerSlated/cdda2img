@@ -248,3 +248,48 @@ def test_a_multi_disc_release_s_disc_id_answer_parses_alike() -> None:
     platinum = next(m for m in a if m.mb_release_id == PLATINUM)
     assert (platinum.disc_number, platinum.disc_total) == (2, 3)
     assert platinum.tracks
+
+
+# ---- searches (recorded 2026-12-19, once MusicBrainz's search answered) -----------
+
+
+def test_a_text_search_parses_alike(monkeypatch) -> None:
+    """Search feeds the stage-7 duration match (the only identification for a
+    --digital-media rip), the menu searches and the fuzzy original release."""
+    translated = mb_json.search("release", _json("search_fame"))
+    a, b = _both(
+        monkeypatch,
+        "search_releases",
+        "search_fame",
+        translated,
+        lambda: mb_lookup.search_releases(
+            'release:"Fame" AND artist:"Michael Gore"', 5
+        ),
+    )
+    assert a == b
+    # Stage 7 keeps only results whose track count is the disc's.
+    assert {m.track_count for m in a} == {9, 12}
+    # The vinyl among the five is dropped by both (release_format).
+    assert [m.mb_release_id[:8] for m in a] == [
+        "298ba664",
+        "f3e02113",
+        "c38c1dbf",
+        "5cf1b0d9",
+    ]
+    ngs = _ngs("search_fame")["release-list"]
+    assert [r.get("ext:score") for r in ngs] == [
+        r.get("ext:score") for r in translated["release-list"]
+    ]
+
+
+def test_a_barcode_search_parses_alike(monkeypatch) -> None:
+    translated = mb_json.search("release", _json("search_barcode_fame"))
+    a, b = _both(
+        monkeypatch,
+        "search_releases",
+        "search_barcode_fame",
+        translated,
+        lambda: mb_lookup.search_releases_by_barcode("3259180003425", 5),
+    )
+    assert a == b
+    assert [m.mb_release_id for m in a] == [FAME]

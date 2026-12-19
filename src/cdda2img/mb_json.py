@@ -17,7 +17,7 @@ The differences, all mechanical:
   musicbrainzngs puts it between the credits as a bare string and adds
   ``artist-credit-phrase``;
 * some numbers are integers in JSON and strings in musicbrainzngs (``length``,
-  ``position``, ``track-count``); ``null``, and an empty string except a
+  ``position``; ``track-count`` stays an integer in both); ``null``, and an empty string except a
   barcode's, is a key musicbrainzngs leaves out;
 * ``annotation`` is a string, musicbrainzngs's is ``{"text": ...}``; a search
   result's ``score`` is ``ext:score``;
@@ -63,7 +63,7 @@ _COUNTED = {
 }
 
 #: Values musicbrainzngs keeps as XML text.
-_AS_TEXT = {"length", "position", "track-count", "sectors", "offset-count"}
+_AS_TEXT = {"length", "position", "sectors", "offset-count"}
 
 #: Keys musicbrainzngs keeps when empty (an empty XML element); every other
 #: empty JSON string is a key it leaves out (measured on the fixtures:
@@ -181,10 +181,18 @@ def browse(kind: str, body: dict) -> dict:
 
 
 def search(kind: str, body: dict) -> dict:
-    """A search (``/release?query=...``): as a browse, with ``ext:score``."""
+    """A search (``/release?query=...``): as a browse, with ``ext:score``. A
+    result's track total is ``track-count`` in JSON and ``medium-track-count`` in
+    musicbrainzngs, which the stage-7 duration match filters on (2026-12-19: the
+    search fixtures, once recorded, showed every translated result without one,
+    so stage 7 could never have matched)."""
     items = body.get(f"{kind}s") or []
+    out = translate(items)
+    for raw, item in zip(items, out):
+        if isinstance(raw.get("track-count"), int):
+            item["medium-track-count"] = raw["track-count"]
     return {
-        f"{kind}-list": translate(items),
+        f"{kind}-list": out,
         f"{kind}-count": int(body.get("count") or len(items)),
     }
 
