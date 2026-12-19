@@ -10,10 +10,11 @@ Since stage 4 (2026-12-19) every function is our own: JSON over urllib
 (:func:`get_json`), translated by ``mb_json`` into musicbrainzngs's shapes and
 checked against its parse of the same requests (``tests/test_mb_json.py``).
 
-The errors are musicbrainzngs's own classes for now. Callers catch
-``ResponseError`` (the server answered with an error status; ``cause.code`` is
-the status) and ``NetworkError`` (no answer), and read the status through
-``mb_lookup._mb_error_reason``.
+Callers catch ``ResponseError`` (the server answered with an error status;
+``cause.code`` is the status) and ``NetworkError`` (no answer), and read the
+status through ``mb_lookup._mb_error_reason``. There is no client-side include
+check (musicbrainzngs's ``InvalidIncludeError``, whose tables disagreed with the
+server both ways): an include an endpoint refuses is its 400.
 """
 
 from __future__ import annotations
@@ -33,16 +34,32 @@ import urllib.request
 from collections.abc import Callable
 from typing import Any
 
-import musicbrainzngs  # type: ignore[import-untyped]
-
 from cdda2img import mb_json
 from cdda2img.net import NETWORK_TIMEOUT
 
 log = logging.getLogger(__name__)
 
-ResponseError = musicbrainzngs.ResponseError
-NetworkError = musicbrainzngs.NetworkError
-InvalidIncludeError = musicbrainzngs.InvalidIncludeError
+
+class WebServiceError(Exception):
+    """A MusicBrainz request that did not give an answer. *cause* carries the
+    status as ``cause.code`` (``None`` when nothing answered), which
+    ``mb_lookup._mb_error_reason`` reads; the same interface musicbrainzngs's
+    classes had, so the callers' ``except`` clauses read alike."""
+
+    def __init__(self, message: str | None = None, cause: Any = None) -> None:
+        super().__init__(message or (str(cause) if cause is not None else ""))
+        self.message = message
+        self.cause = cause
+
+
+class ResponseError(WebServiceError):
+    """MusicBrainz answered with an error status (404 = not known, 400 = our
+    request is wrong, including an include the endpoint refuses)."""
+
+
+class NetworkError(WebServiceError):
+    """No attempt was answered: the last retryable status (503), or none."""
+
 
 #: MusicBrainz's documented limit: one request per second per client.
 RATE_LIMIT_INTERVAL_S = 1.0

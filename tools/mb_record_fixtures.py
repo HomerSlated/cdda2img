@@ -10,7 +10,11 @@ Gentle by design (MusicBrainz is short of capacity): one request at a time, at
 least ``GAP_S`` apart, no retries. A generic User-Agent naming the project, never
 the configured contact address. MusicBrainz data is CC0.
 
-    uv run python tools/mb_record_fixtures.py [--only NAME ...]
+    uv run --with musicbrainzngs python tools/mb_record_fixtures.py [--only NAME ...]
+
+musicbrainzngs is no longer a dependency (removed 2026-12-19); ``--with``
+brings it in for this run only, as the reference the fixtures are checked
+against.
 """
 
 from __future__ import annotations

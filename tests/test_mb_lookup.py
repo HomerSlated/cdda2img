@@ -379,14 +379,13 @@ def _http_error(code: int) -> Exception:
 def test_lookup_disc_id_network_error_raises_and_is_not_cached():
     """No connection means MusicBrainz could not be asked, not that it knows
     nothing. Until 2026-09-13 this returned [] and read as "not in MusicBrainz"."""
-    import musicbrainzngs
-
+    from cdda2img import mb_client
     from cdda2img.mb_lookup import MBLookupError
 
     disc = _make_disc(tracks=[(1, 0, 18000)])
     with patch(
         "cdda2img.mb_client.get_releases_by_discid",
-        side_effect=musicbrainzngs.NetworkError("timeout"),
+        side_effect=mb_client.NetworkError("timeout"),
     ) as mock_mb:
         with pytest.raises(MBLookupError) as info:
             lookup_disc_id(disc)
@@ -400,10 +399,10 @@ def test_lookup_disc_id_network_error_raises_and_is_not_cached():
 def test_lookup_disc_id_404_is_an_empty_answer_asked_each_time():
     """Control: a 404 is MusicBrainz's genuine "not known", and stays []. With no
     cache (kgr, 2026-11-22) each call asks again."""
-    import musicbrainzngs
+    from cdda2img import mb_client
 
     disc = _make_disc(tracks=[(1, 0, 18000)])
-    err = musicbrainzngs.ResponseError(cause=_http_error(404))
+    err = mb_client.ResponseError(cause=_http_error(404))
     with patch("cdda2img.mb_client.get_releases_by_discid", side_effect=err) as mock_mb:
         assert lookup_disc_id(disc) == []
         assert lookup_disc_id(disc) == []
@@ -421,15 +420,14 @@ def test_lookup_disc_id_404_is_an_empty_answer_asked_each_time():
     ids=["400-bad-request", "503-after-retries"],
 )
 def test_lookup_disc_id_other_failures_raise_with_the_http_code(make_exc, reason):
-    import musicbrainzngs
-
+    from cdda2img import mb_client
     from cdda2img.mb_lookup import MBLookupError
 
     disc = _make_disc(tracks=[(1, 0, 18000)])
     with (
         patch(
             "cdda2img.mb_client.get_releases_by_discid",
-            side_effect=make_exc(musicbrainzngs),
+            side_effect=make_exc(mb_client),
         ),
         pytest.raises(MBLookupError) as info,
     ):
@@ -1533,8 +1531,7 @@ def test_lookup_disc_id_400_is_loud_not_a_clean_negative(caplog):
     """
     import logging
 
-    import musicbrainzngs
-
+    from cdda2img import mb_client
     from cdda2img.mb_lookup import MBLookupError
 
     disc = _make_disc(tracks=[(1, 0, 12345), (2, 12345, 6789)])
@@ -1542,7 +1539,7 @@ def test_lookup_disc_id_400_is_loud_not_a_clean_negative(caplog):
     class _Cause(Exception):
         code = 400
 
-    err = musicbrainzngs.ResponseError(cause=_Cause())
+    err = mb_client.ResponseError(cause=_Cause())
 
     with (
         patch("cdda2img.mb_client.get_releases_by_discid", side_effect=err),
@@ -2012,15 +2009,13 @@ def test_lookup_disc_id_asks_every_time(monkeypatch: pytest.MonkeyPatch) -> None
 
 def test_a_404_is_asked_again_too(monkeypatch: pytest.MonkeyPatch) -> None:
     # A 404 ("not in MB") is still [], and the next call asks again.
-    import musicbrainzngs
-
-    from cdda2img import mb_lookup
+    from cdda2img import mb_client, mb_lookup
 
     calls = {"n": 0}
 
     def _raise_404(*_a, **_k):
         calls["n"] += 1
-        raise musicbrainzngs.ResponseError(cause=type("C", (), {"code": 404})())
+        raise mb_client.ResponseError(cause=type("C", (), {"code": 404})())
 
     monkeypatch.setattr(mb_lookup, "disc_id_from_rbi", lambda _d: "DISCID-404")
     monkeypatch.setattr(mb_lookup, "_setup_useragent", lambda: None)
@@ -2036,15 +2031,13 @@ def test_lookup_disc_id_does_not_cache_network_error(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     # A transient network error must NOT be cached — the next call retries.
-    import musicbrainzngs
-
-    from cdda2img import mb_lookup
+    from cdda2img import mb_client, mb_lookup
 
     calls = {"n": 0}
 
     def _raise_net(*_a, **_k):
         calls["n"] += 1
-        raise musicbrainzngs.NetworkError("boom")
+        raise mb_client.NetworkError("boom")
 
     monkeypatch.setattr(mb_lookup, "disc_id_from_rbi", lambda _d: "DISCID-NET")
     monkeypatch.setattr(mb_lookup, "_setup_useragent", lambda: None)
@@ -2468,9 +2461,9 @@ def test_discogs_link_and_barcode_no_barcode():
 
 
 def test_discogs_link_and_barcode_network_error_returns_none_none():
-    import musicbrainzngs
+    from cdda2img import mb_client
 
-    err = musicbrainzngs.NetworkError("timeout")
+    err = mb_client.NetworkError("timeout")
     with patch("cdda2img.mb_client.get_release_by_id", side_effect=err):
         assert discogs_link_and_barcode("some-mbid") == (None, None)
 
@@ -2510,13 +2503,12 @@ def test_fetch_annotation_never_raises_on_a_network_failure():
     pressing must not unwind the menu they are standing in."""
     from unittest.mock import patch
 
-    import musicbrainzngs
-
+    from cdda2img import mb_client
     from cdda2img.mb_lookup import fetch_annotation
 
     with patch(
         "cdda2img.mb_client.get_release_by_id",
-        side_effect=musicbrainzngs.NetworkError("boom"),
+        side_effect=mb_client.NetworkError("boom"),
     ):
         assert fetch_annotation("rel-1") is None
 
@@ -2587,21 +2579,25 @@ def test_isrc_includes_exclude_release_groups():
 
 
 def test_lookup_isrc_survives_an_invalid_include():
-    """An include the client refuses must degrade THIS lookup, not kill the rip.
+    """An include the endpoint refuses must degrade THIS lookup, not kill the rip.
 
-    ``InvalidIncludeError`` is raised before any request is made, so it cannot be
-    caught by the network-error arms. The rip has already read the disc by this
-    point; losing one ISRC's metadata is recoverable, losing the rip is not.
+    musicbrainzngs refused one client-side with ``InvalidIncludeError``, which no
+    network-error arm caught (2026-08-17: every disc unknown to MusicBrainz with
+    3+ ISRC tracks crashed here). Our client sends it and the server answers 400,
+    a ``ResponseError``. The rip has already read the disc by this point; losing
+    one ISRC's metadata is recoverable, losing the rip is not.
     """
     from unittest.mock import patch
 
-    import musicbrainzngs
-
+    from cdda2img import mb_client
     from cdda2img.mb_lookup import lookup_isrc
+
+    class _Cause:
+        code = 400
 
     with patch(
         "cdda2img.mb_client.get_recordings_by_isrc",
-        side_effect=musicbrainzngs.InvalidIncludeError("Bad includes: nope"),
+        side_effect=mb_client.ResponseError(cause=_Cause()),
     ):
         assert lookup_isrc("GBUM71029604") == []
 
@@ -2659,8 +2655,7 @@ def test_lookup_isrc_browse_failure_degrades_to_empty_not_raise():
     """A failed browse costs one ISRC's contribution, never the tally or the rip."""
     from unittest.mock import patch
 
-    import musicbrainzngs
-
+    from cdda2img import mb_client
     from cdda2img.mb_lookup import lookup_isrc
 
     isrc_resp = {
@@ -2672,7 +2667,7 @@ def test_lookup_isrc_browse_failure_degrades_to_empty_not_raise():
         patch("cdda2img.mb_client.get_recordings_by_isrc", return_value=isrc_resp),
         patch(
             "cdda2img.mb_client.browse_releases",
-            side_effect=musicbrainzngs.NetworkError("boom"),
+            side_effect=mb_client.NetworkError("boom"),
         ),
     ):
         assert lookup_isrc("GBUM71029604") == []
@@ -2745,13 +2740,12 @@ def test_discogs_master_of_release_group_ignores_a_release_link():
 
 
 def test_discogs_master_of_release_group_is_none_on_a_failed_lookup():
-    import musicbrainzngs
-
+    from cdda2img import mb_client
     from cdda2img.mb_lookup import discogs_master_of_release_group
 
     with patch(
         "cdda2img.mb_client.get_release_group_by_id",
-        side_effect=musicbrainzngs.NetworkError("down"),
+        side_effect=mb_client.NetworkError("down"),
     ):
         assert discogs_master_of_release_group("rg") is None
 
@@ -2787,17 +2781,16 @@ def test_the_reverse_link_names_the_linking_releases():
 def test_the_reverse_link_404_is_an_answer_and_a_failure_is_not():
     import urllib.error
 
-    import musicbrainzngs
-
+    from cdda2img import mb_client
     from cdda2img.mb_lookup import mb_releases_linking_discogs
 
-    not_found = musicbrainzngs.ResponseError(
+    not_found = mb_client.ResponseError(
         cause=urllib.error.HTTPError("u", 404, "Not Found", {}, None)  # type: ignore[arg-type]
     )
     with patch("cdda2img.mb_client.browse_urls", side_effect=not_found):
         assert mb_releases_linking_discogs(5222631) == []
     with patch(
-        "cdda2img.mb_client.browse_urls", side_effect=musicbrainzngs.NetworkError("x")
+        "cdda2img.mb_client.browse_urls", side_effect=mb_client.NetworkError("x")
     ):
         assert mb_releases_linking_discogs(5222631) is None
 

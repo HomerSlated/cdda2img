@@ -10361,8 +10361,8 @@ def main() -> None:
     args = parse_args()
     _install_log_handler(verbose=args.verbose)
     _install_interrupt_watcher()
-    # The other entry-point-only global mutation: bound every urllib socket, the
-    # only lever musicbrainzngs offers. requests-based lookups (AcoustID, Discogs)
+    # The other entry-point-only global mutation: bound every urllib socket (a
+    # backstop: mb_client passes its own timeout). requests-based lookups (AcoustID, Discogs)
     # ignore this default and pass their own timeout — see net.py for why one line
     # cannot cover them.
     from cdda2img.net import install_default_socket_timeout

@@ -1,7 +1,7 @@
 """
 mb_lookup.py — MusicBrainz metadata lookups.
 
-Provides disc ID computation from RBI TOC data and network lookups via musicbrainzngs.
+Provides disc ID computation from RBI TOC data and network lookups via ``mb_client``.
 The disc ID is computed in pure Python (no native libdiscid required), per the
 MusicBrainz spec at https://musicbrainz.org/doc/Disc_ID_Calculation:
 
@@ -1195,7 +1195,6 @@ def _browse_releases_for_recording(recording_id: str) -> list[dict]:
         except (
             mb_client.ResponseError,
             mb_client.NetworkError,
-            mb_client.InvalidIncludeError,
         ) as exc:
             log.debug("MB release browse for %s failed: %s", recording_id, exc)
             return releases
@@ -1271,7 +1270,6 @@ def lookup_isrc(isrc: str) -> list[DiscMeta]:
     except (
         mb_client.ResponseError,
         mb_client.NetworkError,
-        mb_client.InvalidIncludeError,
     ) as exc:
         log.debug("MusicBrainz ISRC lookup for %s failed: %s", isrc, exc)
         return []

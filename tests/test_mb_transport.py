@@ -173,25 +173,26 @@ def test_an_unknown_disc_id_is_a_404_not_a_cd_stub(monkeypatch) -> None:
 
 
 @pytest.mark.parametrize(
-    ("args", "fields"),
+    ("args", "fields", "query"),
     [
-        (('release:"Fame" AND artist:"Michael Gore"',), {}),
-        ((), {"barcode": "3259180003425"}),
-        (("Brothers (In) Arms",), {"artist": "AC/DC"}),
+        (
+            ('release:"Fame" AND artist:"Michael Gore"',),
+            {},
+            'release:"Fame" AND artist:"Michael Gore"',
+        ),
+        ((), {"barcode": "3259180003425"}, "barcode:(3259180003425)"),
+        (
+            ("Brothers (In) Arms",),
+            {"artist": "AC/DC"},
+            "brothers \\(in\\) arms artist:(ac\\/dc)",
+        ),
     ],
 )
 def test_a_search_query_is_built_as_musicbrainzngs_built_it(
-    monkeypatch, args, fields
+    monkeypatch, args, fields, query
 ) -> None:
-    import musicbrainzngs.musicbrainz as ngs
-
-    seen: dict = {}
-    monkeypatch.setattr(
-        ngs,
-        "_do_mb_query",
-        lambda _entity, _id, _includes, params: seen.update(params) or {},
-    )
-    ngs.search_releases(*args, limit=5, **fields)
+    """The queries musicbrainzngs 0.7.1 built for the same calls, captured before
+    it was removed (2026-12-19)."""
     net = _Net(monkeypatch, [{"releases": [], "count": 0}])
     mb_client.search_releases(*args, limit=5, **fields)  # type: ignore[parameter-already-assigned]
-    assert net.query()["query"] == [seen["query"]]
+    assert net.query()["query"] == [query]

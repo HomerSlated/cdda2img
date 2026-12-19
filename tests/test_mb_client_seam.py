@@ -1,6 +1,7 @@
-"""Every MusicBrainz request goes through ``mb_client`` (kgr, 2026-12-19): the
-seam the musicbrainzngs replacement swaps underneath. Read from the source's
-AST, since an import test cannot see a module that is never imported."""
+"""Every MusicBrainz request goes through ``mb_client`` (kgr, 2026-12-19), and
+since musicbrainzngs was removed the same day no module imports it at all. Read
+from the source's AST, since an import test cannot see a module that is never
+imported."""
 
 from __future__ import annotations
 
@@ -23,15 +24,16 @@ def _imports_musicbrainzngs(path: Path) -> bool:
     return False
 
 
-def test_only_the_client_imports_musicbrainzngs() -> None:
+def test_no_module_imports_musicbrainzngs() -> None:
     offenders = [
-        p.name
-        for p in sorted(_SRC.glob("*.py"))
-        if p.name != "mb_client.py" and _imports_musicbrainzngs(p)
+        p.name for p in sorted(_SRC.glob("*.py")) if _imports_musicbrainzngs(p)
     ]
     assert offenders == []
 
 
-def test_the_check_can_fail() -> None:
-    # The control: the client itself does import it (for now).
-    assert _imports_musicbrainzngs(_SRC / "mb_client.py")
+def test_the_check_can_fail(tmp_path) -> None:
+    # The control: both import forms are seen.
+    for line in ("import musicbrainzngs\n", "from musicbrainzngs import musicbrainz\n"):
+        f = tmp_path / "m.py"
+        f.write_text(line)
+        assert _imports_musicbrainzngs(f)

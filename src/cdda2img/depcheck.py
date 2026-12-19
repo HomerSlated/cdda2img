@@ -95,7 +95,6 @@ RUNTIME_PYTHON: tuple[PyDep, ...] = (
     PyDep("blake3", "blake3", "RBI block digests"),
     PyDep("discogs-client", "discogs_client", "Discogs label/catalogue lookup"),
     PyDep("mutagen", "mutagen", "reading tags from source audio files"),
-    PyDep("musicbrainzngs", "musicbrainzngs", "MusicBrainz disc-ID lookup"),
     PyDep("numpy", "numpy", "PCM and checksum arithmetic"),
     PyDep("pyacoustid", "acoustid", "AcoustID fingerprint lookup"),
     PyDep("pyebur128", "pyebur128", "EBU R128 loudness analysis"),

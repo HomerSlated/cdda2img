@@ -183,13 +183,13 @@ def _clean_root():
     root = logging.getLogger()
     saved, level = root.handlers[:], root.level
     # _install_log_handler also installs the MusicBrainz retry notice.
-    mb = logging.getLogger("musicbrainzngs")
-    mb_saved, mb_level = mb.handlers[:], mb.level
+    from cdda2img import mb_client
+
+    notice = mb_client.on_retry
     yield root
     root.handlers[:] = saved
     root.setLevel(level)
-    mb.handlers[:] = mb_saved
-    mb.setLevel(mb_level)
+    mb_client.on_retry = notice
 
 
 def test_a_running_tui_gets_the_record(monkeypatch) -> None:

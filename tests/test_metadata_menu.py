@@ -884,6 +884,60 @@ def test_acoustid_chain_drops_malformed_isrc():
     assert results[0].tracks[0].isrc is None
 
 
+#: musicbrainzngs 0.7.1's include tables for these two endpoints, frozen when the
+#: library was removed (2026-12-19). Its tables were not the server's (they
+#: disagreed both ways), but on these two they are what the guards were written
+#: against; the server now judges, and a refused include is its 400.
+_RECORDING_INCLUDES = frozenset({
+    "aliases",
+    "annotation",
+    "area-rels",
+    "artist-credits",
+    "artist-rels",
+    "artists",
+    "discids",
+    "event-rels",
+    "instrument-rels",
+    "isrcs",
+    "label-rels",
+    "media",
+    "place-rels",
+    "ratings",
+    "recording-rels",
+    "release-group-rels",
+    "release-rels",
+    "releases",
+    "series-rels",
+    "tags",
+    "url-rels",
+    "user-ratings",
+    "user-tags",
+    "work-level-rels",
+    "work-rels",
+})
+_RELEASE_BROWSE_INCLUDES = frozenset({
+    "area-rels",
+    "artist-credits",
+    "artist-rels",
+    "discids",
+    "event-rels",
+    "instrument-rels",
+    "isrcs",
+    "label-rels",
+    "labels",
+    "media",
+    "place-rels",
+    "recording-rels",
+    "recordings",
+    "release-group-rels",
+    "release-groups",
+    "release-rels",
+    "series-rels",
+    "url-rels",
+    "work-rels",
+})
+
+
 def test_acoustid_chain_uses_only_valid_recording_includes():
     """Regression guard: every include passed to get_recording_by_id must be
     valid for the recording endpoint. "release-groups" is NOT — passing it
@@ -899,11 +953,9 @@ def test_acoustid_chain_uses_only_valid_recording_includes():
     propose a field, and resolver_adapter requires it to propose none."""
     from pathlib import Path
 
-    import musicbrainzngs  # type: ignore[import-untyped]
-
     from cdda2img import acoustid_lookup
 
-    valid = set(musicbrainzngs.VALID_INCLUDES["recording"])
+    valid = _RECORDING_INCLUDES
     match_data = [(0.9, "rec-uuid-1", "Title", "Artist")]
     mb_resp = _mb_recording_response(
         "rec-uuid-1", "Title", "Artist", "rel-1", "Album", "1989"
@@ -934,11 +986,9 @@ def test_acoustid_chain_uses_only_valid_browse_includes():
     reintroduced silently."""
     from pathlib import Path
 
-    import musicbrainzngs  # type: ignore[import-untyped]
-
     from cdda2img import acoustid_lookup
 
-    valid = set(musicbrainzngs.VALID_BROWSE_INCLUDES["release"])
+    valid = _RELEASE_BROWSE_INCLUDES
     match_data = [(0.9, "rec-uuid-1", "Title", "Artist")]
     mb_resp = _mb_recording_response(
         "rec-uuid-1", "Title", "Artist", "rel-1", "Album", "1989"
@@ -1008,9 +1058,7 @@ def test_acoustid_fingerprint_falls_back_on_mb_failure():
     """When the MB follow-up fails, a basic DiscMeta from AcoustID data is returned."""
     from pathlib import Path
 
-    import musicbrainzngs
-
-    from cdda2img import acoustid_lookup
+    from cdda2img import acoustid_lookup, mb_client
 
     match_data = [(0.8, "rec-uuid-2", "Some Track", "Some Artist")]
 
@@ -1019,7 +1067,7 @@ def test_acoustid_fingerprint_falls_back_on_mb_failure():
         patch("acoustid.match", return_value=iter(match_data)),
         patch(
             "cdda2img.mb_client.get_recording_by_id",
-            side_effect=musicbrainzngs.NetworkError("timeout"),
+            side_effect=mb_client.NetworkError("timeout"),
         ),
     ):
         results = acoustid_lookup.fingerprint_and_lookup(Path("/fake/track.wav"))
@@ -1166,9 +1214,7 @@ def test_browse_releases_failure_degrades_to_recording_level():
     already succeeded, so the caller falls back to a recording-level DiscMeta."""
     from pathlib import Path
 
-    import musicbrainzngs
-
-    from cdda2img import acoustid_lookup
+    from cdda2img import acoustid_lookup, mb_client
 
     match_data = [(0.9, "rec-uuid-1", "Title", "Artist")]
     mb_resp = _mb_recording_response(
@@ -1181,7 +1227,7 @@ def test_browse_releases_failure_degrades_to_recording_level():
         patch("cdda2img.mb_client.get_recording_by_id", return_value=mb_resp),
         patch(
             "cdda2img.mb_client.browse_releases",
-            side_effect=musicbrainzngs.NetworkError("timeout"),
+            side_effect=mb_client.NetworkError("timeout"),
         ),
     ):
         results = acoustid_lookup.fingerprint_and_lookup(Path("/fake/track.wav"))

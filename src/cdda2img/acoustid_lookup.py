@@ -460,8 +460,9 @@ def releases_for_recording(recording_id: str) -> list[dict]:
     release group embedded). Public wrapper for ``create``'s candidate gathering.
 
     Sets MusicBrainz's user agent first: on an untagged ``create`` this is the
-    first MusicBrainz request of the run, and without it musicbrainzngs refuses
-    the call, which the browse swallows as "no releases" (2026-11-27)."""
+    first MusicBrainz request of the run, and MusicBrainz requires a user agent
+    that names us (musicbrainzngs refused the call without one, which the browse
+    swallowed as "no releases", 2026-11-27)."""
     from cdda2img.mb_lookup import _setup_useragent
 
     _setup_useragent()

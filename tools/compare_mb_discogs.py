@@ -23,9 +23,8 @@ from __future__ import annotations
 import re
 import sys
 
-import musicbrainzngs as mb
-
 from cdda2img import discogs_lookup
+from cdda2img import mb_client as mb
 from cdda2img.mb_lookup import _setup_useragent
 
 # Built-in sample: the 5 finalist 1987 Joshua Tree releases from the interrogation.
