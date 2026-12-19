@@ -36,6 +36,11 @@ def _group_year_is_the_first_release_date(monkeypatch):
         return o._parse_year((rg or {}).get("first-release-date") or "")
 
     monkeypatch.setattr(o, "earliest_cd_year", year)
+    # The Discogs-master source has its own tests (test_original_release_sources);
+    # here it answers nothing, so no test asks the services.
+    monkeypatch.setattr(
+        o, "_original_from_discogs_master", lambda _d: (False, None, None)
+    )
 
 
 def _disc(

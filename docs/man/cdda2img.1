@@ -328,7 +328,11 @@ fit. Under
 a single matching pair is taken; otherwise only the album (the MusicBrainz
 release group and the Discogs master) is recorded. If neither service gives the
 disc's own release year you are asked for it, and a rip without that year, or
-without the album's original release, writes nothing.
+without the album's original release, writes nothing. Only CD releases are
+considered, for any purpose (a disc made from a digital release also considers
+Digital Media releases): the original release is the album's earliest CD, never
+its vinyl or cassette, and a CD dated before 1982 is ranked below the rest and its
+year is checked against the other service's, or asked for.
 .PP
 .BI "cdda2img rip " "[options]"
 .TP

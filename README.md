@@ -96,7 +96,8 @@ This is an active prototype. A Rust reimplementation is planned once the design 
   - *Low dynamic range* — boolean derived from the measured EBU R128 album LRA against
     a configurable threshold (default 5.0 LU); no guesswork about loudness-war eras
   - *Original release* — MusicBrainz release-group lookup identifies the earliest known
-    release of the same logical album; reports `(found, title, year)` so a remaster of a
+    **CD** release of the same logical album (never vinyl or cassette: only a CD can be
+    archived; a CD dated before 1982 is not believed); reports `(found, title, year)` so a remaster of a
     1985 album shows what its first edition was, while a 1983 original shows nothing
 - **ReplayGain 2.0** — EBU R128 loudness analysis via pyebur128; stored as a binary block
   inside the RBI container; embedded as Vorbis comment tags in extracted FLACs; computed

@@ -144,6 +144,8 @@ def services(monkeypatch):
     monkeypatch.setattr(
         "cdda2img.discogs_lookup.release_details", lambda rid: knobs.details.get(rid)
     )
+    # The Discogs master settle and R11 fetch a release; tests stay offline.
+    monkeypatch.setattr("cdda2img.discogs_lookup.fetch_release", lambda _rid: None)
 
     def pressing_menu(disc, candidates, *, tui, provenance):
         knobs.pressing_menu.append([c.mb_release_id for c in candidates])

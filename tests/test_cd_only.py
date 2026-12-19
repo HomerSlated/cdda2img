@@ -47,6 +47,16 @@ _FAME_GROUP = [
         (("CD", "Album", "Reissue"), True, True),
         (('12" Vinyl', "CD"), True, True),  # one CD medium is enough
         ((), True, True),  # no format stated: absent data, kept
+        (("DualDisc",), True, True),
+        (("DualDisc (CD side)",), True, True),
+        (("DualDisc (DVD side)",), False, False),
+        (("VinylDisc (Vinyl side)",), False, False),
+        (("DVDplus (CD layer)",), True, True),
+        (("Hybrid SACD (SACD layer)",), False, False),
+        (("Hybrid SACD (CD layer)",), True, True),
+        (("SHM-SACD",), False, False),
+        (("SHM-CD",), True, True),
+        (("Blu-spec CD2",), True, True),
     ],
 )
 def test_accepts(formats, cd, digital) -> None:
@@ -236,3 +246,35 @@ def test_a_plausible_year_is_left_alone(monkeypatch) -> None:
     disc, prov = _dated("1983")
     cli._plausible_release_date(disc, prov, [], None)
     assert (disc.release_date, prov) == ("1983", {})
+
+
+# ---- the menu's original-release picker ------------------------------------------
+
+
+def test_the_picker_lists_cd_releases_a_pre_cd_date_last() -> None:
+    from cdda2img.mb_lookup import lookup_release_group
+
+    rows = [
+        _release("2ef7c278", "CD", "1980"),
+        _release("9cb04f84", '12" Vinyl', "1980-04-04"),
+        _release("4bed0405", "CD", "1990"),
+        _release("c38c1dbf", "CD", "1983"),
+    ]
+    with patch(
+        "musicbrainzngs.browse_releases",
+        return_value={"release-list": rows, "release-count": 4},
+    ) as browse:
+        got = [m.mb_release_id for m in lookup_release_group("06b6db80")]
+    assert got == ["c38c1dbf", "4bed0405", "2ef7c278"]
+    assert "media" in browse.call_args.kwargs["includes"]
+
+
+def test_picking_a_pre_cd_dated_release_asks_for_its_year(monkeypatch) -> None:
+    from cdda2img import metadata_menu as mm
+
+    answers = iter(["1980", "1983"])  # the first is refused
+    monkeypatch.setattr(mm, "_prompt", lambda _p: next(answers))
+    disc = _disc()
+    picked = DiscMeta(mb_release_id="2ef7c278", album="Fame", release_date="1980")
+    mm._apply_selected_release(disc, picked)
+    assert (disc.original_release_found, disc.original_release_year) == (True, 1983)

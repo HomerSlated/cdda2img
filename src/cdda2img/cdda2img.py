@@ -6163,7 +6163,8 @@ def _adopt_various_artists(
     credits one artist is recorded under "Various Artists", when everything else
     matches (a strong field agrees and nothing contradicts; kgr, 2026-12-19:
     *Fame*, credited by MusicBrainz to its composer, "which is incorrect on a
-    multi-artist release"). Each track keeps its own performer. PROV
+    multi-artist release"). Only MusicBrainz's own credit is replaced, never an
+    artist the user typed in the menu. Each track keeps its own performer. PROV
     ``album_artist_various=<discogs release>``."""
     from cdda2img import discogs_lookup
     from cdda2img import release_match as rm
@@ -6179,8 +6180,8 @@ def _adopt_various_artists(
         and meta.mb_release_id == disc.mb_release_id
     ):
         pressing = meta
-    if pressing is None:
-        return
+    if pressing is None or disc.artist != pressing.artist:
+        return  # an artist the user typed in the menu is theirs to keep
     details = discogs_lookup.release_details(disc.discogs_release_id)
     if details is None or not any(rm.is_various(a) for a in details.artists):
         return

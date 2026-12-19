@@ -73,9 +73,11 @@ def test_various_is_no_artist_contradiction() -> None:
     assert "artist" in c.contradicted
 
 
-def _settled(monkeypatch, details) -> tuple[RBIDisc, dict[str, str]]:
+def _settled(
+    monkeypatch, details, artist: str = "Michael Gore"
+) -> tuple[RBIDisc, dict[str, str]]:
     monkeypatch.setattr("cdda2img.discogs_lookup.release_details", lambda _rid: details)
-    disc = RBIDisc(album="Fame", artist="Michael Gore", tracks=[])
+    disc = RBIDisc(album="Fame", artist=artist, tracks=[])
     disc.mb_release_id, disc.discogs_release_id = "c38c1dbf", 6564157
     prov: dict[str, str] = {}
     cli._adopt_various_artists(disc, prov, [_mb()], None)
@@ -97,3 +99,9 @@ def test_a_pair_that_does_not_match_keeps_its_artist(monkeypatch) -> None:
 def test_a_named_discogs_artist_changes_nothing(monkeypatch) -> None:
     disc, prov = _settled(monkeypatch, _discogs(("Michael Gore",)))
     assert (disc.artist, prov) == ("Michael Gore", {})
+
+
+def test_an_artist_the_user_typed_is_kept(monkeypatch) -> None:
+    # The user is the final arbiter: only MusicBrainz's untouched credit goes.
+    disc, prov = _settled(monkeypatch, _discogs(), artist="Irene Cara et al.")
+    assert (disc.artist, prov) == ("Irene Cara et al.", {})

@@ -35,12 +35,26 @@ _DIGITAL = frozenset({"Digital Media", "File"})
 _digital: ContextVar[bool] = ContextVar("release_format_digital", default=False)
 
 
+#: Formats with a CD side or layer whose names do not say "CD" (MusicBrainz).
+_HAS_CD_SIDE = ("DualDisc", "DVDplus", "VinylDisc")
+
+
 def is_cd(fmt: str) -> bool:
-    """A CD audio medium. A hybrid SACD has a CD layer; an SACD alone has none.
-    An empty format is absent data and passes."""
+    """A CD audio medium. A hybrid SACD has a CD layer; an SACD alone (or a
+    hybrid's SACD layer, or an SHM-SACD) has none. A DualDisc, DVDplus or
+    VinylDisc has a CD side; its DVD or vinyl side, as MusicBrainz names it, is
+    not one. An empty format is absent data and passes."""
     if not fmt:
         return True
-    if fmt in _NOT_CD_AUDIO or fmt.startswith("SACD"):
+    if fmt in _NOT_CD_AUDIO or "SACD layer" in fmt:
+        return False
+    if "CD side" in fmt or "CD layer" in fmt:
+        return True
+    if "side" in fmt and fmt.startswith(_HAS_CD_SIDE):
+        return False  # "DualDisc (DVD side)", "VinylDisc (Vinyl side)"
+    if fmt.startswith(_HAS_CD_SIDE):
+        return True
+    if "SACD" in fmt and not fmt.startswith("Hybrid SACD"):
         return False
     return "CD" in fmt
 

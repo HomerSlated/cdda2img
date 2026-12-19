@@ -640,11 +640,31 @@ def _set_original_manually(disc: RBIDisc) -> RBIDisc:
     return disc
 
 
+def _prompt_cd_year() -> int | None:
+    """A 4-digit year a CD can have (1982 on); blank = none."""
+    from cdda2img import release_format
+
+    while True:
+        raw = _prompt("  Year of this CD release (4 digits, blank = none) > ").strip()
+        if not raw:
+            return None
+        if len(raw) == 4 and raw.isdigit() and release_format.plausible_year(int(raw)):
+            return int(raw)
+        print(f"  Enter a 4-digit year from {release_format.CD_ERA_MIN_YEAR} on.")
+
+
 def _apply_selected_release(disc: RBIDisc, selected: DiscMeta) -> str | None:
     """Apply *selected* as the disc's original release; return its mb_rg_id or None."""
+    from cdda2img import release_format
+
     raw_date = selected.release_date or ""
     year_str = raw_date[:4] if len(raw_date) >= 4 else ""
     year = int(year_str) if year_str.isdigit() else None
+    if year is not None and not release_format.plausible_year(year):
+        # A CD dated before the CD existed (kgr, 2026-12-19): not believed.
+        print(f"  MusicBrainz dates this CD {year}, before CDs existed.")
+        year = _prompt_cd_year()
+        year_str = str(year) if year is not None else ""
     disc.original_release_found = True
     disc.original_release_title = selected.album or disc.album
     disc.original_release_year = year

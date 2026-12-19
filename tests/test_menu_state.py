@@ -721,7 +721,7 @@ def test_original_release_apply_sets_fields_threads_rg_and_pops_to_hub() -> None
     ctl = MenuController(_disc())
     ctl.stack.append(OriginalReleaseScreen())
     selected = DiscMeta(
-        album="Original Title", release_date="1981-06-01", mb_release_group_id="rg-o"
+        album="Original Title", release_date="1985-06-01", mb_release_group_id="rg-o"
     )
     ctl.stack.append(
         ResultsScreen([selected], "Original Release - Earliest First", "original")
@@ -730,7 +730,7 @@ def test_original_release_apply_sets_fields_threads_rg_and_pops_to_hub() -> None
         _step_with(ctl, "1")
     assert ctl.disc.original_release_found is True
     assert ctl.disc.original_release_title == "Original Title"
-    assert ctl.disc.original_release_year == 1981
+    assert ctl.disc.original_release_year == 1985
     assert ctl.mb_rg_id == "rg-o"
     assert ctl.banner == "Applied."
     assert ctl.state is MenuState.ORIGINAL_RELEASE  # popped back to the hub

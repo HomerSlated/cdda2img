@@ -219,6 +219,9 @@ def replay(
                     print(f"   disc.discogs_release_id = {disc.discogs_release_id}")
                     print(f"   disc.discogs_master_id = {disc.discogs_master_id}")
                     print(f"   disc.release_date = {disc.release_date}")
+                    print(f"   disc.artist = {disc.artist}")
+                    performers = sorted({t.performer or "" for t in disc.tracks})
+                    print(f"   track performers = {'; '.join(performers)}")
                     print(
                         f"   original = {disc.original_release_title}"
                         f" ({disc.original_release_year})"
@@ -245,13 +248,18 @@ def main() -> int:
     ap.add_argument("--scratch", type=Path, default=Path("/var/tmp"))  # noqa: S108
     args = ap.parse_args()
     rc = 0
+    from cdda2img import release_format
+
     for rbi in args.rbi:
-        rc |= replay(
-            rbi,
-            digital_media=args.digital_media,
-            scratch=args.scratch,
-            keep_isrcs=args.keep_isrcs,
-        )
+        # As _dispatch does for a rip: a digital disc's own release is Digital
+        # Media, which the lookups otherwise drop (kgr, 2026-12-19).
+        with release_format.digital_scope(args.digital_media):
+            rc |= replay(
+                rbi,
+                digital_media=args.digital_media,
+                scratch=args.scratch,
+                keep_isrcs=args.keep_isrcs,
+            )
     return rc
 
 

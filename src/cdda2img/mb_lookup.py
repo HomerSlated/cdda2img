@@ -578,10 +578,10 @@ def lookup_disc_id(disc: RBIDisc) -> list[DiscMeta]:
     except musicbrainzngs.NetworkError as exc:
         raise MBLookupError(_mb_error_reason(exc), exc) from exc
     releases = (result.get("disc") or {}).get("release-list") or []
-    # CD releases only (kgr, 2026-12-19; release_format).
-    return release_format.keep(
-        _parse_release(r, _disc_id=disc_id_str) for r in releases
-    )
+    # Not filtered by format (release_format): MusicBrainz attaches a disc ID
+    # only to a medium read from a physical disc, so a filter here could only
+    # lose a real match to a format name it does not recognise.
+    return [_parse_release(r, _disc_id=disc_id_str) for r in releases]
 
 
 def _fetch_release_raw(release_id: str) -> dict | None:
@@ -1154,33 +1154,39 @@ def duration_match_lookup(disc: RBIDisc, *, verbose: bool = False) -> DiscMeta |
 
 
 def lookup_release_group(rg_id: str) -> list[DiscMeta]:
-    """Fetch all releases in a MusicBrainz release group, sorted by date (oldest first).
-
-    Used by the 'Find Original Release' menu to browse all pressings in a release group.
-    Returns [] on network error.
-    """
+    """Every CD release of a MusicBrainz release group (release_format), oldest
+    first, a CD dated before the CD last (kgr, 2026-12-19). For the 'Find
+    Original Release' menu. A paged browse with ``inc=media``: the group's
+    embedded release list states no formats and is capped at 25. ``[]`` on
+    network error."""
     _setup_useragent()
-    log.debug("MusicBrainz release group lookup: %s", rg_id)
-    try:
-        result = query_log.call(
-            "MusicBrainz",
-            musicbrainzngs.get_release_group_by_id,
-            rg_id,
-            includes=["releases", "artists"],
-        )
-    except (musicbrainzngs.ResponseError, musicbrainzngs.NetworkError) as exc:
-        log.debug("MusicBrainz release group lookup failed: %s", exc)
-        return []
-    rg = result.get("release-group") or {}
-    first_date = rg.get("first-release-date") or ""
-    artist_credit = rg.get("artist-credit") or []
-    releases = rg.get("release-list") or []
-    # Inject release group data into each stub release so _parse_release can classify remaster
-    for r in releases:
-        r.setdefault("release-group", {"id": rg_id, "first-release-date": first_date})
-        r.setdefault("artist-credit", artist_credit)
-    parsed = [_parse_release(r) for r in releases]
-    return sorted(parsed, key=lambda m: m.release_date or "9999")
+    log.debug("MusicBrainz release group browse: %s", rg_id)
+    raw: list[dict] = []
+    for _page in range(_GROUP_MAX_PAGES):
+        try:
+            result = query_log.call(
+                "MusicBrainz",
+                musicbrainzngs.browse_releases,
+                release_group=rg_id,
+                includes=["media", "artist-credits", "release-groups"],
+                limit=100,
+                offset=len(raw),
+            )
+        except (musicbrainzngs.ResponseError, musicbrainzngs.NetworkError) as exc:
+            log.debug("MusicBrainz release group browse failed: %s", exc)
+            return []
+        batch = result.get("release-list") or []
+        raw.extend(batch)
+        if not batch or len(raw) >= int(result.get("release-count") or 0):
+            break
+    parsed = release_format.keep(_parse_release(r) for r in raw)
+
+    def order(m: DiscMeta) -> tuple[bool, str]:
+        year = year_of(m.release_date)
+        late = year is not None and not release_format.plausible_year(year)
+        return (late, m.release_date or "9999")
+
+    return sorted(parsed, key=order)
 
 
 # Paging for the recording->releases browse used by lookup_isrc. 100 is MB's own

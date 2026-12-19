@@ -671,10 +671,18 @@ def master_earliest_year(master_id: int, *, fmt: str = "CD") -> int | None:
     (Discogs' own year facet), ``None`` when no version states one (kgr,
     2026-12-19: the master's own year is its first release in ANY format, *Fame*'s
     1980 vinyl). A year before the CD is a sloppy submission and is skipped."""
-    versions = master_versions(master_id, fmt=fmt)
-    if versions is None:
+    client = _get_client()
+    if not client:
         return None
-    years = [int(y) for y, _n in versions.years if str(y).isdigit()]
+    try:
+        # One request: the year facet rides on the first page, as the country
+        # facet does (master_countries). Paging every version for it could pass
+        # Discogs' 60-a-minute limit on a large master.
+        data = client._get(_versions_url(master_id, fmt, None, 1, 1))
+    except Exception as exc:
+        log.debug("Discogs master %d years failed: %s", master_id, exc)
+        return None
+    years = [int(y) for y, _n in _facet(data, "released") if y.isdigit()]
     plausible = [y for y in years if release_format.plausible_year(y)]
     return min(plausible) if plausible else None
 

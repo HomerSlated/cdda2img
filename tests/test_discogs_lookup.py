@@ -353,36 +353,37 @@ def test_discogs_dates_drop_their_placeholders(released, expected) -> None:
     assert discogs_lookup._discogs_date(released) == expected
 
 
-def test_master_original_reads_title_and_the_earliest_cd_year(monkeypatch) -> None:
+def test_master_original_reads_title_and_the_earliest_cd_year() -> None:
     """kgr, 2026-12-19: the master's own year counts every format (*Fame*'s
     master 112667 says 1980, its main release the US vinyl). The year is the
-    earliest plausible year among its CD versions; a CD dated before 1982 is
-    skipped."""
-    from cdda2img.discogs_lookup import MasterVersions
+    earliest plausible year in its CD versions' year facet, one request; a CD
+    dated before 1982 is skipped."""
+
+    def facet(*years: str) -> dict:
+        return {
+            "filter_facets": [
+                {"id": "released", "values": [{"title": y, "count": 1} for y in years]}
+            ]
+        }
 
     client = _FakeClient([
         {"title": "Fame (The Original Soundtrack)", "year": 1980},
+        facet("1980", "1990", "1983"),
         {"title": "X", "year": 1980},
+        facet("1981"),
     ])
-    facets = {
-        112667: (("1980", 1), ("1983", 2), ("1990", 1)),
-        1: (("1981", 1),),
-    }
-    asked: list[tuple[int, str]] = []
-
-    def versions(master_id, *, fmt="CD", countries=()):
-        asked.append((master_id, fmt))
-        return MasterVersions((), 4, facets[master_id], False)
-
-    monkeypatch.setattr(discogs_lookup, "master_versions", versions)
     with _with(client):
         assert discogs_lookup.master_original(112667) == (
             "Fame (The Original Soundtrack)",
             1983,
         )
         assert discogs_lookup.master_original(1) is None  # no plausible CD year
-    assert client.urls[0] == "https://api.discogs.com/masters/112667"
-    assert asked == [(112667, "CD"), (1, "CD")]
+    assert client.urls == [
+        "https://api.discogs.com/masters/112667",
+        "https://api.discogs.com/masters/112667/versions?format=CD&per_page=1&page=1",
+        "https://api.discogs.com/masters/1",
+        "https://api.discogs.com/masters/1/versions?format=CD&per_page=1&page=1",
+    ]
 
 
 def test_track_count_and_media_from_a_release() -> None:
