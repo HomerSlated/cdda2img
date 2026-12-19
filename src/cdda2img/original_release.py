@@ -499,7 +499,8 @@ def _original_from_discogs_master(
     disc: RBIDisc,
 ) -> tuple[bool, str | None, int | None]:
     """The original release from the Discogs master: the disc's own master when
-    known, else the one MusicBrainz links the release group to."""
+    known, else the one MusicBrainz links the release group to, else the master
+    of the Discogs release MusicBrainz links the disc's release to."""
     from cdda2img import discogs_lookup
 
     if not discogs_lookup.is_available():
@@ -509,6 +510,9 @@ def _original_from_discogs_master(
         from cdda2img.mb_lookup import discogs_master_of_release_group
 
         master = discogs_master_of_release_group(disc.mb_release_group_id)
+    if master is None and disc.mb_release_id:
+        via = discogs_lookup.master_via_releases([disc.mb_release_id])
+        master = via[0] if via else None
     if master is None:
         return (False, None, None)
     found = discogs_lookup.master_original(master)

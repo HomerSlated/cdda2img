@@ -239,6 +239,64 @@ def test_look_up_takes_the_plurality_group_and_its_titles(monkeypatch) -> None:
     assert out.cddb_id is not None
 
 
+def _no_group_master(monkeypatch, matches: list[DiscMeta]) -> None:
+    from cdda2img import cddb, discogs_lookup, mb_lookup
+
+    monkeypatch.setattr(mb_lookup, "lookup_disc_id", lambda _d: matches)
+    monkeypatch.setattr(
+        mb_lookup,
+        "release_group_summary",
+        lambda rg: mb_lookup.ReleaseGroupSummary("Fame", "Michael Gore", None),
+    )
+    monkeypatch.setattr(cddb, "query_cddb", lambda *a, **k: [])
+    monkeypatch.setattr(discogs_lookup, "is_available", lambda: True)
+
+
+def _look_up() -> Online:
+    tracks = [Track(1, 0, 1000)]
+    return ident.look_up(ident.disc_for_lookups(tracks), tracks, 1000, None)
+
+
+def test_a_group_without_a_master_is_reached_through_a_release(monkeypatch) -> None:
+    """kgr, 2026-12-19: *Fame*'s release group links no Discogs master, and
+    identify said so; its release c38c1dbf links Discogs release 6564157, whose
+    master is 112667. The first release without a link is passed over."""
+    from cdda2img import discogs_lookup, mb_lookup
+
+    matches = [_meta("rg-f", ["Fame"]), _meta("rg-f", ["Fame"])]
+    matches[0].mb_release_id, matches[1].mb_release_id = "2ef7c278", "c38c1dbf"
+    _no_group_master(monkeypatch, matches)
+    links = {"2ef7c278": None, "c38c1dbf": 6564157}
+    monkeypatch.setattr(
+        mb_lookup, "discogs_link_and_barcode", lambda mbid: (links[mbid], None)
+    )
+    monkeypatch.setattr(
+        discogs_lookup,
+        "fetch_release",
+        lambda rid: DiscMeta(discogs_master_id=112667) if rid == 6564157 else None,
+    )
+    monkeypatch.setattr(discogs_lookup, "search_masters", lambda *a: [])
+    out = _look_up()
+    assert (out.discogs_master, out.discogs_master_via) == (112667, "release:c38c1dbf")
+    text = "\n".join(ident._discogs_cddb_lines(out))
+    assert "112667  (master; via MusicBrainz release c38c1dbf)" in text
+
+
+def test_a_master_search_counts_only_when_it_names_one(monkeypatch) -> None:
+    from cdda2img import discogs_lookup
+
+    _no_group_master(monkeypatch, [_meta("rg-f", ["Fame"])])
+    monkeypatch.setattr(discogs_lookup, "master_via_releases", lambda ids: None)
+    one = [discogs_lookup.MasterHit(112667, "Fame", "1980")]
+    monkeypatch.setattr(discogs_lookup, "search_masters", lambda *a: one)
+    assert _look_up().discogs_master_via == "search"
+    two = [*one, discogs_lookup.MasterHit(1, "Fame (2009)", "2009")]
+    monkeypatch.setattr(discogs_lookup, "search_masters", lambda *a: two)
+    out = _look_up()
+    assert (out.discogs_master, out.discogs_master_via) == (None, None)
+    assert "no Discogs master found" in "\n".join(ident._discogs_cddb_lines(out))
+
+
 def test_musicbrainz_down_is_reported_not_treated_as_unknown(monkeypatch) -> None:
     from cdda2img import cddb, mb_lookup
 
@@ -312,7 +370,7 @@ def test_render_lists_every_group_when_none_is_the_plurality() -> None:
     assert "no single release group; 2 match" in text
     assert "release-group/rg-a" in text
     assert "release-group/rg-b" in text
-    assert "Discogs ID:       no master linked" in text
+    assert "Discogs ID:       no Discogs master found" in text
 
 
 # ---------------------------------------------------------------------------

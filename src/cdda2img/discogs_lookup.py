@@ -688,6 +688,27 @@ def master_original(master_id: int) -> tuple[str, int] | None:
     return (title, year) if year > 0 and title else None
 
 
+def master_via_releases(
+    mb_release_ids: list[str], *, limit: int = 3
+) -> tuple[int, str] | None:
+    """The Discogs master reached through a MusicBrainz release's own Discogs
+    link, for a release GROUP MusicBrainz links to no master (kgr, 2026-12-19:
+    *Fame*'s group links none, while its release c38c1dbf links Discogs release
+    6564157, whose master is 112667). ``(master_id, mb_release_id)`` of the first
+    of *mb_release_ids* (at most *limit*) that leads to one; ``None`` otherwise.
+    Two requests per release tried: one to each service."""
+    from cdda2img.mb_lookup import discogs_link_and_barcode
+
+    for mbid in mb_release_ids[:limit]:
+        linked, _barcode = discogs_link_and_barcode(mbid)
+        if linked is None:
+            continue
+        record = fetch_release(linked)
+        if record is not None and record.discogs_master_id:
+            return (record.discogs_master_id, mbid)
+    return None
+
+
 @dataclass(frozen=True)
 class MasterHit:
     """A Discogs master from a search (§12.2: no master linked)."""

@@ -354,6 +354,10 @@ class Online:
     album: str | None = None
     artist: str | None = None
     discogs_master: int | None = None
+    #: How the master was found: ``group`` (the release group's own link),
+    #: ``release:<mbid>`` (that release's Discogs release), ``search`` (the one
+    #: Discogs master named so); ``None`` when none was.
+    discogs_master_via: str | None = None
     mb_titles: dict[int, str] = field(default_factory=dict)
     cddb_id: str | None = None
     cddb_entries: list[str] = field(default_factory=list)  # "<category> <id>"
@@ -394,9 +398,9 @@ def look_up(
         if summary is not None:
             out.album, out.artist = summary.title, summary.artist
             out.discogs_master = summary.discogs_master_id
-        out.mb_titles = titles_by_vote([
-            m for m in matches if m.mb_release_group_id == out.release_group
-        ])
+        group = [m for m in matches if m.mb_release_group_id == out.release_group]
+        out.mb_titles = titles_by_vote(group)
+        _find_discogs_master(out, [m.mb_release_id for m in group if m.mb_release_id])
 
     lsns = [t.start for t in tracks]
     out.cddb_id = cddb.compute_cddb_disc_id(lsns, leadout - 1)
@@ -409,6 +413,33 @@ def look_up(
         }
         out.cddb_album, out.cddb_artist = consensus.album, consensus.artist
     return out
+
+
+def _find_discogs_master(out: Online, release_ids: list[str]) -> None:
+    """The Discogs master as the rip finds it (kgr, 2026-12-19: *Fame*'s release
+    group links none): the group's own link, else a matched release's Discogs
+    release's master, else a Discogs master search naming exactly one."""
+    from cdda2img import discogs_lookup
+
+    if out.discogs_master:
+        out.discogs_master_via = "group"
+        return
+    if not discogs_lookup.is_available():
+        return
+    via = discogs_lookup.master_via_releases(release_ids)
+    if via is not None:
+        out.discogs_master, out.discogs_master_via = via[0], f"release:{via[1]}"
+        return
+    if out.album and out.artist:
+        hits = discogs_lookup.search_masters(out.artist, out.album)
+        if len(hits) == 1:
+            out.discogs_master, out.discogs_master_via = hits[0].master_id, "search"
+
+
+_MASTER_VIA = {
+    "group": "linked from the MusicBrainz release group",
+    "search": "the one Discogs master search result",
+}
 
 
 # ---------------------------------------------------------------------------
@@ -460,14 +491,18 @@ def _musicbrainz_lines(online: Online) -> list[str]:
 def _discogs_cddb_lines(online: Online) -> list[str]:
     if online.discogs_master:
         master = online.discogs_master
+        via = online.discogs_master_via or ""
+        how = _MASTER_VIA.get(via) or (
+            f"via MusicBrainz release {via.removeprefix('release:')}"
+            if via.startswith("release:")
+            else ""
+        )
         lines = [
-            _line("Discogs ID", f"{master}  (master)"),
+            _line("Discogs ID", f"{master}  (master{'; ' + how if how else ''})"),
             _line("Discogs URL", DISCOGS_MASTER_URL.format(master)),
         ]
     else:
-        lines = [
-            _line("Discogs ID", "no master linked from the MusicBrainz release group")
-        ]
+        lines = [_line("Discogs ID", "no Discogs master found")]
     lines.append(_line("CDDB ID", online.cddb_id or "unknown"))
     for entry in online.cddb_entries:
         category, _, gid = entry.partition(" ")

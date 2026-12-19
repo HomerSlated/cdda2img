@@ -101,6 +101,7 @@ def test_nothing_found_anywhere_leaves_it_unset(monkeypatch) -> None:
     monkeypatch.setattr(
         "cdda2img.mb_lookup.discogs_master_of_release_group", lambda _g: None
     )
+    monkeypatch.setattr("cdda2img.discogs_lookup.master_via_releases", lambda _r: None)
     disc, prov = _disc(), {}
     o.populate_original_release(disc, provenance=prov)
     assert not disc.original_release_found
@@ -190,3 +191,30 @@ def test_with_nothing_to_judge_the_group_s_answer_stands() -> None:
     disc = _fallback_disc(10)
     assert o._rg_path_reject_reason(disc, None) is None
     assert o._rg_path_reject_reason(disc, DiscMeta(album="A")) is None  # no tracks
+
+
+def test_a_group_without_a_master_reaches_it_through_the_release(monkeypatch) -> None:
+    """kgr, 2026-12-19 (*Fame*): the group links no Discogs master; the disc's
+    release links a Discogs release, and that release's master answers."""
+    monkeypatch.setattr(o, "_resolve_rg_original", lambda *_a, **_k: None)
+    monkeypatch.setattr(
+        o, "find_original_release_fuzzy", lambda _d: (False, None, None)
+    )
+    monkeypatch.setattr("cdda2img.discogs_lookup.is_available", lambda: True)
+    monkeypatch.setattr(
+        "cdda2img.mb_lookup.discogs_master_of_release_group", lambda _g: None
+    )
+    asked: list[list[str]] = []
+    monkeypatch.setattr(
+        "cdda2img.discogs_lookup.master_via_releases",
+        lambda ids: asked.append(ids) or (112667, ids[0]),
+    )
+    monkeypatch.setattr(
+        "cdda2img.discogs_lookup.master_original",
+        lambda m: ("Fame", 1983) if m == 112667 else None,
+    )
+    disc, prov = _disc(), {}
+    o.populate_original_release(disc, provenance=prov)
+    assert asked == [["584fc120"]]
+    assert prov["original_release_source"] == "discogs_master"
+    assert disc.original_release_year == 1983
