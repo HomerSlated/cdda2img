@@ -14,7 +14,7 @@ import logging
 import os
 from dataclasses import dataclass
 
-from cdda2img import query_log
+from cdda2img import query_log, release_format
 from cdda2img.barcode import normalize_barcode
 from cdda2img.countries import discogs_country_code
 from cdda2img.lookup_result import DiscMeta, TrackMeta
@@ -32,37 +32,18 @@ def is_available() -> bool:
 
 
 def lookup_master_year(release_id: int) -> int | None:
-    """R11: return the year of the Discogs master's main_release for *release_id*.
-
-    Walks ``release.master.main_release.year`` via the discogs_client API.
-    Returns None when:
-      * Discogs is unavailable (no token).
-      * The release has no associated master (e.g. one-off release).
-      * The master has no main_release (rare).
-      * Any API call raises.
-
-    One extra Discogs API call beyond the original release fetch.
-    """
-    client = _get_client()
-    if client is None:
+    """R11: the earliest plausible CD year of the Discogs master *release_id*
+    belongs to (kgr, 2026-12-19; until then the master's main release's year,
+    which on *Fame* is the 1980 US vinyl). ``None`` when Discogs is unavailable,
+    the release has no master, no CD version states a plausible year, or on
+    error."""
+    record = fetch_release(release_id)
+    if record is None or not record.discogs_master_id:
         return None
-    try:
-        release = client.release(release_id)
-        master = release.master
-        if master is None:
-            return None
-        main_release = master.main_release
-        if main_release is None:
-            return None
-        # main_release is a Release object; fetch its year via the same
-        # discogs_client property accessor used elsewhere.
-        year_raw = main_release.fetch("year")
-        if not year_raw:
-            return None
-        return int(year_raw)
-    except Exception as exc:
-        log.debug("Discogs master year lookup failed for %s: %s", release_id, exc)
-        return None
+    year = master_earliest_year(record.discogs_master_id)
+    if year is None and release_format.digital_allowed():
+        year = master_earliest_year(record.discogs_master_id, fmt="File")
+    return year
 
 
 def _get_client():
@@ -202,7 +183,16 @@ def _parse_result(r) -> DiscMeta:
         catalog_number=catalog_number or None,
         primary_type=_discogs_primary_type(data.get("format")),
         source="discogs",
+        formats=_row_formats(data.get("format")),
     )
+
+
+def _row_formats(raw) -> tuple[str, ...]:
+    """A search row's ``format`` list (``["CD", "Album", "Reissue"]``): the
+    descriptors are kept, since ``release_format.accepts`` needs one to be a CD."""
+    if not isinstance(raw, list):
+        return ()
+    return tuple(str(f).strip() for f in raw if f)
 
 
 def _discogs_join_artists(artists: list) -> str:
@@ -336,7 +326,7 @@ def search_releases(
         else:
             results = client.search(query, type="release")
         page1 = results.page(1)
-        return [_parse_result(r) for r in page1[:limit]]
+        return release_format.keep(_parse_result(r) for r in page1[:limit])
     except Exception as exc:
         log.debug("Discogs search failed: %s", exc)
         return []
@@ -667,6 +657,28 @@ def release_details(release_id: int) -> ReleaseDetails | None:
     )
 
 
+def release_year(release_id: int) -> int | None:
+    """The year Discogs states for one release, ``None`` when none or on error:
+    the cross-check for a MusicBrainz CD dated before the CD (kgr, 2026-12-19)."""
+    from cdda2img.rbi_format import year_of
+
+    details = release_details(release_id)
+    return year_of(details.released) if details is not None else None
+
+
+def master_earliest_year(master_id: int, *, fmt: str = "CD") -> int | None:
+    """The earliest plausible year among master *master_id*'s *fmt* versions
+    (Discogs' own year facet), ``None`` when no version states one (kgr,
+    2026-12-19: the master's own year is its first release in ANY format, *Fame*'s
+    1980 vinyl). A year before the CD is a sloppy submission and is skipped."""
+    versions = master_versions(master_id, fmt=fmt)
+    if versions is None:
+        return None
+    years = [int(y) for y, _n in versions.years if str(y).isdigit()]
+    plausible = [y for y in years if release_format.plausible_year(y)]
+    return min(plausible) if plausible else None
+
+
 def master_original(master_id: int) -> tuple[str, int] | None:
     """``(title, year)`` of Discogs master *master_id*: Discogs' own answer to "when
     was this album first released", a fallback source for the original release
@@ -680,12 +692,12 @@ def master_original(master_id: int) -> tuple[str, int] | None:
     except Exception as exc:
         log.debug("Discogs master %d fetch failed: %s", master_id, exc)
         return None
-    try:
-        year = int(data.get("year") or 0)
-    except (TypeError, ValueError):
-        return None
     title = (data.get("title") or "").strip()
-    return (title, year) if year > 0 and title else None
+    # The earliest CD version's year, never the master's own (any format).
+    year = master_earliest_year(master_id)
+    if year is None and release_format.digital_allowed():
+        year = master_earliest_year(master_id, fmt="File")
+    return (title, year) if year is not None and title else None
 
 
 def master_via_releases(
@@ -761,7 +773,10 @@ def search_by_barcode(barcode: str) -> list[DiscMeta]:
         results = client.search(barcode, type="release")
         parsed: list[DiscMeta] = []
         for page_no in range(1, min(results.pages, _BARCODE_SEARCH_MAX_PAGES) + 1):
-            parsed.extend(_parse_result(r) for r in results.page(page_no))
+            # CD releases only (kgr, 2026-12-19; release_format).
+            parsed.extend(
+                release_format.keep(_parse_result(r) for r in results.page(page_no))
+            )
     except Exception as exc:
         log.debug("Discogs barcode search failed: %s", exc)
         return []

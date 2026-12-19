@@ -81,6 +81,9 @@ class DiscMeta:
     # MusicBrainz only: how each track's ISRC was chosen among its recording's
     # (``isrc_choice.Choice.how``), ``None`` when no track had a choice.
     isrc_choice: str | None = None
+    #: The media formats of the release's matched medium (or every medium), as
+    #: the service states them; ``()`` when it states none (release_format).
+    formats: tuple[str, ...] = ()
     tracks: list[TrackMeta] = field(default_factory=list)
 
     def __post_init__(self) -> None:

@@ -353,15 +353,36 @@ def test_discogs_dates_drop_their_placeholders(released, expected) -> None:
     assert discogs_lookup._discogs_date(released) == expected
 
 
-def test_master_original_reads_title_and_year() -> None:
+def test_master_original_reads_title_and_the_earliest_cd_year(monkeypatch) -> None:
+    """kgr, 2026-12-19: the master's own year counts every format (*Fame*'s
+    master 112667 says 1980, its main release the US vinyl). The year is the
+    earliest plausible year among its CD versions; a CD dated before 1982 is
+    skipped."""
+    from cdda2img.discogs_lookup import MasterVersions
+
     client = _FakeClient([
-        {"title": "Brothers In Arms", "year": 1985},
-        {"title": "X", "year": 0},
+        {"title": "Fame (The Original Soundtrack)", "year": 1980},
+        {"title": "X", "year": 1980},
     ])
+    facets = {
+        112667: (("1980", 1), ("1983", 2), ("1990", 1)),
+        1: (("1981", 1),),
+    }
+    asked: list[tuple[int, str]] = []
+
+    def versions(master_id, *, fmt="CD", countries=()):
+        asked.append((master_id, fmt))
+        return MasterVersions((), 4, facets[master_id], False)
+
+    monkeypatch.setattr(discogs_lookup, "master_versions", versions)
     with _with(client):
-        assert discogs_lookup.master_original(23684) == ("Brothers In Arms", 1985)
-        assert discogs_lookup.master_original(1) is None  # Discogs' 0 = no year
-    assert client.urls[0] == "https://api.discogs.com/masters/23684"
+        assert discogs_lookup.master_original(112667) == (
+            "Fame (The Original Soundtrack)",
+            1983,
+        )
+        assert discogs_lookup.master_original(1) is None  # no plausible CD year
+    assert client.urls[0] == "https://api.discogs.com/masters/112667"
+    assert asked == [(112667, "CD"), (1, "CD")]
 
 
 def test_track_count_and_media_from_a_release() -> None:

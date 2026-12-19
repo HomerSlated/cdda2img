@@ -199,16 +199,14 @@ def test_fetch_cover_fetches_every_time(monkeypatch) -> None:
     from cdda2img import album_art
 
     calls = {"n": 0}
-    art = CoverArt(
-        data=b"x", fmt="jpeg", width=1, height=1, source="caa:release-group:rg-x"
-    )
+    art = CoverArt(data=b"x", fmt="jpeg", width=1, height=1, source="caa:release:r")
 
     def _fake_try(_entity, _mbid):
         calls["n"] += 1
         return art
 
     monkeypatch.setattr(album_art, "_try_caa", _fake_try)
-    disc = RBIDisc(album="a", artist="b", mb_release_group_id="rg-x")
+    disc = RBIDisc(album="a", artist="b", mb_release_id="r")
     assert album_art.fetch_cover(disc) is art
     assert album_art.fetch_cover(disc) is art
     assert calls["n"] == 2  # fetched twice, never served from memory
@@ -225,7 +223,7 @@ def test_fetch_cover_does_not_cache_miss(monkeypatch) -> None:
         return None
 
     monkeypatch.setattr(album_art, "_try_caa", _fake_try)
-    disc = RBIDisc(album="a", artist="b", mb_release_group_id="rg-x")
+    disc = RBIDisc(album="a", artist="b", mb_release_id="r")
     assert album_art.fetch_cover(disc) is None
     assert album_art.fetch_cover(disc) is None
     assert calls["n"] == 2  # miss not cached
@@ -244,73 +242,99 @@ def test_fetch_cover_does_not_cache_miss(monkeypatch) -> None:
 # still returns the wrong art whenever the first rung answers.
 
 
-def _record_caa_calls(monkeypatch, answers: dict[str, CoverArt | None]) -> list[str]:
-    """Patch _try_caa to answer per entity and record the order of consultation."""
+def _record_caa_calls(
+    monkeypatch, answers: dict[str, CoverArt | None]
+) -> list[tuple[str, str]]:
+    """Patch _try_caa to answer per MBID and record the order of consultation."""
     from cdda2img import album_art
 
-    seen: list[str] = []
+    seen: list[tuple[str, str]] = []
 
-    def _fake_try(entity, _mbid):
-        seen.append(entity)
-        return answers.get(entity)
+    def _fake_try(entity, mbid):
+        seen.append((entity, mbid))
+        return answers.get(mbid)
 
     monkeypatch.setattr(album_art, "_try_caa", _fake_try)
     return seen
 
 
+def _group(monkeypatch, releases: list[tuple[str, int | None, tuple[str, ...]]]):
+    from cdda2img.mb_lookup import GroupRelease
+
+    monkeypatch.setattr(
+        "cdda2img.mb_lookup.release_group_releases",
+        lambda _rg: [GroupRelease(m, y, f, ()) for m, y, f in releases],
+    )
+
+
+#: *Fame*'s group, abridged (MusicBrainz, 2026-12-19).
+_FAME = [
+    ("lp-gb", 1980, ('12" Vinyl',)),
+    ("cd-1980", 1980, ("CD",)),
+    ("cd-1990", 1990, ("CD",)),
+    ("cd-1983", 1983, ("CD",)),
+    ("unstated", 1979, ()),
+]
+
+
+def _art(src: str) -> CoverArt:
+    return CoverArt(data=src.encode(), fmt="jpeg", width=1, height=1, source=src)
+
+
 def test_fetch_cover_prefers_the_release_over_its_group(monkeypatch) -> None:
-    # Both rungs would answer. The release's own art must win, and the
-    # release-group must not be consulted at all.
+    # The release's own art wins and the group is not consulted at all.
     from cdda2img import album_art
 
-    rel = CoverArt(data=b"r", fmt="jpeg", width=2, height=2, source="caa:release:rel-x")
-    grp = CoverArt(
-        data=b"g", fmt="jpeg", width=1, height=1, source="caa:release-group:rg-x"
-    )
-    seen = _record_caa_calls(monkeypatch, {"release": rel, "release-group": grp})
-
+    rel = _art("caa:release:rel-x")
+    seen = _record_caa_calls(monkeypatch, {"rel-x": rel, "cd-1983": _art("g")})
+    _group(monkeypatch, _FAME)
     disc = RBIDisc(
         album="a", artist="b", mb_release_id="rel-x", mb_release_group_id="rg-x"
     )
     assert album_art.fetch_cover(disc) is rel
-    assert seen == ["release"]
+    assert seen == [("release", "rel-x")]
 
 
-def test_fetch_cover_falls_back_to_the_group_when_the_release_has_no_art(
-    monkeypatch,
-) -> None:
-    # The release rung is preferred, not required: a release with no uploaded
-    # front still gets the group's representative image.
+def test_the_group_rung_takes_a_cd_release_never_the_sleeve(monkeypatch) -> None:
+    """kgr, 2026-12-19: only CD releases, for any purpose. CAA's group image may
+    be the LP sleeve, so it is never asked; the group's CD releases are, a
+    plausibly dated one first, and neither the vinyl nor a release stating no
+    format is tried."""
     from cdda2img import album_art
 
-    grp = CoverArt(
-        data=b"g", fmt="jpeg", width=1, height=1, source="caa:release-group:rg-x"
-    )
-    seen = _record_caa_calls(monkeypatch, {"release": None, "release-group": grp})
-
+    seen = _record_caa_calls(monkeypatch, {"cd-1990": _art("caa:release:cd-1990")})
+    _group(monkeypatch, _FAME)
     disc = RBIDisc(
         album="a", artist="b", mb_release_id="rel-x", mb_release_group_id="rg-x"
     )
-    assert album_art.fetch_cover(disc) is grp
-    assert seen == ["release", "release-group"]
+    assert album_art.fetch_cover(disc).source == "caa:release:cd-1990"  # type: ignore[union-attr]
+    assert seen == [
+        ("release", "rel-x"),
+        ("release", "cd-1983"),
+        ("release", "cd-1990"),
+    ]
 
 
-def test_fetch_cover_uses_the_group_when_no_release_was_identified(
-    monkeypatch,
-) -> None:
-    # Why the release-group rung is kept at all: field_resolver enforces C2 —
-    # recording-level sources (AcoustID) may not propose an mb_release_id — so
-    # an AcoustID-only identification arrives here with a group and nothing else.
+def test_the_group_rung_serves_a_disc_with_no_release(monkeypatch) -> None:
+    # Why the group rung is kept at all: field_resolver enforces C2, so an
+    # AcoustID-only identification arrives here with a group and nothing else.
     from cdda2img import album_art
 
-    grp = CoverArt(
-        data=b"g", fmt="jpeg", width=1, height=1, source="caa:release-group:rg-x"
-    )
-    seen = _record_caa_calls(monkeypatch, {"release-group": grp})
-
+    seen = _record_caa_calls(monkeypatch, {"cd-1983": _art("caa:release:cd-1983")})
+    _group(monkeypatch, _FAME)
     disc = RBIDisc(album="a", artist="b", mb_release_group_id="rg-x")
-    assert album_art.fetch_cover(disc) is grp
-    assert seen == ["release-group"]
+    assert album_art.fetch_cover(disc).source == "caa:release:cd-1983"  # type: ignore[union-attr]
+    assert seen == [("release", "cd-1983")]
+
+
+def test_a_group_with_no_cd_gives_no_art(monkeypatch) -> None:
+    from cdda2img import album_art
+
+    seen = _record_caa_calls(monkeypatch, {"lp-gb": _art("sleeve")})
+    _group(monkeypatch, [("lp-gb", 1980, ('12" Vinyl',))])
+    disc = RBIDisc(album="a", artist="b", mb_release_group_id="rg-x")
+    assert album_art.fetch_cover(disc) is None
+    assert seen == []
 
 
 # ---------------------------------------------------------------------------

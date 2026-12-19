@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import bisect
+import contextvars
 import copy
 import functools
 import importlib.metadata
@@ -1136,6 +1137,7 @@ def _create_one_disc(
             compilation=plan.compilation,
         )
         _note_user_original(disc, provenance, auto_original)
+        _plausible_release_date(disc, provenance, [], tag_meta)
         # N6, and deliberately symmetric with `_finalize_import` rather than
         # skipped. The menu records only a Discogs pick here
         # (`record_pressing=False`): `release_selection` is the file match's
@@ -4745,7 +4747,9 @@ def _start_disc_preview(
             label = "(unknown)"
         ui.set_header([_fmt_kv("Disc", label)])
 
-    threading.Thread(target=_worker, daemon=True).start()
+    threading.Thread(
+        target=contextvars.copy_context().run, args=(_worker,), daemon=True
+    ).start()
 
 
 def _start_track_preview(
@@ -6093,11 +6097,60 @@ def _settle_identity_after_menu(
         before=auto_original,
         candidates=candidates,
     )
+    _plausible_release_date(disc, provenance, candidates, mb_result.meta)
     if archival:
         gap = _year_gap(provenance, candidates)
         disc = _settle_release_year(disc, provenance, ask=reopen is not None, gap=gap)
         _require_identity_complete(disc, provenance, gap=gap, asked=reopen is not None)
     return disc
+
+
+def _plausible_release_date(
+    disc: RBIDisc,
+    provenance: dict[str, str],
+    candidates: list[DiscMeta],
+    meta: DiscMeta | None,
+) -> None:
+    """A CD cannot predate the CD (kgr, 2026-12-19: "we may need to
+    cross-reference it (MB <--> Discogs) to prefer the most feasible date"). When
+    the disc's year is before 1982, the other service's year for the same release
+    replaces it if plausible (PROV ``release_date_source=mb|discogs``); else the
+    year is dropped, so the user is asked or the rip aborts. Every implausible
+    year seen is kept in PROV ``release_date_infeasible``."""
+    from cdda2img import discogs_lookup, release_format
+    from cdda2img.rbi_format import year_of
+
+    year = year_of(disc.release_date)
+    if year is None or release_format.plausible_year(year):
+        return
+    stated_by = (
+        "discogs"
+        if "release_date" in provenance.get("discogs_overwrote", "").split(",")
+        else "mb"
+    )
+    seen = [f"{stated_by}:{year}"]
+    pressing = _candidate(candidates, disc.mb_release_id) or (
+        meta if meta is not None and meta.mb_release_id == disc.mb_release_id else None
+    )
+    others: list[tuple[str, int | None]] = []
+    if disc.mb_release_id and pressing is not None:
+        others.append(("mb", year_of(pressing.release_date)))
+    if disc.discogs_release_id:
+        others.append(("discogs", discogs_lookup.release_year(disc.discogs_release_id)))
+    fixed: tuple[str, int] | None = None
+    for service, other in others:
+        if other is None or other == year:
+            continue
+        if release_format.plausible_year(other):
+            fixed = fixed or (service, other)
+        else:
+            seen.append(f"{service}:{other}")
+    provenance["release_date_infeasible"] = ",".join(dict.fromkeys(seen))
+    if fixed is not None:
+        disc.release_date = str(fixed[1])
+        provenance["release_date_source"] = fixed[0]
+    else:
+        disc.release_date = None
 
 
 def _adopt_various_artists(
@@ -8898,7 +8951,9 @@ def rip_image(  # noqa: C901
             except Exception as exc:
                 log.debug("pre-TUI preview worker: %s", exc)
 
-        _t = threading.Thread(target=_preview_worker, daemon=True)
+        _t = threading.Thread(
+            target=contextvars.copy_context().run, args=(_preview_worker,), daemon=True
+        )
         _t.start()
         # Wait at least one full HTTP socket timeout (plus a margin for the MB
         # disc-ID lookup that precedes the fetch), so a slow-but-successful cover
@@ -9894,26 +9949,31 @@ def _dispatch(args: argparse.Namespace) -> int:
             allow_offline=args.allow_offline,
             cddb_server=cfg.cddb_server,
         )
-        create_image(
-            args.input_dir,
-            silence_mode=args.silence,
-            loudness=args.loudness,
-            strategy=args.strategy or DEFAULT_STRATEGY,
-            compilation=args.compilation,
-            output=args.output,
-            silence_threshold=(
-                args.silence_threshold
-                if args.silence_threshold is not None
-                else cfg.silence_threshold
-            ),
-            capacity=args.capacity if args.capacity is not None else cfg.capacity,
-            low_dr_threshold=cfg.low_dr_threshold,
-            tui=args.tui if args.tui is not None else cfg.tui,
-            duplicate_policy=args.duplicate,
-            auto=auto,
-            network_preflight=preflight,
-            preferred_country=cfg.preferred_country,
-        )
+        from cdda2img import release_format
+
+        # Files may come from a digital release: Digital Media releases count too
+        # (kgr, 2026-11-28; release_format, 2026-12-19).
+        with release_format.digital_scope():
+            create_image(
+                args.input_dir,
+                silence_mode=args.silence,
+                loudness=args.loudness,
+                strategy=args.strategy or DEFAULT_STRATEGY,
+                compilation=args.compilation,
+                output=args.output,
+                silence_threshold=(
+                    args.silence_threshold
+                    if args.silence_threshold is not None
+                    else cfg.silence_threshold
+                ),
+                capacity=args.capacity if args.capacity is not None else cfg.capacity,
+                low_dr_threshold=cfg.low_dr_threshold,
+                tui=args.tui if args.tui is not None else cfg.tui,
+                duplicate_policy=args.duplicate,
+                auto=auto,
+                network_preflight=preflight,
+                preferred_country=cfg.preferred_country,
+            )
     elif args.cmd == "identify":
         from cdda2img.config import load_config
         from cdda2img.identify import identify
@@ -9963,24 +10023,29 @@ def _dispatch(args: argparse.Namespace) -> int:
         )
         # A rip either writes a complete container or raises RipAborted, which
         # main() turns into a failure report and exit 2 or 3.
-        rip_image(
-            args.device,
-            loudness=args.loudness,
-            output=args.output,
-            preview=args.preview if args.preview is not None else cfg.preview,
-            tui=args.tui if args.tui is not None else cfg.tui,
-            low_dr_threshold=cfg.low_dr_threshold,
-            duplicate_policy=args.duplicate,
-            auto=auto,
-            extract=args.extract,
-            keep_rbi=not args.no_keep_rbi,
-            strategy=strategy,
-            network_preflight=preflight,
-            media_override=args.media_override,
-            recovery_speed=args.recovery_speed,
-            profile_only=args.profile_only,
-            recovery_passes=args.recovery_passes,
-        )
+        from cdda2img import release_format
+
+        # A disc made from a digital release is matched against Digital Media
+        # releases too; every other disc, CD releases only (kgr, 2026-12-19).
+        with release_format.digital_scope(args.media_override == "digital_media"):
+            rip_image(
+                args.device,
+                loudness=args.loudness,
+                output=args.output,
+                preview=args.preview if args.preview is not None else cfg.preview,
+                tui=args.tui if args.tui is not None else cfg.tui,
+                low_dr_threshold=cfg.low_dr_threshold,
+                duplicate_policy=args.duplicate,
+                auto=auto,
+                extract=args.extract,
+                keep_rbi=not args.no_keep_rbi,
+                strategy=strategy,
+                network_preflight=preflight,
+                media_override=args.media_override,
+                recovery_speed=args.recovery_speed,
+                profile_only=args.profile_only,
+                recovery_passes=args.recovery_passes,
+            )
     elif args.cmd == "import":
         if args.info:
             info_image(args.source)
@@ -10142,7 +10207,12 @@ def _in_daemon_thread(fn: Callable[..., _R], *args: Any, **kwargs: Any) -> Futur
         except BaseException as exc:  # handed to the caller, never swallowed
             future.set_exception(exc)
 
-    threading.Thread(target=run, daemon=True, name=getattr(fn, "__name__", "")).start()
+    # The caller's context variables go with it (release_format's digital scope,
+    # drive_work's budget): a new thread starts with an empty context.
+    ctx = contextvars.copy_context()
+    threading.Thread(
+        target=ctx.run, args=(run,), daemon=True, name=getattr(fn, "__name__", "")
+    ).start()
     return future
 
 

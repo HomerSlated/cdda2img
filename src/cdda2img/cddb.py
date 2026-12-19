@@ -195,7 +195,7 @@ def _parse_xmcd(lines: list[str], n_tracks: int) -> DiscMeta:
 # deterministic and network-free; the result still enters the resolver at the
 # lowest (fill-blank) trust, so any richer source overrides it.
 
-_CD_ERA_MIN_YEAR = 1982  # first commercial CDs shipped Oct 1982
+from cdda2img.release_format import CD_ERA_MIN_YEAR as _CD_ERA_MIN_YEAR  # noqa: E402
 
 
 def _year_of(release_date: str | None) -> int | None:

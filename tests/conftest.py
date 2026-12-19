@@ -47,3 +47,11 @@ def _no_discogs_link_lookups(monkeypatch):
     unless a test says otherwise (by passing ``has_discogs_link`` itself or
     patching ``mb_lookup._has_discogs_link`` again)."""
     monkeypatch.setattr("cdda2img.mb_lookup._has_discogs_link", lambda _rid: False)
+
+
+@pytest.fixture(autouse=True)
+def _no_release_group_browse(monkeypatch):
+    """The original release (earliest CD) and the cover art's group rung browse a
+    release group's releases. Tests stay off the network: the browse fails
+    (``None``) unless a test patches ``mb_lookup.release_group_releases``."""
+    monkeypatch.setattr("cdda2img.mb_lookup.release_group_releases", lambda _rg: None)

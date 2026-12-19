@@ -241,6 +241,37 @@ def _try_caa(entity: str, mbid: str) -> CoverArt | None:
     return None
 
 
+#: CD releases of the group asked for a front cover before giving up.
+_GROUP_ART_TRIES = 5
+
+
+def _try_group_cds(release_group_id: str, *, skip: str | None) -> CoverArt | None:
+    """The front cover of one of the group's CD releases (Digital Media too, for
+    a disc made from a digital release): plausibly dated ones first, earliest
+    first, at most :data:`_GROUP_ART_TRIES`. A release stating no format is not
+    tried: it could be the LP. *skip* was tried already."""
+    from cdda2img import release_format
+    from cdda2img.mb_lookup import release_group_releases
+
+    releases = [
+        r
+        for r in release_group_releases(release_group_id) or []
+        if r.formats and release_format.accepts(r.formats) and r.mb_release_id != skip
+    ]
+    releases.sort(
+        key=lambda r: (
+            not release_format.plausible_year(r.year),
+            r.year or 9999,
+            r.mb_release_id,
+        )
+    )
+    for r in releases[:_GROUP_ART_TRIES]:
+        art = _try_caa("release", r.mb_release_id)
+        if art is not None:
+            return art
+    return None
+
+
 def _try_discogs(release_id: int) -> CoverArt | None:
     """Fetch the primary image from a Discogs release. Token must be set."""
     token = os.environ.get("DISCOGS_TOKEN", "")
@@ -299,6 +330,10 @@ def fetch_cover(disc: RBIDisc) -> CoverArt | None:
     arrive here with a group and no release: ``field_resolver`` enforces C2 —
     recording-level sources (AcoustID) may not propose an ``mb_release_id`` —
     so an AcoustID-only identification has nothing else to fetch against.
+
+    **The group rung tries the group's CD releases, never CAA's group image**
+    (kgr, 2026-12-19: only CD releases, for any purpose): CAA picks the group's
+    image from any release, often the LP sleeve (:func:`_try_group_cds`).
     """
     if disc.mb_release_id:
         art = _try_caa("release", disc.mb_release_id)
@@ -306,7 +341,7 @@ def fetch_cover(disc: RBIDisc) -> CoverArt | None:
             return art
 
     if disc.mb_release_group_id:
-        art = _try_caa("release-group", disc.mb_release_group_id)
+        art = _try_group_cds(disc.mb_release_group_id, skip=disc.mb_release_id)
         if art is not None:
             return art
 

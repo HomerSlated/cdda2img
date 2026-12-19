@@ -367,7 +367,9 @@ def _resolve_rg_original(
             log.debug("RG %s rejected (secondary types: %s)", rg_id, sorted(secondary))
             return None
 
-    year = _parse_year(rg.get("first-release-date") or "")
+    # The earliest CD release, never the group's first-release-date, which
+    # counts every format (kgr, 2026-12-19: *Fame*'s 1980 is the vinyl LP).
+    year = earliest_cd_year(rg_id)
     if year is None:
         return None
 
@@ -385,6 +387,48 @@ def _resolve_rg_original(
         return None
 
     return (rg.get("title") or disc.album, year)
+
+
+def earliest_cd_year(rg_id: str) -> int | None:
+    """The earliest plausible year among the group's CD releases (kgr,
+    2026-12-19), or ``None``. Only releases stating a CD format count: an
+    unstated format could be the LP. A CD dated before the CD existed (*Fame*:
+    "1980, DE, CD", 2ef7c278) is a sloppy submission: its linked Discogs
+    release's year stands in when that is plausible, else it is ignored. For a
+    disc made from a digital release the group's Digital Media releases count
+    when it has no CD release at all."""
+    from cdda2img import release_format
+    from cdda2img.mb_lookup import release_group_releases
+
+    releases = release_group_releases(rg_id)
+    if not releases:
+        return None
+    year = _earliest_year(
+        r for r in releases if any(map(release_format.is_cd, r.formats))
+    )
+    if year is None and release_format.digital_allowed():
+        year = _earliest_year(
+            r for r in releases if any(f in ("Digital Media",) for f in r.formats)
+        )
+    return year
+
+
+def _earliest_year(releases) -> int | None:  # type: ignore[no-untyped-def]
+    from cdda2img import discogs_lookup, release_format
+
+    pool = [r for r in releases if r.formats]
+    years = [r.year for r in pool if release_format.plausible_year(r.year)]
+    best = min(years) if years else None
+    for r in pool:
+        if r.year is None or release_format.plausible_year(r.year):
+            continue
+        if best is not None and best <= release_format.CD_ERA_MIN_YEAR:
+            break  # no correction could come earlier
+        for discogs_id in r.discogs_release_ids:
+            fixed = discogs_lookup.release_year(discogs_id)
+            if release_format.plausible_year(fixed) and (best is None or fixed < best):  # type: ignore[operator]
+                best = fixed
+    return best
 
 
 def _find_original_release_via_rg(

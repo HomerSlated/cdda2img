@@ -35,12 +35,12 @@ from typing import NamedTuple
 
 import musicbrainzngs  # type: ignore[import-untyped]
 
-from cdda2img import query_log
+from cdda2img import query_log, release_format
 from cdda2img.lookup_result import (
     DiscMeta,
     TrackMeta,
 )
-from cdda2img.rbi_format import CD_FRAMES_PER_SECOND, RBIDisc, RBITocEntry
+from cdda2img.rbi_format import CD_FRAMES_PER_SECOND, RBIDisc, RBITocEntry, year_of
 
 log = logging.getLogger(__name__)
 
@@ -500,6 +500,7 @@ def _parse_release(
         annotation=(release.get("annotation") or {}).get("text") or None,
         tracks=tracks,
         isrc_choice=isrc_choice,
+        formats=tuple(f for f in (m.get("format") or "" for m in matched_mediums) if f),
     )
 
 
@@ -577,7 +578,10 @@ def lookup_disc_id(disc: RBIDisc) -> list[DiscMeta]:
     except musicbrainzngs.NetworkError as exc:
         raise MBLookupError(_mb_error_reason(exc), exc) from exc
     releases = (result.get("disc") or {}).get("release-list") or []
-    return [_parse_release(r, _disc_id=disc_id_str) for r in releases]
+    # CD releases only (kgr, 2026-12-19; release_format).
+    return release_format.keep(
+        _parse_release(r, _disc_id=disc_id_str) for r in releases
+    )
 
 
 def _fetch_release_raw(release_id: str) -> dict | None:
@@ -778,6 +782,69 @@ def discogs_master_of_release_group(release_group_id: str) -> int | None:
     return None
 
 
+class GroupRelease(NamedTuple):
+    """One release of a release group, as the original-release lookup needs it."""
+
+    mb_release_id: str
+    year: int | None
+    formats: tuple[str, ...]  # stated formats only
+    discogs_release_ids: tuple[int, ...]
+
+
+#: Pages of 100 releases browsed per release group: a runaway guard.
+_GROUP_MAX_PAGES = 5
+
+
+def release_group_releases(release_group_id: str) -> list[GroupRelease] | None:
+    """Every release of a group with its year, formats and Discogs links, from a
+    paged ``inc=media+url-rels`` browse (checked live 2026-12-19 on *Fame*'s
+    group: 13 releases, four 12" vinyl, a "1980 CD", 1983 CD ...). ``None`` on a
+    failed lookup."""
+    _setup_useragent()
+    out: list[GroupRelease] = []
+    for _page in range(_GROUP_MAX_PAGES):
+        try:
+            result = query_log.call(
+                "MusicBrainz",
+                musicbrainzngs.browse_releases,
+                release_group=release_group_id,
+                includes=["media", "url-rels"],
+                limit=100,
+                offset=len(out),
+            )
+        except (musicbrainzngs.ResponseError, musicbrainzngs.NetworkError) as exc:
+            log.debug("MusicBrainz group browse %s failed: %s", release_group_id, exc)
+            return None
+        batch = result.get("release-list") or []
+        for r in batch:
+            links = tuple(
+                int(m.group(1))
+                for rel in r.get("url-relation-list") or []
+                if (rel.get("type") or "").lower() == "discogs"
+                and (m := _DISCOGS_RELEASE_RE.search(rel.get("target") or ""))
+            )
+            out.append(
+                GroupRelease(
+                    r.get("id") or "",
+                    year_of(r.get("date")),
+                    tuple(
+                        f
+                        for f in (md.get("format") for md in r.get("medium-list") or [])
+                        if f
+                    ),
+                    links,
+                )
+            )
+        if not batch or len(out) >= int(result.get("release-count") or 0):
+            return out
+    log.warning(
+        "MusicBrainz group %s: more than %d releases, the rest not read",
+        release_group_id,
+        _GROUP_MAX_PAGES * 100,
+    )
+    return out
+
+
 def recording_isrcs(recording_id: str) -> tuple[str, ...] | None:
     """Every valid ISRC MusicBrainz holds for a recording, in its order
     (alphabetical); ``()`` when it holds none, ``None`` on a failed lookup.
@@ -919,7 +986,9 @@ def search_releases(query: str, limit: int = 25) -> list[DiscMeta]:
     except (musicbrainzngs.ResponseError, musicbrainzngs.NetworkError) as exc:
         log.debug("MusicBrainz text search failed: %s", exc)
         return []
-    return [_parse_release(r) for r in (result.get("release-list") or [])]
+    return release_format.keep(
+        _parse_release(r) for r in result.get("release-list") or []
+    )
 
 
 def search_releases_by_barcode(barcode: str, limit: int = 25) -> list[DiscMeta]:
@@ -933,7 +1002,9 @@ def search_releases_by_barcode(barcode: str, limit: int = 25) -> list[DiscMeta]:
     except (musicbrainzngs.ResponseError, musicbrainzngs.NetworkError) as exc:
         log.debug("MusicBrainz barcode search failed: %s", exc)
         return []
-    return [_parse_release(r) for r in (result.get("release-list") or [])]
+    return release_format.keep(
+        _parse_release(r) for r in result.get("release-list") or []
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -1141,7 +1212,9 @@ def _browse_releases_for_recording(recording_id: str) -> list[dict]:
                 "MusicBrainz",
                 musicbrainzngs.browse_releases,
                 recording=recording_id,
-                includes=["release-groups"],
+                # "media": each release's formats, so non-CD releases can be
+                # dropped (release_format); acoustid_lookup's twin asks the same.
+                includes=["release-groups", "media"],
                 limit=_ISRC_BROWSE_PAGE_SIZE,
                 offset=len(releases),
             )
@@ -1258,9 +1331,17 @@ def lookup_isrc(isrc: str) -> list[DiscMeta]:
                     release_date=date or None,
                     original_release_date=original_date or None,
                     source="musicbrainz",
+                    formats=tuple(
+                        f
+                        for f in (
+                            m.get("format") for m in release.get("medium-list") or []
+                        )
+                        if f
+                    ),
                 )
             )
-    return results
+    # CD releases only (kgr, 2026-12-19): the tally must not crown a vinyl.
+    return release_format.keep(results)
 
 
 # ---------------------------------------------------------------------------
@@ -1888,6 +1969,9 @@ def _select_release_lexicographic(
                                   recordings hold (kgr, 2026-11-29: the
                                   consistency veto became this score). A track
                                   whose ISRC a release lacks costs it nothing.
+      (f) ``feasible_date``     — a release dated before 1982, which no CD can
+                                  be, ranks below the rest (kgr, 2026-12-19:
+                                  demoted, never dropped; *Fame*'s "1980 DE CD")
       (0) ``barcode_plurality`` — the most common normalised barcode wins
       (1) ``preferred_country`` — user config ranking (priority, NOT a filter)
       (2) ``date``              — earliest ``release_date``, a year since
@@ -1932,23 +2016,29 @@ def _select_release_lexicographic(
 
     pref = [code.upper() for code in preferred_country]
 
-    def _key(c: DiscMeta, k_link: int = 0) -> tuple[int, int, int, int, str, int, str]:
+    def _key(
+        c: DiscMeta, k_link: int = 0
+    ) -> tuple[int, int, int, int, int, str, int, str]:
         # Evidence first: the burned-in MCN's likeness to this release's barcode
         # or catalogue number (kgr, 2026-11-28). No MCN scores alike everywhere.
         k_mcn = -mcn_similarity(disc.catalog, c.barcode, c.catalog_number)
         # Then the disc's own ISRCs the release holds (kgr, 2026-11-29).
         k_isrc = -_score_candidate_by_isrcs(c, disc)
+        # A CD dated before the CD existed is a sloppy submission: demoted below
+        # every plausible or undated one, never dropped (kgr, 2026-12-19).
+        year = year_of(c.release_date)
+        k_feasible = int(year is not None and not release_format.plausible_year(year))
         nb = _norm(c.barcode)
         k_plur = -(counts[nb] if nb else 0)  # more common -> smaller -> first
         country = (c.country or "").upper()
         k_country = pref.index(country) if country in pref else len(pref)
         k_date = c.release_date or "9999"  # missing date sorts last
         k_mbid = c.mb_release_id or "~"  # '~' (0x7e) sorts after digits/letters
-        return (k_mcn, k_isrc, k_plur, k_country, k_date, k_link, k_mbid)
+        return (k_mcn, k_isrc, k_feasible, k_plur, k_country, k_date, k_link, k_mbid)
 
     keys = [_key(c) for c in candidates]
     if has_discogs_link is not None:
-        for i in _still_tied(keys, 5):
+        for i in _still_tied(keys, 6):
             rid = candidates[i].mb_release_id
             linked = bool(rid) and has_discogs_link(rid)  # type: ignore[arg-type]
             keys[i] = _key(candidates[i], 0 if linked else 1)
@@ -1968,6 +2058,7 @@ def _select_release_lexicographic(
     via_names = (
         "mcn",
         "isrc",
+        "feasible_date",
         "barcode_plurality",
         "preferred_country",
         "date",

@@ -25,6 +25,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import dataclass, field, replace
 
+from cdda2img import release_format
 from cdda2img import release_match as rm
 from cdda2img.lookup_result import DiscMeta
 
@@ -45,20 +46,8 @@ RUNTIME_CONTRADICT_MS = 15_000
 
 TIERS = ("A", "B", "C")
 
-#: Formats with "CD" in the name that hold no CD audio.
-_NOT_CD_AUDIO = frozenset({"VCD", "SVCD", "CDV", "CD-ROM", "CD-i", "CDi", "Mini-CD"})
-
-
-def is_cd_or_digital(fmt: str) -> bool:
-    """kgr, 2026-11-28: *"CD and digital media releases only. Never include vinyl
-    or cassette."* A medium MusicBrainz records no format for is absent data, not a
-    contradiction, so it is kept. A hybrid SACD has a CD layer; an SACD alone has
-    none."""
-    if not fmt or fmt == "Digital Media":
-        return True
-    if fmt in _NOT_CD_AUDIO or fmt.startswith("SACD"):
-        return False
-    return "CD" in fmt
+#: kgr, 2026-11-28 (the definition lives in ``release_format``).
+is_cd_or_digital = release_format.is_cd_or_digital
 
 
 @dataclass(frozen=True)

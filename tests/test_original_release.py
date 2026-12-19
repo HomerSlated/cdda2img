@@ -8,6 +8,9 @@ from __future__ import annotations
 
 from unittest.mock import patch
 
+import pytest
+
+from cdda2img import original_release as o
 from cdda2img.lookup_result import DiscMeta, TrackMeta
 from cdda2img.original_release import (
     _deny_match,
@@ -19,6 +22,20 @@ from cdda2img.original_release import (
     populate_original_release,
 )
 from cdda2img.rbi_format import RBIDisc
+
+
+@pytest.fixture(autouse=True)
+def _group_year_is_the_first_release_date(monkeypatch):
+    """These tests are about the other gates (R3, R14, derivative types, the fuzzy
+    path), written when the original year was the group's ``first-release-date``.
+    Here the earliest CD year is taken to be that date; ``test_cd_only.py``
+    tests how the earliest CD year is really found (kgr, 2026-12-19)."""
+
+    def year(rg_id: str):
+        rg = o._fetch_release_group(rg_id)
+        return o._parse_year((rg or {}).get("first-release-date") or "")
+
+    monkeypatch.setattr(o, "earliest_cd_year", year)
 
 
 def _disc(
