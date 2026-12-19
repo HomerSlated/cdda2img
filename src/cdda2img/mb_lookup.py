@@ -276,6 +276,30 @@ def _artist_credit_name(artist_credits: list) -> str:
     return "".join(parts).strip()
 
 
+def _credited_name(artist_credits: list) -> str:
+    """The artist credit as printed on the release: each artist under the name it
+    is credited as (``"Contemporary Gospel Chorus of The High School of Music and
+    Art"``, two artists), else its own name."""
+    parts: list[str] = []
+    for credit in artist_credits:
+        if isinstance(credit, dict):
+            name = credit.get("name") or credit.get("artist", {}).get("name", "")
+            parts.append(name)
+            parts.append(credit.get("joinphrase", ""))
+    return "".join(parts).strip()
+
+
+def _track_performer(track: dict, recording: dict, release_artist: str) -> str | None:
+    """The track's own artist credit (kgr, 2026-12-19: a soundtrack credited
+    every track to its composer), else the recording's, else the release's.
+    MusicBrainz returns the first two only with ``inc=artist-credits``."""
+    for credit_list in (track.get("artist-credit"), recording.get("artist-credit")):
+        name = _credited_name(credit_list or [])
+        if name:
+            return name
+    return release_artist or None
+
+
 def _find_disc_medium(medium_list: list[dict], disc_id: str) -> dict | None:
     """Return the first medium whose disc-list contains *disc_id*, or None."""
     for medium in medium_list:
@@ -423,7 +447,7 @@ def _parse_release(
                 TrackMeta(
                     number=_parse_track_number(track),
                     title=track.get("title") or recording.get("title"),
-                    performer=artist or None,
+                    performer=_track_performer(track, recording, artist),
                     isrc=isrcs[0] if isrcs else None,
                     duration_ms=int(length) if length else None,
                     isrcs=isrcs,
@@ -525,6 +549,9 @@ def lookup_disc_id(disc: RBIDisc) -> list[DiscMeta]:
                 "release-groups",
                 "labels",
                 "isrcs",
+                # Each track's own artist credit (_track_performer). Checked live
+                # on /discid and /release, 2026-12-19.
+                "artist-credits",
                 # NB: do NOT add "annotation" here either, for the same reason
                 # as "discids" above, and it is worth spelling out because the
                 # obvious check says it is fine. musicbrainzngs lists
@@ -572,7 +599,14 @@ def _fetch_release_raw(release_id: str) -> dict | None:
             "MusicBrainz",
             musicbrainzngs.get_release_by_id,
             release_id,
-            includes=["artists", "recordings", "release-groups", "labels", "isrcs"],
+            includes=[
+                "artists",
+                "recordings",
+                "release-groups",
+                "labels",
+                "isrcs",
+                "artist-credits",
+            ],
         )
     except (musicbrainzngs.ResponseError, musicbrainzngs.NetworkError) as exc:
         log.debug("MusicBrainz release lookup for %s failed: %s", release_id, exc)
