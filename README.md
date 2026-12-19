@@ -175,7 +175,8 @@ uv sync          # development checkout
 
 `install.sh` does the four things an install needs and then verifies the result:
 it `pipx install`s the application, finds and injects AccuDisc's Python binding if
-one is installed, puts the man page under `--prefix` (default `/usr/local`), adds a
+one is installed (then removes older AccuDisc wheels and libraries an upgrade left
+behind; `--no-cleanup` keeps them), puts the man page under `--prefix` (default `/usr/local`), adds a
 `file(1)` rule for `.rbi` images, and finally runs `cdda2img doctor`. Every step is
 a command you can run by hand; the script exists because finding the AccuDisc wheel
 is genuinely awkward — it lives under *AccuDisc's* prefix, since its compiled

@@ -221,7 +221,7 @@ Standalone utility scripts live in `tools/` (tracked, not part of the installed 
   because the cffi extension's RUNPATH binds it to one `libaccudisc.so.0` — **the
   directory is the contract, the filename is not**, so it is globbed and version-sorted.
   Three routes: `--accudisc-prefix`, `pkg-config --variable=wheeldir accudisc`, then a
-  prefix list. The pkg-config route is tested for a **non-empty answer, not exit 0** —
+  prefix list. After injecting the newest wheel it removes older AccuDisc copies (kgr, 2026-12-19): other `accudisc-*.whl` in that wheel's directory, and in `<prefix>/lib{,64}` every `libaccudisc.so.X.Y.Z` no `libaccudisc.so*` link resolves to (a directory with no link is left alone; links and `.a` never touched); `--no-cleanup` keeps them, `--dry-run` previews, privileged through the same verified command as the man page; `tests/test_install_cleanup.py` runs the real script on a fake prefix with a stub `pipx`. The pkg-config route is tested for a **non-empty answer, not exit 0** —
   measured here, a `.pc` predating the variable returns rc=0 with empty stdout, so
   `if pkg-config …` takes the success branch and yields `""`. A missing wheel warns and
   the install still succeeds (only `rip`/`burn`/`mount` need an engine). `uninstall`

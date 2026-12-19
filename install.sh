@@ -16,7 +16,8 @@
 # THE FOUR STEPS
 #
 #   1. The application    pipx install .            (always)
-#   2. The disc engine    pipx inject cdda2img …    (if an AccuDisc wheel is found)
+#   2. The disc engine    pipx inject cdda2img …    (if an AccuDisc wheel is found),
+#                         then older AccuDisc wheels and libraries are removed
 #   3. The man page       $PREFIX/share/man/man1/   (privileged if $PREFIX is)
 #   4. The libmagic rule  ~/.magic.d/               (so `file` names .rbi images)
 #
@@ -119,6 +120,7 @@ WANT_BINDING=1
 WANT_MAN=1
 WANT_MAGIC=1
 WANT_DOCTOR=1
+WANT_CLEANUP=1
 FORCE=0
 DRY_RUN=0
 ACTION=install
@@ -163,6 +165,7 @@ Options:
   --no-man               skip the man page
   --no-magic             skip the libmagic file-type rule
   --no-doctor            skip the post-install verification
+  --no-cleanup           keep older AccuDisc wheels and libraries (see below)
   --force                replacing an existing install is expected; do not warn
                          about it (the replacement happens either way)
   -n, --dry-run          print every command without running any of them
@@ -194,6 +197,7 @@ while [ $# -gt 0 ]; do
         --no-man)          WANT_MAN=0; shift ;;
         --no-magic)        WANT_MAGIC=0; shift ;;
         --no-doctor)       WANT_DOCTOR=0; shift ;;
+        --no-cleanup)      WANT_CLEANUP=0; shift ;;
         --force)           FORCE=1; shift ;;
         --print-binding)   ACTION=print-binding; shift ;;
         -n|--dry-run)      DRY_RUN=1; shift ;;
@@ -378,6 +382,79 @@ find_accudisc_wheel() {
 }
 
 # ---------------------------------------------------------------------------
+# Step 2's cleanup: older AccuDisc wheels and libraries (kgr, 2026-12-19)
+# ---------------------------------------------------------------------------
+# An AccuDisc upgrade installs the new wheel and library beside the old ones and
+# removes neither. The search above already picks the newest wheel, so the old
+# copies are only clutter, until something picks one by mistake: a hand-run
+# `pipx inject` with a glob, or a binding loaded against a library it was not
+# built for. So after the newest wheel is injected, the rest go:
+#
+#   * wheels: every other accudisc-*.whl in the SAME directory as the one just
+#     injected. Other directories are not ours to judge.
+#   * libraries: in <prefix>/lib and <prefix>/lib64 beside that wheel's prefix,
+#     every fully versioned libaccudisc.so.X.Y.Z that no libaccudisc.so* link in
+#     that directory resolves to. The links say which version is current (the
+#     binding's RUNPATH loads libaccudisc.so.0 by its soname), so a directory
+#     with no such link is left alone: nothing there says which one is in use.
+#     The links themselves and the static .a are never touched.
+#
+# Removing is privileged when the directory is not writable, through the same
+# verified command as the man page. --no-cleanup keeps everything; --dry-run
+# shows what would go.
+_rm_old() {
+    local f=$1
+    if need_sudo "$f"; then
+        run "$(sudo_cmd)" rm -f "$f"
+    else
+        run rm -f "$f"
+    fi
+    verify_absent "$f"
+}
+
+clean_old_accudisc() {
+    local wheel=$1 wheeldir prefix dir f link
+    wheeldir=$(dirname "$wheel")
+    prefix=$(dirname "$(dirname "$(dirname "$wheeldir")")")
+    local removed=0
+
+    for f in "$wheeldir"/accudisc-*.whl; do
+        [ -f "$f" ] || continue
+        [ "$f" = "$wheel" ] && continue
+        _rm_old "$f"
+        removed=$((removed + 1))
+    done
+
+    for dir in "$prefix/lib" "$prefix/lib64"; do
+        [ -d "$dir" ] || continue
+        local -a keep=()
+        for link in "$dir"/libaccudisc.so*; do
+            [ -L "$link" ] || continue
+            keep+=("$(readlink -f "$link")")
+        done
+        [ ${#keep[@]} -gt 0 ] || continue
+        for f in "$dir"/libaccudisc.so.*.*.*; do
+            [ -f "$f" ] && [ ! -L "$f" ] || continue
+            local current=0 k
+            for k in "${keep[@]}"; do
+                [ "$(readlink -f "$f")" = "$k" ] && current=1
+            done
+            [ "$current" -eq 1 ] && continue
+            _rm_old "$f"
+            removed=$((removed + 1))
+        done
+    done
+
+    if [ "$removed" -eq 0 ]; then
+        ok "no older AccuDisc wheels or libraries"
+    elif [ "$DRY_RUN" -eq 1 ]; then
+        ok "would remove $removed older AccuDisc file(s)"
+    else
+        ok "removed $removed older AccuDisc file(s)"
+    fi
+}
+
+# ---------------------------------------------------------------------------
 # print-binding
 # ---------------------------------------------------------------------------
 if [ "$ACTION" = "print-binding" ]; then
@@ -456,6 +533,11 @@ elif wheel=$(find_accudisc_wheel); then
     printf '    found %s\n' "$wheel" >&2
     run pipx inject cdda2img "$wheel"
     ok "disc engine available"
+    if [ "$WANT_CLEANUP" -eq 1 ]; then
+        clean_old_accudisc "$wheel"
+    else
+        warn "older AccuDisc wheels and libraries kept (--no-cleanup)"
+    fi
 else
     # Not fatal, by design — see the header. Everything that does not touch a
     # drive works without this.
