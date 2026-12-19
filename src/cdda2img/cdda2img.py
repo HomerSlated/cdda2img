@@ -1124,6 +1124,7 @@ def _create_one_disc(
             print(f"   Metadata auto-confirmed — {match_dist.summary()}")
         else:
             print(f"   Metadata: {match_dist.summary()}")
+        auto_original = _original_fields(disc)
         disc = run_metadata_menu(
             disc,
             source_wavs=source_wavs,
@@ -1134,6 +1135,7 @@ def _create_one_disc(
             record_pressing=False,
             compilation=plan.compilation,
         )
+        _note_user_original(disc, provenance, auto_original)
         # N6, and deliberately symmetric with `_finalize_import` rather than
         # skipped. The menu records only a Discogs pick here
         # (`record_pressing=False`): `release_selection` is the file match's
@@ -4362,6 +4364,7 @@ def _finalize_import(
         discogs_barcode_hit=disc.discogs_release_id if via == "barcode" else None,
         discogs_fmt=discogs_fmt,
     )
+    _note_user_original(disc, provenance, auto_original)
     disc = _settle_identity_after_menu(
         disc,
         provenance,
@@ -6102,6 +6105,34 @@ def _original_fields(disc: RBIDisc) -> tuple[bool, str | None, int | None]:
         disc.original_release_title,
         disc.original_release_year,
     )
+
+
+#: Keys that describe how the automatic original-release lookup reached its answer.
+_ORIGINAL_LOOKUP_KEYS = (
+    "original_release_source",
+    "original_release_rejected",
+    "original_release_corroborated",
+    "original_release_disagreement",
+    "original_release_judged",
+)
+
+
+def _note_user_original(
+    disc: RBIDisc,
+    provenance: dict[str, str],
+    before: tuple[bool, str | None, int | None],
+) -> None:
+    """The user changed the original release in the menu ([r]): PROV describes
+    that decision, not the lookup it replaced (kgr, 2026-12-19: *Fame*, set to
+    1983 by hand, kept ``original_release_source=mb_release_group`` and
+    ``original_release_corroborated=discogs,mb``, both about the 1980 answer).
+    ``original_release_source=user``; the lookup's keys go."""
+    if _original_fields(disc) == before:
+        return
+    for key in _ORIGINAL_LOOKUP_KEYS:
+        provenance.pop(key, None)
+    if disc.original_release_found:
+        provenance["original_release_source"] = "user"
 
 
 def _rejudge_original_release(
