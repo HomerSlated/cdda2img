@@ -73,87 +73,55 @@ def _mb_error_reason(exc: BaseException) -> str:
     return str(code) if isinstance(code, int) else "network"
 
 
-# musicbrainzngs retries a timed-out or 5xx request inside ``_safe_read``, whose
-# ``max_retries=8`` is a private default with no public setter. So the delay cannot
-# be shortened without patching the library; what we can do is say why it is long.
-# The library logs one INFO record per retry, straight after an INFO record naming
-# the cause. Both strings and the count are pinned by tests/test_mb_retry_notice.py.
-MB_ATTEMPTS = 8
-_RETRY_RE = re.compile(r"retrying after delay \(#(\d+)\)")
-
-
-def retry_notice_text(retry_num: int, *, busy: bool) -> str:
-    """The status line for musicbrainzngs retry *retry_num* (1-based).
-
-    Retry *n* precedes attempt *n + 1*. The first attempt logs no retry, so eight
-    attempts produce seven notices, ``try 2/8`` .. ``try 8/8``; the absence of a
-    ``1/8`` line is by design.
+def retry_notice_text(attempt: int, attempts: int, *, busy: bool) -> str:
+    """The status line before *attempt* of *attempts* (``mb_client.on_retry``):
+    the first attempt shows nothing, so the first notice is ``try 2/3``.
 
     At most 26 characters: the TUI truncates its status to ``cols // 3``, which is
-    26 on an 80-column terminal. "busy" when MusicBrainz answered with an HTTP
-    error (it rate-limits with 503), "slow" when it did not answer in time.
+    26 on an 80-column terminal. "busy" when MusicBrainz answered with an error
+    status (it rate-limits with 503), "slow" when it did not answer at all.
     """
-    return (
-        f"MusicBrainz {'busy' if busy else 'slow'}: try {retry_num + 1}/{MB_ATTEMPTS}"
-    )
+    return f"MusicBrainz {'busy' if busy else 'slow'}: try {attempt}/{attempts}"
 
 
-class RetryNotice(logging.Handler):
-    """Turns musicbrainzngs's retry records into a short user-facing notice.
-
-    Installed on the ``musicbrainzngs`` logger by the CLI entry point (the only
-    place that mutates logging). A running TUI shows the notice in its status
-    line, keeping the bar's progress; otherwise it is printed on its own line.
-    The notice stays until the next phase sets its own status: the library logs
-    nothing when a retry finally succeeds, so there is no signal to clear it on.
+class RetryNotice:
+    """``mb_client.on_retry``: why a MusicBrainz lookup is taking longer, as a
+    short notice. Installed by the CLI entry point. A running TUI shows it in its
+    status line, keeping the bar's progress; otherwise it is printed on its own
+    line. It stays until the next phase sets its own status.
 
     On a terminal without a TUI (``create``), the retries of one request share
     one line, rewritten in place (kgr, 2026-11-27: a busy MusicBrainz printed 26
     lines for six requests). Only a retry that directly follows the previous
-    retry of the same request on the same thread rewrites: the library blocks
-    that thread through its sleeps, so nothing else of the caller's printed in
+    attempt of the same request on the same thread rewrites: the transport blocks
+    that thread through its waits, so nothing else of the caller's printed in
     between. Anything else, a new request included, starts a new line.
+
+    Until 2026-12-19 this read musicbrainzngs's INFO log records, the only signal
+    that library gave.
     """
 
     def __init__(self) -> None:
-        super().__init__(logging.INFO)
-        self._busy = threading.local()
-        self._last_line: tuple[int, int] | None = None  # (thread, retry) printed
+        self._last_line: tuple[int, int] | None = None  # (thread, attempt) printed
 
-    def _print_line(self, text: str, retry: int) -> None:
-        here = (threading.get_ident(), retry)
-        follows = self._last_line == (here[0], retry - 1)
+    def _print_line(self, text: str, attempt: int) -> None:
+        here = (threading.get_ident(), attempt)
+        follows = self._last_line == (here[0], attempt - 1)
         if follows and sys.stdout.isatty():
             sys.stdout.write("\x1b[1A\r\x1b[K")  # up one line, erase it
         print(f"   {text}", flush=True)
         self._last_line = here
 
-    def emit(self, record: logging.LogRecord) -> None:
-        try:
-            msg = record.getMessage()
-            m = _RETRY_RE.match(msg)
-            if m is None:
-                # The cause is logged immediately before the retry, on the same
-                # thread: "HTTP error 503", "unknown HTTP error 429", "socket timeout".
-                self._busy.http = "HTTP error" in msg
-                return
-            text = retry_notice_text(
-                int(m.group(1)), busy=getattr(self._busy, "http", False)
-            )
-            from cdda2img.terminal_ui import active_ui
+    def __call__(self, attempt: int, attempts: int, busy: bool) -> None:
+        text = retry_notice_text(attempt, attempts, busy=busy)
+        from cdda2img.terminal_ui import active_ui
 
-            ui = active_ui()
-            if ui is not None and not ui.is_paused():
-                ui.set_status_text(text)
-                self._last_line = None
-            else:
-                self._print_line(text, int(m.group(1)))
-        except Exception:
-            self.handleError(record)
-
-    def handleError(self, record: logging.LogRecord) -> None:
-        """Swallow, like ``TuiLogHandler``: a traceback on stderr would strand a TUI
-        frame, and a missing notice is cosmetic."""
+        ui = active_ui()
+        if ui is not None and not ui.is_paused():
+            ui.set_status_text(text)
+            self._last_line = None
+        else:
+            self._print_line(text, attempt)
 
 
 _LEAD_IN_SECTORS = 150  # standard 2-second Red Book lead-in

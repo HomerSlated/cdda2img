@@ -218,3 +218,18 @@ def test_a_discogs_url_s_releases_alike(monkeypatch) -> None:
     )
     assert a == b
     assert a and FAME in a
+
+
+def test_a_release_group_s_discogs_master_alike(monkeypatch) -> None:
+    """Not vacuous: Tracy Chapman's group links Discogs master 105802 (Fame's
+    links none, so the case above compares None with None)."""
+    rg = "a738bdf1-f610-30aa-9ae7-9a4f90d6f2d7"
+    translated = mb_json.entity("release-group", _json("rg_tracy_urls"))
+    a, b = _both(
+        monkeypatch,
+        "get_release_group_by_id",
+        "rg_tracy_urls",
+        translated,
+        lambda: mb_lookup.discogs_master_of_release_group(rg),
+    )
+    assert a == b == 105802

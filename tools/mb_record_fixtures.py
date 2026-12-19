@@ -33,6 +33,7 @@ GAP_S = 2.5
 FAME_DISC = "80RvF8TqaVGlOS3F2TLyhxTyV8o-"
 FAME = "c38c1dbf-0edb-4a77-a39a-a6c6eac4e459"
 FAME_RG = "06b6db80-51ef-3d21-81e1-150c246fc6c9"
+TRACY_RG = "a738bdf1-f610-30aa-9ae7-9a4f90d6f2d7"  # links Discogs master 105802
 FAME_T1 = None  # filled from the release: track 1's recording
 PLATINUM = "de5a11c6-3056-4194-ae91-eecf92a1558c"  # three CDs
 DISC_INC = [
@@ -77,6 +78,11 @@ CASES: dict[str, tuple] = {
         ),
         f"release-group/{FAME_RG}",
         {"inc": "artists+url-rels"},
+    ),
+    "rg_tracy_urls": (
+        lambda: musicbrainzngs.get_release_group_by_id(TRACY_RG, includes=["url-rels"]),
+        f"release-group/{TRACY_RG}",
+        {"inc": "url-rels"},
     ),
     "rg_fame_releases": (
         lambda: musicbrainzngs.get_release_group_by_id(FAME_RG, includes=["releases"]),

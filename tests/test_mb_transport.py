@@ -78,7 +78,7 @@ class _Net:
 
 def test_a_request_is_json_with_our_user_agent(monkeypatch) -> None:
     net = _Net(monkeypatch, [{"id": "c38c1dbf", "title": "Fame"}])
-    out = mb_client.json_get_release_by_id("c38c1dbf", includes=["media", "url-rels"])
+    out = mb_client.get_release_by_id("c38c1dbf", includes=["media", "url-rels"])
     assert out == {"release": {"id": "c38c1dbf", "title": "Fame"}}
     assert net.query() == {"inc": ["media+url-rels"], "fmt": ["json"]}
     assert net.requests[0].get_header("User-agent") == "cdda2img/9.9 ( test )"
@@ -168,9 +168,7 @@ def test_the_slot_is_not_held_across_a_request(monkeypatch) -> None:
 def test_an_unknown_disc_id_is_a_404_not_a_cd_stub(monkeypatch) -> None:
     net = _Net(monkeypatch, [_http_error(404)])
     with pytest.raises(mb_client.ResponseError):
-        mb_client.json_get_releases_by_discid(
-            "aaaaaaaaaaaaaaaaaaaaaaaaaaa-", ["artists"]
-        )
+        mb_client.get_releases_by_discid("aaaaaaaaaaaaaaaaaaaaaaaaaaa-", ["artists"])
     assert net.query()["cdstubs"] == ["no"]
 
 
@@ -195,5 +193,5 @@ def test_a_search_query_is_built_as_musicbrainzngs_built_it(
     )
     ngs.search_releases(*args, limit=5, **fields)
     net = _Net(monkeypatch, [{"releases": [], "count": 0}])
-    mb_client.json_search_releases(*args, limit=5, **fields)  # type: ignore[parameter-already-assigned]
+    mb_client.search_releases(*args, limit=5, **fields)  # type: ignore[parameter-already-assigned]
     assert net.query()["query"] == [seen["query"]]

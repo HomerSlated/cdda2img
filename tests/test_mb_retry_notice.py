@@ -1,31 +1,21 @@
-"""The MusicBrainz retry notice: why a lookup is taking minutes, in 26 characters.
+"""The MusicBrainz retry notice: why a lookup is taking longer, in 26 characters.
 
-musicbrainzngs retries a timed-out or 5xx request 8 times inside ``_safe_read``,
-sleeping 2..14 s between attempts, and that count is a private default with no
-public setter. A request therefore takes 56 s to fail when every attempt gets a
-503 (measured), and ~5 minutes when the connection stalls, and
-until 2026-09-13 the only sign was a spinner. The library does log each retry, at
-INFO, straight after a record naming the cause; ``mb_lookup.RetryNotice`` turns
-those into a status line.
-
-The first two tests are controls on the LIBRARY, not on us: the notice is built on
-its log strings and its retry count, and if either changes these fail rather than
-the notice silently going quiet or counting to the wrong number.
+Since 2026-12-19 our own transport retries (``mb_client``: 3 attempts, waiting as
+long as ``Retry-After`` says) and calls ``mb_client.on_retry`` before each wait;
+``mb_lookup.RetryNotice`` is that hook. Until then it read musicbrainzngs's INFO
+log records (8 attempts, 2..14 s sleeps), the only signal that library gave.
 """
 
 from __future__ import annotations
 
-import inspect
 import io
 import logging
-import socket
 import sys
 import threading
 
-import musicbrainzngs.musicbrainz as mbz  # type: ignore[import-untyped]
 import pytest
 
-from cdda2img import mb_lookup, terminal_ui
+from cdda2img import mb_client, mb_lookup, terminal_ui
 
 
 class _FakeUI:
@@ -40,82 +30,20 @@ class _FakeUI:
         self.texts.append(text)
 
 
-def _rec(msg: str) -> logging.LogRecord:
-    return logging.LogRecord(
-        "musicbrainzngs", logging.INFO, __file__, 1, msg, None, None
-    )
-
-
-def test_the_library_still_makes_eight_attempts() -> None:
-    params = inspect.signature(mbz._safe_read).parameters
-    assert params["max_retries"].default == mb_lookup.MB_ATTEMPTS
-
-
-def test_the_library_logs_the_cause_then_the_retry(caplog) -> None:
-    class _Resp:
-        def read(self) -> bytes:
-            return b"ok"
-
-    class _Opener:
-        calls = 0
-
-        def open(self, _req: object, _body: object = None) -> _Resp:
-            self.calls += 1
-            if self.calls == 1:
-                msg = "timed out"
-                raise socket.timeout(msg)
-            return _Resp()
-
-    with caplog.at_level(logging.INFO, logger="musicbrainzngs"):
-        body = mbz._safe_read(_Opener(), object(), max_retries=2, retry_delay_delta=0.0)
-    assert body == b"ok"
-    msgs = [r.getMessage() for r in caplog.records if r.name == "musicbrainzngs"]
-    assert msgs == ["socket timeout", "retrying after delay (#1)"]
-
-
-@pytest.mark.parametrize(
-    ("cause", "retry", "text"),
-    [
-        ("socket timeout", 1, "MusicBrainz slow: try 2/8"),
-        ("HTTP error 503", 2, "MusicBrainz busy: try 3/8"),
-        ("unknown HTTP error 429", 1, "MusicBrainz busy: try 2/8"),
-    ],
-)
-def test_a_running_tui_shows_the_notice_as_its_status(
-    monkeypatch, cause: str, retry: int, text: str
-) -> None:
+def test_a_running_tui_shows_the_notice_in_its_status(monkeypatch, capsys) -> None:
     ui = _FakeUI()
     monkeypatch.setattr(terminal_ui, "_ACTIVE", ui)
-    h = mb_lookup.RetryNotice()
-    h.handle(_rec(cause))
-    h.handle(_rec(f"retrying after delay (#{retry})"))
-    assert ui.texts == [text]
+    mb_lookup.RetryNotice()(2, 3, True)
+    assert ui.texts == ["MusicBrainz busy: try 2/3"]
+    assert capsys.readouterr().out == ""
 
 
-def test_without_a_tui_the_notice_is_its_own_line(monkeypatch, capsys) -> None:
-    monkeypatch.setattr(terminal_ui, "_ACTIVE", None)
-    h = mb_lookup.RetryNotice()
-    h.handle(_rec("socket timeout"))
-    h.handle(_rec("retrying after delay (#1)"))
-    assert capsys.readouterr().out == "   MusicBrainz slow: try 2/8\n"
-
-
-def test_a_paused_tui_gets_a_line_not_a_status(monkeypatch, capsys) -> None:
-    """Paused means a menu owns the terminal; writing a line is safe, and a status
-    update would be invisible until resume."""
+def test_a_paused_tui_gets_a_line_instead(monkeypatch, capsys) -> None:
     ui = _FakeUI(paused=True)
     monkeypatch.setattr(terminal_ui, "_ACTIVE", ui)
-    mb_lookup.RetryNotice().handle(_rec("retrying after delay (#1)"))
+    mb_lookup.RetryNotice()(2, 3, False)
     assert ui.texts == []
-    assert "MusicBrainz slow: try 2/8" in capsys.readouterr().out
-
-
-def test_other_library_records_produce_no_notice(monkeypatch, capsys) -> None:
-    ui = _FakeUI()
-    monkeypatch.setattr(terminal_ui, "_ACTIVE", ui)
-    mb_lookup.RetryNotice().handle(_rec("GET request for https://musicbrainz.org/"))
-    assert ui.texts == []
-    assert capsys.readouterr().out == ""
+    assert capsys.readouterr().out == "   MusicBrainz slow: try 2/3\n"
 
 
 @pytest.mark.parametrize("busy", [True, False])
@@ -123,8 +51,9 @@ def test_every_notice_fits_the_status_column_of_an_80_column_terminal(
     busy: bool,
 ) -> None:
     budget = max(8, (80 - 1) // 3)  # TerminalUI._build: cols = width - 1; cols // 3
-    for retry in range(1, mb_lookup.MB_ATTEMPTS):
-        assert len(mb_lookup.retry_notice_text(retry, busy=busy)) <= budget
+    for attempt in range(2, mb_client.MAX_ATTEMPTS + 1):
+        text = mb_lookup.retry_notice_text(attempt, mb_client.MAX_ATTEMPTS, busy=busy)
+        assert len(text) <= budget
 
 
 def test_set_status_text_keeps_progress_and_detail() -> None:
@@ -132,9 +61,9 @@ def test_set_status_text_keeps_progress_and_detail() -> None:
     ui = object.__new__(terminal_ui.TerminalUI)
     ui._slk = threading.Lock()
     ui._status, ui._prog, ui._detail = "Querying MusicBrainz…", -1.0, "(1/2)"
-    ui.set_status_text("MusicBrainz slow: try 2/8")
+    ui.set_status_text("MusicBrainz slow: try 2/3")
     assert (ui._status, ui._prog, ui._detail) == (
-        "MusicBrainz slow: try 2/8",
+        "MusicBrainz slow: try 2/3",
         -1.0,
         "(1/2)",
     )
@@ -142,36 +71,32 @@ def test_set_status_text_keeps_progress_and_detail() -> None:
 
 @pytest.fixture
 def _clean_logging():
-    root, mb = logging.getLogger(), logging.getLogger("musicbrainzngs")
-    saved = (root.handlers[:], root.level, mb.handlers[:], mb.level)
-    yield root, mb
-    root.handlers[:], mb.handlers[:] = saved[0], saved[2]
+    root = logging.getLogger()
+    saved = (root.handlers[:], root.level, mb_client.on_retry)
+    yield root
+    root.handlers[:] = saved[0]
     root.setLevel(saved[1])
-    mb.setLevel(saved[3])
+    mb_client.on_retry = saved[2]
 
 
-def test_the_entry_point_shows_the_notice_and_keeps_the_chatter_off_the_terminal(
+def test_the_entry_point_installs_the_notice_once(
     _clean_logging, monkeypatch, capsys
 ) -> None:
-    """Lowering the musicbrainzngs logger to INFO is what lets the notice see the
-    retries, and it also lets every INFO record propagate to the terminal handler,
-    which ignores the root's level. The negative half: stderr stays empty."""
     from cdda2img.cdda2img import _install_log_handler
 
-    root, mb = _clean_logging
-    root.handlers[:], mb.handlers[:] = [], []
-    root.setLevel(logging.WARNING)
-    mb.setLevel(logging.NOTSET)
+    root = _clean_logging
+    root.handlers[:] = []
     monkeypatch.setattr(terminal_ui, "_ACTIVE", None)
-
     _install_log_handler(verbose=False)
-    _install_log_handler(verbose=False)  # a second install must not double the notice
-    assert sum(isinstance(h, mb_lookup.RetryNotice) for h in mb.handlers) == 1
-
-    mb.info("socket timeout")
-    mb.info("retrying after delay (#1)")
+    first = mb_client.on_retry
+    _install_log_handler(verbose=False)  # a second install replaces, never doubles
+    assert isinstance(mb_client.on_retry, mb_lookup.RetryNotice)
+    assert mb_client.on_retry is not first
+    mb_client.on_retry(2, 3, False)
+    # The transport's own INFO record of the retry stays off the terminal.
+    logging.getLogger("cdda2img.mb_client").info("MusicBrainz x: HTTP 503; retrying")
     captured = capsys.readouterr()
-    assert captured.out == "   MusicBrainz slow: try 2/8\n"
+    assert captured.out == "   MusicBrainz slow: try 2/3\n"
     assert captured.err == ""
 
 
@@ -180,26 +105,20 @@ class _Tty(io.StringIO):
         return True
 
 
-def _retries(h: mb_lookup.RetryNotice, *nums: int) -> None:
-    h.handle(_rec("HTTP error 503"))
-    for n in nums:
-        h.handle(_rec(f"retrying after delay (#{n})"))
-
-
 def test_on_a_terminal_one_request_keeps_one_line(monkeypatch) -> None:
     """kgr, 2026-11-27: create printed 26 lines for six stalled requests."""
     monkeypatch.setattr(terminal_ui, "_ACTIVE", None)
     out = _Tty()
     monkeypatch.setattr(sys, "stdout", out)
     h = mb_lookup.RetryNotice()
-    _retries(h, 1, 2, 3)  # one request: 2/8, 3/8, 4/8 on one line
-    _retries(h, 1)  # the next request: a line of its own
+    h(2, 3, True)  # one request: 2/3 then 3/3 on one line
+    h(3, 3, True)
+    h(2, 3, True)  # the next request: a line of its own
     up = "\x1b[1A\r\x1b[K"
     assert out.getvalue() == (
-        "   MusicBrainz busy: try 2/8\n"
-        f"{up}   MusicBrainz busy: try 3/8\n"
-        f"{up}   MusicBrainz busy: try 4/8\n"
-        "   MusicBrainz busy: try 2/8\n"
+        "   MusicBrainz busy: try 2/3\n"
+        f"{up}   MusicBrainz busy: try 3/3\n"
+        "   MusicBrainz busy: try 2/3\n"
     )
 
 
@@ -207,7 +126,37 @@ def test_off_a_terminal_every_retry_is_a_line(monkeypatch, capsys) -> None:
     """The control: a log file or pipe gets no cursor movement."""
     monkeypatch.setattr(terminal_ui, "_ACTIVE", None)
     h = mb_lookup.RetryNotice()
-    _retries(h, 1, 2)
+    h(2, 3, True)
+    h(3, 3, True)
     assert capsys.readouterr().out == (
-        "   MusicBrainz busy: try 2/8\n   MusicBrainz busy: try 3/8\n"
+        "   MusicBrainz busy: try 2/3\n   MusicBrainz busy: try 3/3\n"
     )
+
+
+def test_the_transport_calls_the_notice_before_each_retry(monkeypatch) -> None:
+    """End to end on a fake network: two 503s, then an answer."""
+    import email.message
+    import urllib.error
+
+    calls: list[tuple[int, int, bool]] = []
+    answers = iter([503, 503, None])
+    n = mb_client.MAX_ATTEMPTS
+
+    class _Resp(io.BytesIO):
+        def __enter__(self):  # type: ignore[no-untyped-def]
+            return self
+
+        def __exit__(self, *exc):  # type: ignore[no-untyped-def]
+            return False
+
+    def urlopen(req, timeout):  # type: ignore[no-untyped-def]
+        code = next(answers)
+        if code is None:
+            return _Resp(b"{}")
+        raise urllib.error.HTTPError("u", code, "busy", email.message.Message(), None)
+
+    monkeypatch.setattr(mb_client, "_urlopen", urlopen)
+    monkeypatch.setattr(mb_client, "_sleep", lambda _s: None)
+    monkeypatch.setattr(mb_client, "on_retry", lambda *a: calls.append(a))
+    mb_client.get_json("release/x", {})
+    assert calls == [(2, n, True), (3, n, True)]

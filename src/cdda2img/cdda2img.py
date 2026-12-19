@@ -10320,24 +10320,18 @@ def _install_log_handler(*, verbose: bool) -> None:
         # at default verbosity these are notices to an operator watching a rip,
         # not a trace to correlate after the fact.
         handler.setFormatter(logging.Formatter("  %(levelname)s: %(message)s"))
-        # The root level alone no longer filters everything: the musicbrainzngs
-        # logger is lowered to INFO below, and propagation to root handlers ignores
-        # the root logger's level. Without this its retry chatter would print.
+        # WARNING+ only: a logger set lower elsewhere still propagates its INFO
+        # records here, since propagation ignores the root logger's level.
         handler.setLevel(logging.WARNING)
     root.addHandler(handler)
 
-    # MusicBrainz retry notice. musicbrainzngs retries a stalled request 8 times
-    # (56 s against fast 503s, ~5 min when the connection stalls) with no public
-    # knob, and says so only at INFO. The notice
-    # turns those records into a short status line (mb_lookup.RetryNotice). The
-    # logger is lowered to INFO only if nothing already set it lower (--verbose).
+    # MusicBrainz retry notice: mb_client calls it before each retry's wait
+    # (mb_lookup.RetryNotice). Replacing it, not adding one, keeps a second
+    # install from doubling the notice.
+    from cdda2img import mb_client
     from cdda2img.mb_lookup import RetryNotice
 
-    mb_log = logging.getLogger("musicbrainzngs")
-    if mb_log.getEffectiveLevel() > logging.INFO:
-        mb_log.setLevel(logging.INFO)
-    mb_log.handlers[:] = [h for h in mb_log.handlers if not isinstance(h, RetryNotice)]
-    mb_log.addHandler(RetryNotice())
+    mb_client.on_retry = RetryNotice()
 
 
 def _dispatch_reporting_aborts(args: argparse.Namespace) -> int:

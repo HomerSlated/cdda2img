@@ -1,0 +1,141 @@
+{
+  "body": {
+    "disambiguation": "",
+    "first-release-date": "1988-04-05",
+    "id": "a738bdf1-f610-30aa-9ae7-9a4f90d6f2d7",
+    "primary-type": "Album",
+    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+    "relations": [
+      {
+        "attribute-ids": {},
+        "attribute-values": {},
+        "attributes": [],
+        "begin": null,
+        "direction": "forward",
+        "end": null,
+        "ended": false,
+        "source-credit": "",
+        "target-credit": "",
+        "target-type": "url",
+        "type": "allmusic",
+        "type-id": "a50a1d20-2b20-4d2c-9a29-eb771dd78386",
+        "url": {
+          "id": "c0330186-a777-41bc-82c7-2e7945c26c92",
+          "resource": "https://www.allmusic.com/album/mw0000199023"
+        }
+      },
+      {
+        "attribute-ids": {},
+        "attribute-values": {},
+        "attributes": [],
+        "begin": null,
+        "direction": "forward",
+        "end": null,
+        "ended": false,
+        "source-credit": "",
+        "target-credit": "",
+        "target-type": "url",
+        "type": "discogs",
+        "type-id": "99e550f3-5ab4-3110-b5b9-fe01d970b126",
+        "url": {
+          "id": "81334f36-b44c-468f-b440-930be313542e",
+          "resource": "https://www.discogs.com/master/105802"
+        }
+      },
+      {
+        "attribute-ids": {},
+        "attribute-values": {},
+        "attributes": [],
+        "begin": null,
+        "direction": "forward",
+        "end": null,
+        "ended": false,
+        "source-credit": "",
+        "target-credit": "",
+        "target-type": "url",
+        "type": "lyrics",
+        "type-id": "156344d3-da8b-40c6-8b10-7b1c22727124",
+        "url": {
+          "id": "86e3d051-218a-4912-a168-5318142322fc",
+          "resource": "https://genius.com/albums/Tracy-chapman/Tracy-chapman"
+        }
+      },
+      {
+        "attribute-ids": {},
+        "attribute-values": {},
+        "attributes": [],
+        "begin": null,
+        "direction": "forward",
+        "end": null,
+        "ended": false,
+        "source-credit": "",
+        "target-credit": "",
+        "target-type": "url",
+        "type": "other databases",
+        "type-id": "38320e40-9f4a-3ae7-8cb2-3f3c9c5d856d",
+        "url": {
+          "id": "15e9ba34-cc53-47f0-a93a-f8972c4e1b72",
+          "resource": "https://rateyourmusic.com/release/album/tracy_chapman/tracy_chapman/"
+        }
+      },
+      {
+        "attribute-ids": {},
+        "attribute-values": {},
+        "attributes": [],
+        "begin": null,
+        "direction": "forward",
+        "end": null,
+        "ended": false,
+        "source-credit": "",
+        "target-credit": "",
+        "target-type": "url",
+        "type": "other databases",
+        "type-id": "38320e40-9f4a-3ae7-8cb2-3f3c9c5d856d",
+        "url": {
+          "id": "fbcc5527-cbef-45ae-abe8-9c8eb90c3af4",
+          "resource": "https://www.offiziellecharts.de/charts/album-details-740"
+        }
+      },
+      {
+        "attribute-ids": {},
+        "attribute-values": {},
+        "attributes": [],
+        "begin": null,
+        "direction": "forward",
+        "end": null,
+        "ended": false,
+        "source-credit": "",
+        "target-credit": "",
+        "target-type": "url",
+        "type": "other databases",
+        "type-id": "38320e40-9f4a-3ae7-8cb2-3f3c9c5d856d",
+        "url": {
+          "id": "f2027f02-34fa-4206-9a1f-301d91762261",
+          "resource": "http://www.musik-sammler.de/album/37521"
+        }
+      },
+      {
+        "attribute-ids": {},
+        "attribute-values": {},
+        "attributes": [],
+        "begin": null,
+        "direction": "forward",
+        "end": null,
+        "ended": false,
+        "source-credit": "",
+        "target-credit": "",
+        "target-type": "url",
+        "type": "wikidata",
+        "type-id": "b988d08c-5d86-4a57-9557-c83b399e3580",
+        "url": {
+          "id": "46e53ce0-1402-4e11-8b2f-a1ea1c26bf02",
+          "resource": "https://www.wikidata.org/wiki/Q129804"
+        }
+      }
+    ],
+    "secondary-type-ids": [],
+    "secondary-types": [],
+    "title": "Tracy Chapman"
+  },
+  "status": 200
+}

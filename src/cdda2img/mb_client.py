@@ -6,8 +6,9 @@ from XML: ``release-list``, ``medium-list``, ...), so the callers' parsers and
 their tests stay as they are while the backend changes underneath, one function
 at a time, to our own JSON client.
 
-Stage 1 (this version): every function hands the call to musicbrainzngs, so
-nothing behaves differently; the callers and the tests' patches point here.
+Since stage 4 (2026-12-19) every function is our own: JSON over urllib
+(:func:`get_json`), translated by ``mb_json`` into musicbrainzngs's shapes and
+checked against its parse of the same requests (``tests/test_mb_json.py``).
 
 The errors are musicbrainzngs's own classes for now. Callers catch
 ``ResponseError`` (the server answered with an error status; ``cause.code`` is
@@ -52,46 +53,10 @@ def configure(app: str, version: str, contact: str | None) -> None:
     a library default change is never inherited)."""
     global _user_agent
     _user_agent = f"{app}/{version} ( {contact} )" if contact else f"{app}/{version}"
-    musicbrainzngs.set_useragent(app, version, contact)
-    musicbrainzngs.set_rate_limit(
-        limit_or_interval=RATE_LIMIT_INTERVAL_S, new_requests=1
-    )
-
-
-def get_releases_by_discid(*args: Any, **kwargs: Any) -> dict:
-    return musicbrainzngs.get_releases_by_discid(*args, **kwargs)
-
-
-def get_release_by_id(*args: Any, **kwargs: Any) -> dict:
-    return musicbrainzngs.get_release_by_id(*args, **kwargs)
-
-
-def get_release_group_by_id(*args: Any, **kwargs: Any) -> dict:
-    return musicbrainzngs.get_release_group_by_id(*args, **kwargs)
-
-
-def get_recording_by_id(*args: Any, **kwargs: Any) -> dict:
-    return musicbrainzngs.get_recording_by_id(*args, **kwargs)
-
-
-def get_recordings_by_isrc(*args: Any, **kwargs: Any) -> dict:
-    return musicbrainzngs.get_recordings_by_isrc(*args, **kwargs)
-
-
-def browse_releases(*args: Any, **kwargs: Any) -> dict:
-    return musicbrainzngs.browse_releases(*args, **kwargs)
-
-
-def browse_urls(*args: Any, **kwargs: Any) -> dict:
-    return musicbrainzngs.browse_urls(*args, **kwargs)
-
-
-def search_releases(*args: Any, **kwargs: Any) -> dict:
-    return musicbrainzngs.search_releases(*args, **kwargs)
 
 
 # ---------------------------------------------------------------------------
-# Our own transport (stage 3): JSON over urllib, one request a second
+# The transport: JSON over urllib, one request a second
 # ---------------------------------------------------------------------------
 #
 # What it fixes (TODO "Replace musicbrainzngs"): musicbrainzngs retries 8 times
@@ -101,8 +66,14 @@ def search_releases(*args: Any, **kwargs: Any) -> dict:
 # DNS or TLS failure; and it judges includes client-side.
 
 BASE_URL = "https://musicbrainz.org/ws/2/"
-#: Attempts per request: the first and two retries.
-MAX_ATTEMPTS = 3
+#: Attempts per request. Three were too few (2026-12-19): replaying the Tracy
+#: Chapman archives, one group lookup met three 503s in a row and the Discogs
+#: master went missing, which musicbrainzngs's 8 attempts had found. At about 30%
+#: of requests answered 503 (``x-ratelimit-zone: global``), three in a row is
+#: 2.7% of requests and a rip makes dozens; eight is 0.007%. The waits are what
+#: got shorter: ``Retry-After`` (MusicBrainz says 1 s) floored at 2 s, so eight
+#: attempts cost ~17 s at worst where musicbrainzngs's fixed sleeps cost 56 s.
+MAX_ATTEMPTS = 8
 #: Statuses worth asking again: MusicBrainz's rate limiter and overload (503,
 #: ``x-ratelimit-zone: global``), 429, and a gateway that lost its upstream.
 RETRY_STATUSES = frozenset({429, 502, 503, 504})
@@ -229,9 +200,7 @@ def _inc(includes: list[str] | None) -> dict[str, str]:
     return {"inc": "+".join(includes)} if includes else {}
 
 
-def json_get_releases_by_discid(
-    disc_id: str, includes: list[str] | None = None
-) -> dict:
+def get_releases_by_discid(disc_id: str, includes: list[str] | None = None) -> dict:
     # cdstubs=no: an unknown disc ID is a 404, as musicbrainzngs's callers expect
     # ([] = not known); a CD stub is not a release.
     return mb_json.disc(
@@ -239,25 +208,25 @@ def json_get_releases_by_discid(
     )
 
 
-def json_get_release_by_id(release_id: str, includes: list[str] | None = None) -> dict:
+def get_release_by_id(release_id: str, includes: list[str] | None = None) -> dict:
     return mb_json.entity("release", get_json(f"release/{release_id}", _inc(includes)))
 
 
-def json_get_release_group_by_id(rg_id: str, includes: list[str] | None = None) -> dict:
+def get_release_group_by_id(rg_id: str, includes: list[str] | None = None) -> dict:
     return mb_json.entity(
         "release-group", get_json(f"release-group/{rg_id}", _inc(includes))
     )
 
 
-def json_get_recording_by_id(rec_id: str, includes: list[str] | None = None) -> dict:
+def get_recording_by_id(rec_id: str, includes: list[str] | None = None) -> dict:
     return mb_json.entity("recording", get_json(f"recording/{rec_id}", _inc(includes)))
 
 
-def json_get_recordings_by_isrc(isrc: str, includes: list[str] | None = None) -> dict:
+def get_recordings_by_isrc(isrc: str, includes: list[str] | None = None) -> dict:
     return mb_json.isrc(get_json(f"isrc/{isrc}", _inc(includes)))
 
 
-def json_browse_releases(
+def browse_releases(
     *,
     includes: list[str] | None = None,
     limit: int | None = None,
@@ -274,13 +243,11 @@ def json_browse_releases(
     return mb_json.browse("release", get_json("release", {**params, **_inc(includes)}))
 
 
-def json_browse_urls(resource: str, includes: list[str] | None = None) -> dict:
+def browse_urls(resource: str, includes: list[str] | None = None) -> dict:
     return mb_json.url(get_json("url", {"resource": resource, **_inc(includes)}))
 
 
-def json_search_releases(
-    query: str = "", limit: int | None = None, **fields: str
-) -> dict:
+def search_releases(query: str = "", limit: int | None = None, **fields: str) -> dict:
     """musicbrainzngs's query building, kept: with no fields *query* is Lucene
     as given; each field ``key:(value)``, lower-cased and escaped."""
     parts = []

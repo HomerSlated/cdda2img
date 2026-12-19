@@ -1,0 +1,53 @@
+{
+  "release-group": {
+    "first-release-date": "1988-04-05",
+    "id": "a738bdf1-f610-30aa-9ae7-9a4f90d6f2d7",
+    "primary-type": "Album",
+    "title": "Tracy Chapman",
+    "type": "Album",
+    "url-relation-list": [
+      {
+        "direction": "forward",
+        "target": "https://www.allmusic.com/album/mw0000199023",
+        "type": "allmusic",
+        "type-id": "a50a1d20-2b20-4d2c-9a29-eb771dd78386"
+      },
+      {
+        "direction": "forward",
+        "target": "https://www.discogs.com/master/105802",
+        "type": "discogs",
+        "type-id": "99e550f3-5ab4-3110-b5b9-fe01d970b126"
+      },
+      {
+        "direction": "forward",
+        "target": "https://genius.com/albums/Tracy-chapman/Tracy-chapman",
+        "type": "lyrics",
+        "type-id": "156344d3-da8b-40c6-8b10-7b1c22727124"
+      },
+      {
+        "direction": "forward",
+        "target": "https://rateyourmusic.com/release/album/tracy_chapman/tracy_chapman/",
+        "type": "other databases",
+        "type-id": "38320e40-9f4a-3ae7-8cb2-3f3c9c5d856d"
+      },
+      {
+        "direction": "forward",
+        "target": "https://www.offiziellecharts.de/charts/album-details-740",
+        "type": "other databases",
+        "type-id": "38320e40-9f4a-3ae7-8cb2-3f3c9c5d856d"
+      },
+      {
+        "direction": "forward",
+        "target": "http://www.musik-sammler.de/album/37521",
+        "type": "other databases",
+        "type-id": "38320e40-9f4a-3ae7-8cb2-3f3c9c5d856d"
+      },
+      {
+        "direction": "forward",
+        "target": "https://www.wikidata.org/wiki/Q129804",
+        "type": "wikidata",
+        "type-id": "b988d08c-5d86-4a57-9557-c83b399e3580"
+      }
+    ]
+  }
+}

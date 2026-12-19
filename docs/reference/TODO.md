@@ -88,7 +88,18 @@ F1-F12 with kgr's rulings (F1, F4, F11, F12 built; F3, F9 removed; F2, F7 no cha
 *Nevermind* (no tags, meaningless names; interactive and `--auto`), *Toca* (digital) and
 *The Platinum Collection* (three CDs, discs 20/18/19). As built: §14.10-§14.12.
 
-### 📋 QUEUED — Replace musicbrainzngs with our own MusicBrainz JSON client (kgr, 2026-11-26)
+### 🚧 IN PROGRESS — Replace musicbrainzngs with our own MusicBrainz JSON client (kgr, 2026-11-26)
+
+**Status 2026-12-19 (kgr: next priority; MusicBrainz's switchover is done and "busy" got much worse).**
+Built in stages, each with the suite green: (1) `mb_client.py`, the one door, musicbrainzngs underneath;
+(2) `mb_json.py`, JSON translated into musicbrainzngs's shapes, checked against its parse of the same
+requests on recorded fixtures (`tests/test_mb_json.py`); (3) the transport (`mb_client.get_json`);
+(4) the switch, replayed on the four rip archives before and after. **Departure from the shape below:**
+the parsers were NOT rewritten; JSON is translated into the dicts they already read, which fixes "busy"
+at a fraction of the risk (native JSON parsers can come later, or in the Rust port). Left: (5) drop
+musicbrainzngs (its exception classes are still borrowed; `tools/compare_mb_discogs.py` still imports
+it; `test_mb_transport`'s search-query check compares against it); record the two search fixtures when
+MusicBrainz's search answers (every search answered 503 on 2026-12-19).
 
 **Not before 2026-12-03** (kgr: wait a week, to let MusicBrainz's search-service changes
 of 2026-11-30 settle). Research: `private/research/incoming/musicbrainzngs-and-mb-api-health.md`
