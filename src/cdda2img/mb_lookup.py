@@ -62,7 +62,7 @@ class MBLookupError(RuntimeError):
         self.reason = reason
 
 
-def _mb_error_reason(exc: Exception) -> str:
+def _mb_error_reason(exc: BaseException) -> str:
     """The HTTP status behind a musicbrainzngs error, or ``"network"``.
 
     After exhausting its retries musicbrainzngs raises ``NetworkError`` with the
