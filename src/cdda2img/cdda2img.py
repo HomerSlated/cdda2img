@@ -6405,13 +6405,31 @@ def _claim_by_mcn(
 ) -> RBIDisc:
     """Unattended, exactly one candidate's barcode equals the burned-in MCN: the
     pressing is claimed (kgr, 2026-11-28: "auto can claim it as an exact
-    match"). Its Discogs release is its one pair, when the search found exactly
-    one and was complete; else the master only (§12 D7).
-    PROV ``release_selection=mcn``."""
+    match"). Its Discogs release is the one MusicBrainz links that pressing to
+    (kgr, 2026-12-19: *Fame*'s claimed c38c1dbf links Discogs 6564157, while its
+    catalogue number matched 35 Discogs versions and left the master only); else
+    its one pair, when the search found exactly one and was complete; else the
+    master only (§12 D7). PROV ``release_selection=mcn``."""
+    from cdda2img import discogs_lookup
     from cdda2img.resolver_adapter import apply_menu_selection
 
     own = {k: v for k, v in pairs.items() if k[0] == meta.mb_release_id}
-    if len(own) == 1 and complete:
+    linked = next((d for (_m, d), ev in own.items() if ev == "mb_link"), None)
+    if (
+        linked is None
+        and not complete
+        and meta.mb_release_id
+        and discogs_lookup.is_available()
+    ):
+        # The link step was skipped (too many pressings) or cut short: ask about
+        # the claimed pressing alone. Never without Discogs: MusicBrainz's links
+        # alone make no pair (audit F1).
+        from cdda2img.mb_lookup import discogs_link_and_barcode
+
+        linked, _barcode = discogs_link_and_barcode(meta.mb_release_id)
+    if linked is not None:
+        disc = _take_pair(disc, provenance, meta, linked, "mb_link")
+    elif len(own) == 1 and complete:
         (_mbid, discogs_id), evidence = next(iter(own.items()))
         disc = _take_pair(disc, provenance, meta, discogs_id, evidence)
     else:

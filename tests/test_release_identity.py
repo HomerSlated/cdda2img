@@ -213,6 +213,79 @@ def test_an_mcn_claim_takes_the_pressing_s_one_discogs_pair(services) -> None:
     assert prov["discogs_release"] == "77"
 
 
+def _us_versions() -> list:
+    """Three Discogs versions carrying the US pressing's catalogue number, so its
+    field match finds three pairs and names none (*Fame*'s 35, in miniature)."""
+    return [
+        _v(rid, catno="9 25264-2", label="Warner Bros.", country="US", year="1985")
+        for rid in (77, 78, 79)
+    ]
+
+
+def test_an_mcn_claim_takes_its_own_discogs_link_among_many_pairs(services) -> None:
+    """kgr, 2026-12-19 (*Fame*): the MCN claimed c38c1dbf, which links Discogs
+    6564157, but its catalogue number matched 35 Discogs versions, so the rip
+    recorded the master only. The claimed pressing's own link now settles it."""
+    services.links = {"4c618c14": 78}
+    services.versions = _us_versions()
+    services.details = {78: _details(78, country="US", catno="9 25264-2")}
+    disc = _disc()
+    disc.catalog = "0075992526425"
+    prov: dict[str, str] = {}
+    disc = app._pair_unattended(disc, prov, BIA, "CD")
+    assert prov["release_selection"] == "mcn"
+    assert (disc.mb_release_id, disc.discogs_release_id) == ("4c618c14", 78)
+    assert prov["release_pair"] == "4c618c14|78:mb_link"
+    assert int(prov["release_pairs"]) >= 3
+
+
+def test_without_its_own_link_many_pairs_still_give_the_master_only(services) -> None:
+    # The control: the same pairs, no link from the claimed pressing.
+    services.links = {}
+    services.versions = _us_versions()
+    disc = _disc()
+    disc.catalog = "0075992526425"
+    prov: dict[str, str] = {}
+    disc = app._pair_unattended(disc, prov, BIA, "CD")
+    assert prov["release_selection"] == "mcn"
+    assert disc.discogs_release_id is None
+    assert prov["discogs_release"] == f"master_only:{_MASTER}"
+
+
+def test_a_skipped_link_step_asks_about_the_claimed_pressing_alone(
+    services, monkeypatch
+) -> None:
+    # More pressings than the link step asks about: one request, for the claim.
+    monkeypatch.setattr(app, "_PAIR_LINK_MAX", 0)
+    asked: list[str] = []
+    monkeypatch.setattr(
+        "cdda2img.mb_lookup.discogs_link_and_barcode",
+        lambda mbid: (asked.append(mbid) or (78 if mbid == "4c618c14" else None), None),
+    )
+    services.versions = _us_versions()
+    services.details = {78: _details(78, country="US", catno="9 25264-2")}
+    disc = _disc()
+    disc.catalog = "0075992526425"
+    prov: dict[str, str] = {}
+    disc = app._pair_unattended(disc, prov, BIA, "CD")
+    assert asked == ["4c618c14"]
+    assert disc.discogs_release_id == 78
+
+
+def test_without_discogs_the_claimed_pressing_s_link_makes_no_pair(
+    services, monkeypatch
+) -> None:
+    # Audit F1: MusicBrainz's links alone never make a pair.
+    monkeypatch.setattr("cdda2img.discogs_lookup.is_available", lambda: False)
+    services.links = {"4c618c14": 78}
+    disc = _disc()
+    disc.catalog = "0075992526425"
+    prov: dict[str, str] = {}
+    disc = app._pair_unattended(disc, prov, BIA, "CD")
+    assert prov["release_selection"] == "mcn"
+    assert disc.discogs_release_id is None
+
+
 @pytest.mark.parametrize(
     "mcn",
     [
