@@ -1,0 +1,39 @@
+{
+  "release-group": {
+    "artist-credit": [
+      {
+        "artist": {
+          "country": "US",
+          "disambiguation": "composer",
+          "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+          "name": "Michael Gore",
+          "sort-name": "Gore, Michael",
+          "type": "Person"
+        }
+      }
+    ],
+    "artist-credit-phrase": "Michael Gore",
+    "first-release-date": "1980-04-04",
+    "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+    "primary-type": "Album",
+    "secondary-type-list": [
+      "Soundtrack"
+    ],
+    "title": "Fame: The Original Soundtrack From the Motion Picture",
+    "type": "Soundtrack",
+    "url-relation-list": [
+      {
+        "direction": "forward",
+        "target": "https://www.discogs.com/master/112667",
+        "type": "discogs",
+        "type-id": "99e550f3-5ab4-3110-b5b9-fe01d970b126"
+      },
+      {
+        "direction": "forward",
+        "target": "https://www.wikidata.org/wiki/Q9239260",
+        "type": "wikidata",
+        "type-id": "b988d08c-5d86-4a57-9557-c83b399e3580"
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "body": {
+    "id": "706bb940-9583-4dc2-a047-90ef5cf739fc",
+    "relations": [
+      {
+        "attribute-ids": {},
+        "attribute-values": {},
+        "attributes": [],
+        "begin": null,
+        "direction": "backward",
+        "end": null,
+        "ended": false,
+        "release": {
+          "barcode": "3259180003425",
+          "country": "DE",
+          "date": "1983",
+          "disambiguation": "",
+          "id": "c38c1dbf-0edb-4a77-a39a-a6c6eac4e459",
+          "packaging": null,
+          "packaging-id": null,
+          "quality": "normal",
+          "release-events": [
+            {
+              "area": {
+                "disambiguation": "",
+                "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+                "iso-3166-1-codes": [
+                  "DE"
+                ],
+                "name": "Germany",
+                "sort-name": "Germany",
+                "type": null,
+                "type-id": null
+              },
+              "date": "1983"
+            }
+          ],
+          "status": null,
+          "status-id": null,
+          "text-representation": {
+            "language": "eng",
+            "script": "Latn"
+          },
+          "title": "Fame: The Original Soundtrack From the Motion Picture"
+        },
+        "source-credit": "",
+        "target-credit": "",
+        "target-type": "release",
+        "type": "discogs",
+        "type-id": "4a78823c-1c53-4176-a5f3-58026c76f2bc"
+      }
+    ],
+    "resource": "https://www.discogs.com/release/6564157"
+  },
+  "status": 200
+}

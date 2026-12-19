@@ -1,0 +1,6435 @@
+{
+  "release-count": 101,
+  "release-list": [
+    {
+      "barcode": "",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "5",
+        "front": "true"
+      },
+      "date": "1980-04-04",
+      "id": "9cb04f84-53d9-4ac8-9b0e-e915d182968f",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "12\" Vinyl",
+          "position": "1",
+          "track-count": 9,
+          "track-list": []
+        }
+      ],
+      "packaging": "Cardboard/Paper Sleeve",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-code-list": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "1980-04-04"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1980-04-04",
+        "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Soundtrack"
+        ],
+        "title": "Fame: The Original Soundtrack From the Motion Picture",
+        "type": "Soundtrack"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Fame: The Original Soundtrack From the Motion Picture"
+    },
+    {
+      "barcode": "",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "false",
+        "back": "false",
+        "count": "0",
+        "front": "false"
+      },
+      "date": "1980",
+      "id": "e11d28a4-ffd4-4eb4-95fb-b60d0ef672b3",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "12\" Vinyl",
+          "position": "1",
+          "track-count": 9,
+          "track-list": []
+        }
+      ],
+      "packaging": "Cardboard/Paper Sleeve",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "1980"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1980-04-04",
+        "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Soundtrack"
+        ],
+        "title": "Fame: The Original Soundtrack From the Motion Picture",
+        "type": "Soundtrack"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Fame : Bande originale du film"
+    },
+    {
+      "barcode": "",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "1980",
+      "id": "dfb44f8a-c04c-41b9-a7cc-fb0043573937",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "12\" Vinyl",
+          "position": "1",
+          "track-count": 9,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-code-list": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States"
+          },
+          "date": "1980"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1980-04-04",
+        "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Soundtrack"
+        ],
+        "title": "Fame: The Original Soundtrack From the Motion Picture",
+        "type": "Soundtrack"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Fame: The Original Soundtrack From the Motion Picture"
+    },
+    {
+      "barcode": "042280003425",
+      "country": "DE",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "9",
+        "front": "true"
+      },
+      "date": "1980",
+      "id": "2ef7c278-1862-47b5-ac6b-839aa39052de",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 9,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+            "iso-3166-1-code-list": [
+              "DE"
+            ],
+            "name": "Germany",
+            "sort-name": "Germany"
+          },
+          "date": "1980"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1980-04-04",
+        "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Soundtrack"
+        ],
+        "title": "Fame: The Original Soundtrack From the Motion Picture",
+        "type": "Soundtrack"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Fame: The Original Soundtrack From the Motion Picture"
+    },
+    {
+      "barcode": "",
+      "country": "NL",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "3",
+        "front": "true"
+      },
+      "date": "1983",
+      "id": "16a48d80-988d-4601-bd9f-5d4c53054f6f",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "12\" Vinyl",
+          "position": "1",
+          "track-count": 3,
+          "track-list": []
+        }
+      ],
+      "packaging": "Cardboard/Paper Sleeve",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "ef1b7cc0-cd26-36f4-8ea0-04d9623786c7",
+            "iso-3166-1-code-list": [
+              "NL"
+            ],
+            "name": "Netherlands",
+            "sort-name": "Netherlands"
+          },
+          "date": "1983"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1980-06",
+        "id": "86d8f838-902a-48e1-a561-70874132841a",
+        "primary-type": "Single",
+        "title": "Fame",
+        "type": "Single"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Fame (Special Remix)"
+    },
+    {
+      "asin": "B004LC7Z10",
+      "barcode": "3259180003425",
+      "country": "DE",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "3",
+        "front": "true"
+      },
+      "date": "1983",
+      "id": "c38c1dbf-0edb-4a77-a39a-a6c6eac4e459",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 9,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+            "iso-3166-1-code-list": [
+              "DE"
+            ],
+            "name": "Germany",
+            "sort-name": "Germany"
+          },
+          "date": "1983"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1980-04-04",
+        "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Soundtrack"
+        ],
+        "title": "Fame: The Original Soundtrack From the Motion Picture",
+        "type": "Soundtrack"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Fame: The Original Soundtrack From the Motion Picture"
+    },
+    {
+      "barcode": "042281133725",
+      "country": "DE",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "6",
+        "front": "true"
+      },
+      "date": "1983",
+      "id": "35e989f6-4be9-4cce-9d8a-c1a01ff5f4f9",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 12,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+            "iso-3166-1-code-list": [
+              "DE"
+            ],
+            "name": "Germany",
+            "sort-name": "Germany"
+          },
+          "date": "1983"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1983",
+        "id": "625ea9b5-018c-3f0e-8d2a-261622e3b04d",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Sampler U.S.A.: Popular Repertoire",
+        "type": "Compilation"
+      },
+      "status": "Promotion",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Sampler U.S.A.: Popular Repertoire"
+    },
+    {
+      "barcode": "042281605529",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": "false",
+        "back": "false",
+        "count": "0",
+        "front": "false"
+      },
+      "date": "1984-11",
+      "id": "05d0c51b-168b-4d84-ad31-4df2d0bf4f8e",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 13,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-code-list": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States"
+          },
+          "date": "1984-11"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1984-11",
+        "id": "44fb7eea-f72e-4cbc-b2d8-c2eff0b404ed",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Hear the Light Volume II",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Hear the Light Volume II"
+    },
+    {
+      "country": "NL",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "3",
+        "front": "true"
+      },
+      "date": "1989",
+      "id": "857c6369-8caf-4b97-af88-b412ced53c4c",
+      "medium-count": 3,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 16,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 14,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 10,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "ef1b7cc0-cd26-36f4-8ea0-04d9623786c7",
+            "iso-3166-1-code-list": [
+              "NL"
+            ],
+            "name": "Netherlands",
+            "sort-name": "Netherlands"
+          },
+          "date": "1989"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1989",
+        "id": "e5f9c13c-6d63-4a51-a031-6f0656a361a5",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "25 jaar Top 40 hits, deel 5: \u201981\u2013\u201984",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "mul",
+        "script": "Latn"
+      },
+      "title": "25 jaar Top 40 hits, deel 5: \u201981\u2013\u201984"
+    },
+    {
+      "asin": "B000001F2B",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "1990",
+      "id": "4bed0405-3896-412e-a8cf-9c7398001845",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 9,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-code-list": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States"
+          },
+          "date": "1990"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1980-04-04",
+        "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Soundtrack"
+        ],
+        "title": "Fame: The Original Soundtrack From the Motion Picture",
+        "type": "Soundtrack"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Fame: The Original Soundtrack From the Motion Picture"
+    },
+    {
+      "barcode": "077779531721",
+      "country": "AU",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "1990",
+      "id": "a2a7752a-9879-42b7-9bbc-79d7a05ecf06",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 17,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 15,
+          "track-list": []
+        }
+      ],
+      "packaging": "Fatbox",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "106e0bec-b638-3b37-b731-f53d507dc00e",
+            "iso-3166-1-code-list": [
+              "AU"
+            ],
+            "name": "Australia",
+            "sort-name": "Australia"
+          },
+          "date": "1990"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1990",
+        "id": "18c374e6-048a-37d6-acfa-77b8bacd3253",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "The 80\u2019s Collection, Volume Two",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "The 80\u2019s Collection, Volume Two"
+    },
+    {
+      "asin": "B00000AS25",
+      "barcode": "042284526722",
+      "country": "DE",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "7",
+        "front": "true"
+      },
+      "date": "1991",
+      "id": "3246ec4d-89c6-4066-b6b7-fa6735a700a8",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 15,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+            "iso-3166-1-code-list": [
+              "DE"
+            ],
+            "name": "Germany",
+            "sort-name": "Germany"
+          },
+          "date": "1991"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1991",
+        "id": "3f095e8c-ace0-3080-b329-aa282baed0ea",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Action Kino Hits",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Action Kino Hits"
+    },
+    {
+      "barcode": "",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "1992",
+      "id": "e80c6446-93da-40c4-8fd1-b9db9295bdd1",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 18,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "date": "1992"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1992",
+        "id": "2929b90a-782b-40c1-87e3-4039dd2052bb",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "25 jaar Number 1 Hits",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "nld",
+        "script": "Latn"
+      },
+      "title": "25 jaar Number 1 Hits"
+    },
+    {
+      "barcode": "731451542022",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "false",
+        "back": "false",
+        "count": "0",
+        "front": "false"
+      },
+      "date": "1992",
+      "id": "ec2205f7-5949-46f8-8470-a1588f694800",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 9,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "1992"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1992",
+        "id": "c827b3ff-435b-4437-abf4-73d15d74b5d7",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Cin\u00e9 Hits: Les Plus Grandes Musiques de films",
+        "type": "Compilation"
+      },
+      "status": "Promotion",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Cin\u00e9 Hits: Les Plus Grandes Musiques de films"
+    },
+    {
+      "barcode": "5099747263125",
+      "country": "NL",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "1992",
+      "id": "169d3a7a-408f-4a04-9d02-e4785df6ea1c",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 18,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "ef1b7cc0-cd26-36f4-8ea0-04d9623786c7",
+            "iso-3166-1-code-list": [
+              "NL"
+            ],
+            "name": "Netherlands",
+            "sort-name": "Netherlands"
+          },
+          "date": "1992"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1992",
+        "id": "eaecfc0d-7e7d-42c1-8451-379ae1c5114f",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Nr 1 Hits Uit de Top 40: 1965-1991",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Nr 1 Hits Uit de Top 40: 1965-1991"
+    },
+    {
+      "asin": "B004XLH1Z4",
+      "barcode": "743211411929",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "1993",
+      "id": "618efc8c-ddfc-4571-a988-99817586689c",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 17,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "1993"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1993",
+        "id": "4b69a5e0-f946-3586-9eaf-64249efbd635",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Cine Dancing",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Cin\u00e9 Dancing"
+    },
+    {
+      "barcode": "0077778937425",
+      "country": "ZA",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "3",
+        "front": "true"
+      },
+      "date": "1993",
+      "disambiguation": "South Africa",
+      "id": "6b3982ac-40ff-4883-bbb8-6ecde961102c",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 16,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "50cc7852-862e-30ae-aa82-385fe7135b7f",
+            "iso-3166-1-code-list": [
+              "ZA"
+            ],
+            "name": "South Africa",
+            "sort-name": "South Africa"
+          },
+          "date": "1993"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1993",
+        "id": "b2dce8b5-fd2e-496f-b9c2-2fbf2e20c1e6",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "The Best Years of Your Life, Volume 1",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "The Best Years of Your Life, Volume 1"
+    },
+    {
+      "asin": "B0000047QA",
+      "barcode": "731452021724",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "3",
+        "front": "true"
+      },
+      "date": "1994",
+      "id": "23e76eef-c4ea-4e90-a788-3a9f993e6eb1",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 12,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-code-list": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States"
+          },
+          "date": "1994"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1994",
+        "id": "85f708a5-2d30-3c67-bab3-b8ac3c9b79d0",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Disco Nights, Volume 1: Divas of Dance",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Disco Nights, Volume 1: Divas of Dance"
+    },
+    {
+      "barcode": "731453502420",
+      "country": "NL",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "18",
+        "front": "true"
+      },
+      "date": "1995",
+      "id": "60f235b7-409d-4890-b181-798fa9970571",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 18,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 18,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "ef1b7cc0-cd26-36f4-8ea0-04d9623786c7",
+            "iso-3166-1-code-list": [
+              "NL"
+            ],
+            "name": "Netherlands",
+            "sort-name": "Netherlands"
+          },
+          "date": "1995"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1995",
+        "id": "5bf725df-8311-4d95-8b1f-ee3afe2c0074",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "30 Jaar Radio 3 FM 1975-1984",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "30 Jaar Radio 3 FM 1975-1984"
+    },
+    {
+      "barcode": "011301512628",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "6",
+        "front": "true"
+      },
+      "date": "1995",
+      "id": "6c6e4073-305e-46db-855d-0a8cf58f7806",
+      "medium-count": 3,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 12,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 12,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 12,
+          "track-list": []
+        }
+      ],
+      "packaging": "Other",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-code-list": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States"
+          },
+          "date": "1995"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1995",
+        "id": "05809ec2-0d6e-379f-abec-55680537f588",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Dance Fever: The Best of Disco",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Dance Fever: The Best of Disco"
+    },
+    {
+      "barcode": "7393758339281",
+      "country": "SE",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "1995",
+      "id": "650e2f01-4205-441a-90f2-a37ece5282c9",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 18,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 18,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "23d10872-f5ae-3f0c-bf55-332788a16ecb",
+            "iso-3166-1-code-list": [
+              "SE"
+            ],
+            "name": "Sweden",
+            "sort-name": "Sweden"
+          },
+          "date": "1995"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1995",
+        "id": "fdb2c984-9b88-33dc-84c8-13f9f198acdc",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Most Wanted Movie Hits",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Most Wanted Movie Hits"
+    },
+    {
+      "barcode": "731452592828",
+      "country": "DK",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "1995",
+      "id": "b2662e14-0ea7-4439-a1c7-9a4cfa6332ec",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 18,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 18,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "4757b525-2a60-324a-b060-578765d2c993",
+            "iso-3166-1-code-list": [
+              "DK"
+            ],
+            "name": "Denmark",
+            "sort-name": "Denmark"
+          },
+          "date": "1995"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1995",
+        "id": "fdb2c984-9b88-33dc-84c8-13f9f198acdc",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Most Wanted Movie Hits",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Most Wanted Movie Hits"
+    },
+    {
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "1995",
+      "id": "12aef762-4318-4192-843c-c2f17cf6509b",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 18,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "1995"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1995",
+        "id": "2d7c5cfb-1600-4b26-b83e-0328bcd77129",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Pop\u2019n\u2019Rock 80, Volume 1",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Pop\u2019n\u2019Rock 80, Volume 1"
+    },
+    {
+      "barcode": "",
+      "country": "DK",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "1995",
+      "id": "8ba182c7-872d-4d39-bef5-2942278f89bb",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 17,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 17,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "4757b525-2a60-324a-b060-578765d2c993",
+            "iso-3166-1-code-list": [
+              "DK"
+            ],
+            "name": "Denmark",
+            "sort-name": "Denmark"
+          },
+          "date": "1995"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1995",
+        "id": "4677e061-3cd3-31ea-91d6-39763afc2c1c",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "The Very Best of Pop Music 1982-83",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "The Very Best of Pop Music 1982-83"
+    },
+    {
+      "barcode": "6001210871835",
+      "country": "ZA",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "12",
+        "front": "true"
+      },
+      "date": "1996-07-31",
+      "id": "f9a9f80d-8498-4bde-9b41-270d57c65df9",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 21,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 19,
+          "track-list": []
+        }
+      ],
+      "packaging": "Fatbox",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "50cc7852-862e-30ae-aa82-385fe7135b7f",
+            "iso-3166-1-code-list": [
+              "ZA"
+            ],
+            "name": "South Africa",
+            "sort-name": "South Africa"
+          },
+          "date": "1996-07-31"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1996-07-31",
+        "id": "198ccfba-4beb-3924-be82-aff07f2a7048",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "40 Years of Number 1s",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "40 Years of Number 1s"
+    },
+    {
+      "asin": "B00004UHEG",
+      "barcode": "731453573321",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "1996-08-06",
+      "id": "fa6c1ee4-3a1b-4d51-bf7b-b4a7d55d6d48",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 16,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "1996-08-06"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1996-08-06",
+        "id": "d54b9679-a993-38f4-b32b-3403cd2f3c05",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Le Meilleur de Flashdance et Fame",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Le Meilleur de Flashdance et Fame"
+    },
+    {
+      "barcode": "731453544123",
+      "country": "BE",
+      "cover-art-archive": {
+        "artwork": "false",
+        "back": "false",
+        "count": "0",
+        "front": "false"
+      },
+      "date": "1996",
+      "id": "57f4ac12-bfff-428b-af8b-7a075c26a2ae",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 14,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "5b8a5ee5-0bb3-34cf-9a75-c27c44e341fc",
+            "iso-3166-1-code-list": [
+              "BE"
+            ],
+            "name": "Belgium",
+            "sort-name": "Belgium"
+          },
+          "date": "1996"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1996",
+        "id": "3739d300-bb05-4f13-b3d8-06b1790522a2",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Best of Disco, Vol. 4",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Best of Disco, Vol. 4"
+    },
+    {
+      "asin": "B0000047SC",
+      "barcode": "731452036629",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": "false",
+        "back": "false",
+        "count": "0",
+        "front": "false"
+      },
+      "date": "1996",
+      "id": "f045af7f-6849-49a8-8930-d00ef5b95ded",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 12,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-code-list": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States"
+          },
+          "date": "1996"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1996",
+        "id": "b53278f0-f6e6-3640-9e10-7a75d0447966",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Disco Nights, Volume 10: Disco's Greatest Movie Hits",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Disco Nights, Volume 10: Disco's Greatest Movie Hits"
+    },
+    {
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "1996",
+      "id": "7e590f84-cbbc-42e1-acaf-4451be1de8d2",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 15,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "1996"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1996",
+        "id": "bb12af85-3fea-4c91-920c-032a8b7e21d9",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "La L\u00e9gende des Tubes, Volume 4",
+        "type": "Compilation"
+      },
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "La L\u00e9gende des Tubes, Volume 4"
+    },
+    {
+      "asin": "B00004UW8Y",
+      "barcode": "743214829424",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "1997-05-20",
+      "id": "45a6ea07-9915-4bc6-9346-8660441143bc",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 18,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "1997-05-20"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1997-05-20",
+        "id": "e6485e29-3ffc-4d78-bf71-d7cf0e626b65",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Cin\u00e9 FUN",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "fra",
+        "script": "Latn"
+      },
+      "title": "Cin\u00e9 FUN"
+    },
+    {
+      "barcode": "",
+      "country": "NL",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "3",
+        "front": "true"
+      },
+      "date": "1997",
+      "id": "bb8817ce-e64f-4bf1-99be-cb1fd3badb21",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "ef1b7cc0-cd26-36f4-8ea0-04d9623786c7",
+            "iso-3166-1-code-list": [
+              "NL"
+            ],
+            "name": "Netherlands",
+            "sort-name": "Netherlands"
+          },
+          "date": "1997"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1997",
+        "id": "5a3a814f-1e87-3e96-93be-4e4cc707b2a4",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "100+1 wereldhits, deel 3",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "100+1 wereldhits, deel 3"
+    },
+    {
+      "country": "DE",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "1997",
+      "id": "c2d961ba-6469-4eff-92be-912fc8f86f7c",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 18,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+            "iso-3166-1-code-list": [
+              "DE"
+            ],
+            "name": "Germany",
+            "sort-name": "Germany"
+          },
+          "date": "1997"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1997",
+        "id": "e0c67adc-79b1-410b-bf67-1e963d4f1cc9",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "1982 - Die Stars - Die Hits - Die Facts",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "deu",
+        "script": "Latn"
+      },
+      "title": "1982 - Die Stars - Die Hits - Die Facts"
+    },
+    {
+      "barcode": "",
+      "country": "DK",
+      "cover-art-archive": {
+        "artwork": "false",
+        "back": "false",
+        "count": "0",
+        "front": "false"
+      },
+      "date": "1997",
+      "id": "624a0df4-3bfa-44c9-abbd-6d465abc8124",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 17,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 17,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "4757b525-2a60-324a-b060-578765d2c993",
+            "iso-3166-1-code-list": [
+              "DK"
+            ],
+            "name": "Denmark",
+            "sort-name": "Denmark"
+          },
+          "date": "1997"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1997",
+        "id": "6fb2db3e-7c8f-3eac-98aa-0e8d9765c9ec",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "The Very Best of Pop Music 1980-1995: Presentation CD",
+        "type": "Compilation"
+      },
+      "status": "Promotion",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "The Very Best of Pop Music 1980-1995: Presentation CD"
+    },
+    {
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": "false",
+        "back": "false",
+        "count": "0",
+        "front": "false"
+      },
+      "date": "1998",
+      "id": "9b90d930-03d4-4291-be79-ad727ca89c63",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 15,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-code-list": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States"
+          },
+          "date": "1998"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1998",
+        "id": "28427d1a-4c72-317c-8e9b-31b8c46b469d",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Retro Lunchbox: Flashback Flix",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Retro Lunchbox: Flashback Flix"
+    },
+    {
+      "asin": "B00004VNOQ",
+      "barcode": "5099749407527",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "9",
+        "front": "true"
+      },
+      "date": "1999-02",
+      "id": "19c21efb-4983-43b2-bd34-3b53320f7a87",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 19,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "1999-02"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1999-02",
+        "id": "a2d20fe7-fa76-3807-b1b3-900cf5709606",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Com\u00e9dies musicales : Les Plus Belles Chansons",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "mul",
+        "script": "Latn"
+      },
+      "title": "Com\u00e9dies musicales : Les Plus Belles Chansons"
+    },
+    {
+      "country": "BR",
+      "cover-art-archive": {
+        "artwork": "false",
+        "back": "false",
+        "count": "0",
+        "front": "false"
+      },
+      "date": "1999",
+      "id": "d770a92b-e347-4def-9cd6-0b6235cd5013",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 12,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "f45b47f8-5796-386e-b172-6c31b009a5d8",
+            "iso-3166-1-code-list": [
+              "BR"
+            ],
+            "name": "Brazil",
+            "sort-name": "Brazil"
+          },
+          "date": "1999"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1999",
+        "id": "c3e7f94f-3692-454b-b34a-dd4e97a38199",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "A m\u00fasica do s\u00e9culo, volume 27",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "A m\u00fasica do s\u00e9culo, volume 27"
+    },
+    {
+      "barcode": "8424295650085",
+      "country": "ES",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "1999",
+      "id": "0b1a9bf3-836a-4bd8-ace1-bf0e4d019c40",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 35,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 50,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "471c46a7-afc5-31c4-923c-d0444f5053a4",
+            "iso-3166-1-code-list": [
+              "ES"
+            ],
+            "name": "Spain",
+            "sort-name": "Spain"
+          },
+          "date": "1999"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1999",
+        "id": "61e99439-8298-4b77-938d-3e5d4465d467",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Malalts de sintonies",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "cat",
+        "script": "Latn"
+      },
+      "title": "Malalts de sintonies"
+    },
+    {
+      "barcode": "9399700078152",
+      "country": "AU",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2000",
+      "id": "a24c2aad-8529-4875-8a51-2461b078921d",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 18,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 18,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "106e0bec-b638-3b37-b731-f53d507dc00e",
+            "iso-3166-1-code-list": [
+              "AU"
+            ],
+            "name": "Australia",
+            "sort-name": "Australia"
+          },
+          "date": "2000"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2000",
+        "id": "3180c84b-a802-36d4-ad69-9b73075eea75",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Maynard\u2019s Rewind, Volume 2",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Maynard\u2019s Rewind, Volume 2"
+    },
+    {
+      "barcode": "",
+      "country": "CA",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "4",
+        "front": "true"
+      },
+      "date": "2000",
+      "id": "72445176-37e5-479e-ba7f-e1c5f6c16b37",
+      "medium-count": 60,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 27,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 28,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 26,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "4",
+          "track-count": 19,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "5",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "6",
+          "track-count": 19,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "7",
+          "track-count": 17,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "8",
+          "track-count": 19,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "9",
+          "track-count": 21,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "10",
+          "track-count": 21,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "11",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "12",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "13",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "14",
+          "track-count": 19,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "15",
+          "track-count": 19,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "16",
+          "track-count": 19,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "17",
+          "track-count": 17,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "18",
+          "track-count": 18,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "19",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "20",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "21",
+          "track-count": 18,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "22",
+          "track-count": 18,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "23",
+          "track-count": 17,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "24",
+          "track-count": 19,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "25",
+          "track-count": 19,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "26",
+          "track-count": 17,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "27",
+          "track-count": 21,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "28",
+          "track-count": 21,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "29",
+          "track-count": 18,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "30",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "31",
+          "track-count": 22,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "32",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "33",
+          "track-count": 22,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "34",
+          "track-count": 22,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "35",
+          "track-count": 18,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "36",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "37",
+          "track-count": 21,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "38",
+          "track-count": 17,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "39",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "40",
+          "track-count": 29,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "41",
+          "track-count": 26,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "42",
+          "track-count": 18,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "43",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "44",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "45",
+          "track-count": 19,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "46",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "47",
+          "track-count": 18,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "48",
+          "track-count": 17,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "49",
+          "track-count": 16,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "50",
+          "track-count": 23,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "51",
+          "track-count": 19,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "52",
+          "track-count": 18,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "53",
+          "track-count": 18,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "54",
+          "track-count": 22,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "55",
+          "track-count": 19,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "56",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "57",
+          "track-count": 18,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "58",
+          "track-count": 18,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "59",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "60",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "71bbafaa-e825-3e15-8ca9-017dcad1748b",
+            "iso-3166-1-code-list": [
+              "CA"
+            ],
+            "name": "Canada",
+            "sort-name": "Canada"
+          },
+          "date": "2000"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2000",
+        "id": "db3380c7-102c-482f-84dd-35b18d927cd0",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "The Radio Essential Series",
+        "type": "Compilation"
+      },
+      "status": "Promotion",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "The Radio Essential Series"
+    },
+    {
+      "asin": "B000066I2C",
+      "barcode": "731458573920",
+      "country": "IT",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "3",
+        "front": "true"
+      },
+      "date": "2001-10-19",
+      "id": "caffe950-cf25-4fe9-8196-7418640128aa",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 13,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 14,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "c6500277-9a3d-349b-bf30-41afdbf42add",
+            "iso-3166-1-code-list": [
+              "IT"
+            ],
+            "name": "Italy",
+            "sort-name": "Italy"
+          },
+          "date": "2001-10-19"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2001-10-19",
+        "id": "0c7fc51c-942d-46cc-bd7e-a34be3b61daa",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "One Shot Disco, Volume 4",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "One Shot Disco, Volume 4"
+    },
+    {
+      "barcode": "731455677720",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2001",
+      "id": "8898e1b7-66d5-45c9-9685-217bfe5d7c19",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 21,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2001"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2001",
+        "id": "d5e05bc1-5bd6-412a-85bb-8f4e5f3217b9",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation",
+          "Soundtrack"
+        ],
+        "title": "Com\u00e9dies Musicales 2",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "fra",
+        "script": "Latn"
+      },
+      "title": "Com\u00e9dies Musicales 2"
+    },
+    {
+      "barcode": "731456033723",
+      "country": "NL",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "2001",
+      "id": "880385d8-5e73-4e3c-93d1-72e27a3da5b9",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "title": "Volume 15",
+          "track-count": 14,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "title": "Volume 16",
+          "track-count": 14,
+          "track-list": []
+        }
+      ],
+      "packaging": "Slidepack",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "ef1b7cc0-cd26-36f4-8ea0-04d9623786c7",
+            "iso-3166-1-code-list": [
+              "NL"
+            ],
+            "name": "Netherlands",
+            "sort-name": "Netherlands"
+          },
+          "date": "2001"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2001",
+        "id": "8a0dc72a-2b1d-46fb-be20-e1260816fe6c",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Dance Classics, Volume 15 & 16",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Dance Classics, Volume 15 & 16"
+    },
+    {
+      "barcode": "731458452829",
+      "country": "SE",
+      "cover-art-archive": {
+        "artwork": "false",
+        "back": "false",
+        "count": "0",
+        "front": "false"
+      },
+      "date": "2001",
+      "id": "eb42081c-82ad-46af-b1d7-4f4be8759d2c",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 18,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "23d10872-f5ae-3f0c-bf55-332788a16ecb",
+            "iso-3166-1-code-list": [
+              "SE"
+            ],
+            "name": "Sweden",
+            "sort-name": "Sweden"
+          },
+          "date": "2001"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2001",
+        "id": "57692710-3841-475b-b961-2ffdad34bdd8",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Hits of the 80s",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Hits of the 80s"
+    },
+    {
+      "country": "NL",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "6",
+        "front": "true"
+      },
+      "date": "2001",
+      "id": "0bae8242-a818-49fa-8ae5-9fb3d2011023",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 18,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "ef1b7cc0-cd26-36f4-8ea0-04d9623786c7",
+            "iso-3166-1-code-list": [
+              "NL"
+            ],
+            "name": "Netherlands",
+            "sort-name": "Netherlands"
+          },
+          "date": "2001"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2001",
+        "id": "5858e4be-f5d8-361a-b522-ce11894bc534",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "The 80\u2019s Hits",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "The 80\u2019s Hits"
+    },
+    {
+      "barcode": "092742840204",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "2002-04",
+      "id": "7cc5b8c0-1dca-40b7-bbd8-aba19c11ec64",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 19,
+          "track-list": []
+        }
+      ],
+      "packaging": "Fatbox",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2002-04"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2002-04",
+        "id": "28677aa5-7b3d-4828-b41e-526abf436a5e",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation",
+          "Soundtrack"
+        ],
+        "title": "Cin\u00e9 Hits",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "mul",
+        "script": "Latn"
+      },
+      "title": "Cin\u00e9 Hits"
+    },
+    {
+      "barcode": "344226070000",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2002",
+      "id": "ccd0a747-7fa9-434e-98d3-cd440b6a5c24",
+      "medium-count": 3,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 12,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 12,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 12,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-code-list": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States"
+          },
+          "date": "2002"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2002",
+        "id": "ff98d12a-ba24-4230-96be-cb290dcb2a05",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Ultimate Disco Classics, Volume 1",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Ultimate Disco Classics, Volume 1"
+    },
+    {
+      "barcode": "724353520120",
+      "country": "AU",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2002",
+      "disambiguation": "The Where Were You series compiled by Bruce Ward",
+      "id": "31e0bbb6-d6f8-4428-b912-a7f0f81111ed",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 18,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "106e0bec-b638-3b37-b731-f53d507dc00e",
+            "iso-3166-1-code-list": [
+              "AU"
+            ],
+            "name": "Australia",
+            "sort-name": "Australia"
+          },
+          "date": "2002"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2002",
+        "id": "400ec412-eb0c-4bf9-99b7-b57f3cb1282e",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Where Were You? 1980",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Where Were You? 1980"
+    },
+    {
+      "barcode": "",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2003-04-22",
+      "disambiguation": "BMG club edition",
+      "id": "9f05ec02-a787-43b3-99cb-0ed85fa405ab",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 12,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-code-list": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States"
+          },
+          "date": "2003-04-22"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1980-04-04",
+        "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Soundtrack"
+        ],
+        "title": "Fame: The Original Soundtrack From the Motion Picture",
+        "type": "Soundtrack"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Fame: The Original Soundtrack From the Motion Picture"
+    },
+    {
+      "asin": "B00008OP1Z",
+      "barcode": "081227386221",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2003-04-22",
+      "disambiguation": "remastered",
+      "id": "5cf1b0d9-748e-4e96-bb4f-e59242aa80ef",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 12,
+          "track-list": []
+        }
+      ],
+      "packaging": "Keep Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-code-list": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States"
+          },
+          "date": "2003-04-22"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1980-04-04",
+        "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Soundtrack"
+        ],
+        "title": "Fame: The Original Soundtrack From the Motion Picture",
+        "type": "Soundtrack"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Fame: The Original Soundtrack From the Motion Picture"
+    },
+    {
+      "barcode": "081227386221",
+      "country": "XE",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "5",
+        "front": "true"
+      },
+      "date": "2003",
+      "id": "f3e02113-da15-4ae4-bfe6-50798353d09d",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 12,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+            "iso-3166-1-code-list": [
+              "XE"
+            ],
+            "name": "Europe",
+            "sort-name": "Europe"
+          },
+          "date": "2003"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1980-04-04",
+        "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Soundtrack"
+        ],
+        "title": "Fame: The Original Soundtrack From the Motion Picture",
+        "type": "Soundtrack"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Fame: The Original Soundtrack From the Motion Picture"
+    },
+    {
+      "asin": "B00030ERY2",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": "false",
+        "back": "false",
+        "count": "0",
+        "front": "false"
+      },
+      "date": "2004-04-10",
+      "id": "528672e7-3795-4a1a-8443-7b52d759c2ba",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 19,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-code-list": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "2004-04-10"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2004-04-10",
+        "id": "5e05c88d-92a1-307e-b4b6-9a9060c554c5",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Ultimate Fame",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Ultimate Fame"
+    },
+    {
+      "asin": "B0002M1DKC",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "false",
+        "back": "false",
+        "count": "0",
+        "front": "false"
+      },
+      "date": "2004-09-03",
+      "id": "f3fffbeb-1847-4c72-bb28-9f45edb8eb50",
+      "medium-count": 5,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "4",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "5",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2004-09-03"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2004-09-03",
+        "id": "b530c652-0e65-40e4-ba4f-d63b7cf6165e",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "R\u00e9veillon 2",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "mul",
+        "script": "Latn"
+      },
+      "title": "R\u00e9veillon 2"
+    },
+    {
+      "asin": "B0006G8KR8",
+      "barcode": "5050467581623",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2004-11-22",
+      "id": "1c3a15cb-ba09-477a-9778-17e164e83606",
+      "medium-count": 3,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 17,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 17,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 16,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-code-list": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "2004-11-22"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2004-11-22",
+        "id": "75ccfbc8-81cc-3540-ab61-16b2fead882b",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Chick Flick Diaries",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Chick Flick Diaries"
+    },
+    {
+      "asin": "B0002VYE90",
+      "barcode": "3259130170450",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "2004",
+      "id": "48a0f3d2-e710-4179-a87f-d01db0aeec65",
+      "medium-count": 5,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "title": "Les Ann\u00e9es 70\u2019s",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "title": "Les Ann\u00e9es 80\u2019s",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "title": "Les Hits incontournables",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "4",
+          "title": "Le Meilleur de vos soir\u00e9es",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "5",
+          "title": "Les Tubes de l\u2019et\u00e9",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2004"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2004",
+        "id": "8a41d1fd-4862-3749-b8dd-e26882e98ecc",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Le Grand Classement",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "fra",
+        "script": "Latn"
+      },
+      "title": "Le Grand Classement"
+    },
+    {
+      "asin": "B0007PM06U",
+      "barcode": "5050467759022",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2005-04-04",
+      "id": "8b2995df-fd73-4dce-b1a2-f88f99ebb1b0",
+      "medium-count": 3,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 16,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 17,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 17,
+          "track-list": []
+        }
+      ],
+      "packaging": "Slim Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-code-list": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "2005-04-04"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2005-04-04",
+        "id": "075ce153-dd4b-379f-a0be-e7d07a8f6d11",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "The Very Best of All Woman: The Platinum Collection",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "The Very Best of All Woman: The Platinum Collection"
+    },
+    {
+      "asin": "B0009K9PKM",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "12",
+        "front": "true"
+      },
+      "date": "2005-06-20",
+      "id": "879c1e97-7006-4a24-a25a-2aca4e2862ec",
+      "medium-count": 3,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 19,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 19,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "title": "Sing-A-Long disc",
+          "track-count": 14,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-code-list": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "2005-06-20"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2005-06-20",
+        "id": "89f1aa1b-e51f-375b-a874-91110a7dd652",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Hairbrush Divas presents Sing-A-Long Summer",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Hairbrush Divas presents Sing-A-Long Summer"
+    },
+    {
+      "asin": "B000BAVZLW",
+      "barcode": "773308276599",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2005-10-03",
+      "id": "ed001c73-dc74-4b4b-b515-a1460c8c2b17",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 22,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-code-list": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "2005-10-03"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2005-10-03",
+        "id": "a59bc620-7a75-362c-a3a4-abe33760e625",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Housework Songs",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Housework Songs"
+    },
+    {
+      "asin": "B000BOG220",
+      "barcode": "094634121125",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "2005-11-07",
+      "id": "25033dd0-3ee7-4556-bba4-7085c7b51a2e",
+      "medium-count": 3,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 22,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-code-list": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "2005-11-07"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2005-11-07",
+        "id": "977377ba-ca15-3f4a-9234-075d2f89da45",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "School Reunion: The Party",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "School Reunion: The Party"
+    },
+    {
+      "asin": "B000BGFC6A",
+      "barcode": "5051011067921",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2005-11-28",
+      "id": "78cf9ee1-3ef4-4219-8218-64f0a6488392",
+      "medium-count": 3,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 17,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 17,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 16,
+          "track-list": []
+        }
+      ],
+      "packaging": "Box",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-code-list": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "2005-11-28"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2005-11-28",
+        "id": "21822757-67f3-3cf2-b9b3-0b9d57d88252",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "School Disco Presents Number 1s!",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "School Disco Presents Number 1s!"
+    },
+    {
+      "barcode": "",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2005",
+      "id": "6455b02f-b751-448b-8838-4526c15b17b8",
+      "medium-count": 4,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 12,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 12,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 12,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "4",
+          "track-count": 12,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-code-list": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "2005"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2005",
+        "id": "7e8501ef-a79c-338d-888d-3676387cde01",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Classic Cuts Presents: The 12\u2033 Box: 80s, Volume 2",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Classic Cuts Presents: The 12\u2033 Box: 80s, Volume 2"
+    },
+    {
+      "asin": "B000BAVZLW",
+      "barcode": "094634097727",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "2005",
+      "id": "d8c04a91-b719-4357-96fe-a704373eebf9",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 22,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-code-list": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "2005"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2005-10-03",
+        "id": "a59bc620-7a75-362c-a3a4-abe33760e625",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Housework Songs",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Housework Songs"
+    },
+    {
+      "asin": "B000ENC3P8",
+      "barcode": "3596971136222",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2006-04-03",
+      "id": "4b4fd2be-1317-400f-8728-1c15640256a0",
+      "medium-count": 4,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "title": "Hits 80",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "title": "Films 80",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "title": "T\u00e9l\u00e9 80",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "4",
+          "title": "Mix 80",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2006-04-03"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2006-04-03",
+        "id": "85a80b4f-cedc-45e8-bf8e-85b28aa3e072",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "80 : Les Ann\u00e9es Cultes",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "fra",
+        "script": "Latn"
+      },
+      "title": "80 : Les Ann\u00e9es Cultes"
+    },
+    {
+      "asin": "B000GYHY7W",
+      "barcode": "094637329825",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2006-08-14",
+      "id": "2c9541a4-17c4-42bd-94a5-5e04e5d54057",
+      "medium-count": 3,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 18,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 18,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 18,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-code-list": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "2006-08-14"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2006-08-14",
+        "id": "2407d7ef-f616-3177-9548-28181c527638",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Let's Hear It for the Girls",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Let's Hear It for the Girls"
+    },
+    {
+      "asin": "B000GW8B8K",
+      "barcode": "3596971181925",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "2006-09-25",
+      "id": "3a6e8187-2490-48be-93f8-3de11f5876f8",
+      "medium-count": 5,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "4",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "5",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2006-09-25"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2006-09-25",
+        "id": "4dad30cf-9aa6-4686-9c06-7b5501eebbfe",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Disco Funk",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Disco Funk"
+    },
+    {
+      "asin": "B000K15BY4",
+      "barcode": "5051011828324",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "false"
+      },
+      "date": "2006-11-13",
+      "id": "76d51480-b5dd-48e0-a98e-5cbb6fd7666b",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 21,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 22,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-code-list": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "2006-11-13"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2006-11-13",
+        "id": "a1ef7cd3-16bd-3b79-a9d5-d2ac267aa780",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Chick Flicks: The Collection",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Chick Flicks: The Collection"
+    },
+    {
+      "asin": "B000JJ3RG6",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2006-11-27",
+      "id": "6f7ef8a4-ebd0-491a-97bd-1065b3efd9c2",
+      "medium-count": 3,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "title": "Disc 1",
+          "track-count": 17,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "title": "Disc 2",
+          "track-count": 17,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "title": "Disc 3",
+          "track-count": 16,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-code-list": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "2006-11-27"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2006-11-27",
+        "id": "79599927-6e6e-3e54-a65d-18a5966d9d65",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Number One Party Anthems",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Number One Party Anthems"
+    },
+    {
+      "asin": "B000LKARKW",
+      "barcode": "5051011848629",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2006-12-12",
+      "disambiguation": "40 Classic Songs from the Greatest Chick Flicks",
+      "id": "20681f17-e3f5-4834-8226-0ea391ed4552",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "date": "2006-12-12"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2006-12-12",
+        "id": "a0007d8c-47d1-431e-87c3-d59acf1cfa52",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Chick Flicks",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Chick Flicks"
+    },
+    {
+      "asin": "B000KP7M9W",
+      "barcode": "3596971215224",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "3",
+        "front": "true"
+      },
+      "date": "2007-01-15",
+      "id": "40910d7a-eb9f-4ccb-8ecc-044162c1a1f1",
+      "medium-count": 4,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "4",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "packaging": "Super Jewel Box",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2007-01-15"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2007-01-15",
+        "id": "7c0de0c5-211d-4362-92b5-821d8bbf7df6",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "M\u00e9ga 80",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "mul",
+        "script": "Latn"
+      },
+      "title": "M\u00e9ga 80"
+    },
+    {
+      "barcode": "602498440131",
+      "country": "DK",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2007-03-27",
+      "id": "3411d94b-1c50-4645-8b3b-8cc57946bea7",
+      "medium-count": 3,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 21,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 22,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "4757b525-2a60-324a-b060-578765d2c993",
+            "iso-3166-1-code-list": [
+              "DK"
+            ],
+            "name": "Denmark",
+            "sort-name": "Denmark"
+          },
+          "date": "2007-03-27"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2007-03-27",
+        "id": "94b79ec5-d2cd-3711-a345-5e59a18b8356",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Absolute Disco: Alle Tiders St\u00f8rste Disco Hits",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Absolute Disco: Alle Tiders St\u00f8rste Disco Hits"
+    },
+    {
+      "asin": "B000QFAILK",
+      "barcode": "3596971245528",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "false",
+        "back": "false",
+        "count": "0",
+        "front": "false"
+      },
+      "date": "2007-06-25",
+      "id": "38232ff1-b18e-41d3-bb9c-c78dc29b9a9d",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2007-06-25"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2007-06-25",
+        "id": "a1ad2de8-a037-4bef-9851-4e00dfc16c1b",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Dancefloor Kids",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "mul",
+        "script": "Latn"
+      },
+      "title": "Dancefloor Kids"
+    },
+    {
+      "barcode": "9325583042355",
+      "country": "AU",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2007",
+      "id": "80fe0426-6edf-4f76-8857-ab509076ae7f",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "106e0bec-b638-3b37-b731-f53d507dc00e",
+            "iso-3166-1-code-list": [
+              "AU"
+            ],
+            "name": "Australia",
+            "sort-name": "Australia"
+          },
+          "date": "2007"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2007",
+        "id": "7b8cebfc-541d-4d36-beaf-846421ce4439",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Chick Flicks: The Ultimate Collection",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Chick Flicks: The Ultimate Collection"
+    },
+    {
+      "barcode": "5051442032222",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "2007",
+      "id": "05a7a0e0-a2db-4b49-857d-21caae126aed",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-code-list": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States"
+          },
+          "date": "2007"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2007",
+        "id": "eec50fc6-e189-3957-85a5-89d88583c3fb",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "TV-Media: Best Movie Hits",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "TV-Media: Best Movie Hits"
+    },
+    {
+      "barcode": "0794043166228",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2009-09-21",
+      "id": "3424675c-97ed-4d17-87e8-cd196cfe7dfd",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "Digital Media",
+          "position": "1",
+          "track-count": 12,
+          "track-list": []
+        }
+      ],
+      "packaging": "None",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "date": "2009-09-21"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2009-09-21",
+        "id": "5e5dfa9f-3f11-4dba-93b8-aab3a103ddb7",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Soundtrack"
+        ],
+        "title": "Fame (Original Motion Picture Soundtrack)",
+        "type": "Soundtrack"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Fame (Original Motion Picture Soundtrack)"
+    },
+    {
+      "asin": "B002MVO35I",
+      "barcode": "3596972071126",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "2009-10-19",
+      "id": "1b0b107e-767d-4487-8983-fad92caf5cb0",
+      "medium-count": 4,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "4",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2009-10-19"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2009-10-19",
+        "id": "24c03ced-c86a-4f61-a4ee-533d807bf79d",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Mega 80",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "mul",
+        "script": "Latn"
+      },
+      "title": "Mega 80"
+    },
+    {
+      "barcode": "096741255823",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2009",
+      "id": "d28ca181-61de-4df9-9fa9-681af564c0bf",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 17,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-code-list": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States"
+          },
+          "date": "2009"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2009",
+        "id": "9fb63cf6-27dc-42e2-9cdd-3e77dfbfc69f",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "80\u2019s Movie Hits",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "80\u2019s Movie Hits"
+    },
+    {
+      "barcode": "602527150307",
+      "country": "XE",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "3",
+        "front": "true"
+      },
+      "date": "2009",
+      "id": "dbd43a5b-9040-4176-ad4c-595e2e97360f",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 12,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+            "iso-3166-1-code-list": [
+              "XE"
+            ],
+            "name": "Europe",
+            "sort-name": "Europe"
+          },
+          "date": "2009"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1980-04-04",
+        "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Soundtrack"
+        ],
+        "title": "Fame: The Original Soundtrack From the Motion Picture",
+        "type": "Soundtrack"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Fame: The Original Soundtrack From the Motion Picture"
+    },
+    {
+      "asin": "B003CTIUM6",
+      "barcode": "3596972171925",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2010-05-03",
+      "id": "0fa64f9b-3b29-4236-9df4-419828ac2ced",
+      "medium-count": 6,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "title": "Tubes fran\u00e7ais",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "title": "Tubes fran\u00e7ais",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "title": "Tubes internationaux",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "4",
+          "title": "Tubes love 80's",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "5",
+          "title": "Tubes rares 80's",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "6",
+          "title": "G\u00e9n\u00e9riques & BO cultes",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2010-05-03"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2010-05-03",
+        "id": "32aaacb9-0899-4726-88f2-40a9d6ba1588",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "80 : Les Ann\u00e9es cultes",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "mul",
+        "script": "Latn"
+      },
+      "title": "80 : Les Ann\u00e9es cultes"
+    },
+    {
+      "asin": "B004CSV9RY",
+      "barcode": "3596972374920",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "2011-01-31",
+      "id": "d0a75f36-1814-4e13-91a0-83f30afd4b5e",
+      "medium-count": 3,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "title": "Best of 80\u2019s",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "title": "Best of 90\u2019s",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "title": "Soir\u00e9e 80\u2019s",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "packaging": "Digipak",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2011-01-31"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2011-01-31",
+        "id": "56799214-4667-43fa-8576-cb85deb4bb1a",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Le Classement des Tubes 80\u2019s 90\u2019s",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "mul",
+        "script": "Latn"
+      },
+      "title": "Le Classement des Tubes 80\u2019s 90\u2019s (disc 1, 2 & 3)"
+    },
+    {
+      "asin": "B004M5BZHQ",
+      "barcode": "3596972402821",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "3",
+        "front": "true"
+      },
+      "date": "2011-03-21",
+      "id": "5635c468-5f76-4c46-838a-19dfdf75df1e",
+      "medium-count": 5,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "4",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "5",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2011-03-21"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2011-03-21",
+        "id": "3d274863-587a-4251-8003-c5bb6e8d8ec8",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "100 Tubes Fiesta",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "mul",
+        "script": "Latn"
+      },
+      "title": "100 Tubes Fiesta"
+    },
+    {
+      "asin": "B004PJUJYY",
+      "barcode": "3596972414626",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "2011-04-04",
+      "id": "9b0b833c-3f6e-4c43-a2f7-98b03015a7c6",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 18,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 18,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2011-04-04"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2011-04-04",
+        "id": "4e96e401-fcc4-4322-b505-008f0f8b9a36",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Disco funk",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Disco funk"
+    },
+    {
+      "asin": "B004W8Z19G",
+      "barcode": "3596972441325",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "7",
+        "front": "true"
+      },
+      "date": "2011-05-23",
+      "id": "e8bf4536-9ae8-413d-a06c-194077ecc8e2",
+      "medium-count": 5,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "title": "Tubes 80",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "title": "Club 80",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "title": "Soir\u00e9e 80",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "4",
+          "title": "Club 80",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "5",
+          "title": "Fun 80",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "packaging": "Discbox Slider",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2011-05-23"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2011-05-23",
+        "id": "bb2848ee-ca33-4b78-b79c-256f2b30f0b9",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Club Ann\u00e9es 80",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "mul",
+        "script": "Latn"
+      },
+      "title": "Club Ann\u00e9es 80"
+    },
+    {
+      "asin": "B0051WSC16",
+      "barcode": "3596972434129",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "2011-07-22",
+      "id": "8d9705e8-3bae-4b13-813f-87256b8d6d12",
+      "medium-count": 5,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "title": "100% tubes de l\u2019\u00e9t\u00e9",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "title": "100% \u00e9t\u00e9 fran\u00e7ais",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "title": "100% \u00e9t\u00e9 80\u2019s",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "4",
+          "title": "100% soleil",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "5",
+          "title": "100% soir\u00e9e de l\u2019\u00e9t\u00e9",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "packaging": "Cardboard/Paper Sleeve",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2011-07-22"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2011-07-22",
+        "id": "2d4f6b99-8178-421a-9f91-e00bdd9e875f",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "100% tubes de l'\u00e9t\u00e9",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "fra",
+        "script": "Latn"
+      },
+      "title": "100% tubes de l\u2019\u00e9t\u00e9"
+    },
+    {
+      "asin": "B005GQMXT4",
+      "barcode": "3596972489426",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2011-09-26",
+      "id": "01e0dac5-7b74-498e-9ec4-8fb6fe4caff8",
+      "medium-count": 5,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "title": "Ambiance Ap\u00e9ro",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "title": "Ambiance 80/90",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "title": "Ambiance Caliente",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "4",
+          "title": "Ambiance Au Bout de La Nuit",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "5",
+          "title": "Les Plus Grands Medleys de La F\u00eate",
+          "track-count": 7,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2011-09-26"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2011-09-26",
+        "id": "e5e0679b-7cfb-4569-b80a-dce94a5e1e59",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Tubes F\u00eate",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "mul",
+        "script": "Latn"
+      },
+      "title": "Tubes F\u00eate"
+    },
+    {
+      "barcode": "3596972531620",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2012-03-19",
+      "id": "db5fd7eb-cb3b-46b1-b1ba-d200add2292c",
+      "medium-count": 5,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "4",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "5",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2012-03-19"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2012-03-19",
+        "id": "29fcd261-78b3-414d-b25d-c9a3c4af4181",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "RFM Party 80 La Compilation Best of",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "mul",
+        "script": "Latn"
+      },
+      "title": "RFM Party 80 La Compilation Best of"
+    },
+    {
+      "asin": "B009Q54LKA",
+      "barcode": "600753410080",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "4",
+        "front": "true"
+      },
+      "date": "2012-11-26",
+      "id": "4fe94049-a907-41d3-948f-f2dd6c669ca4",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-code-list": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "2012-11-26"
+        }
+      ],
+      "release-group": {
+        "disambiguation": "UK 2012",
+        "first-release-date": "2012-11-26",
+        "id": "905047ce-1fbe-4cb8-970d-e235e33cc1c6",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Now That's What I Call Musicals",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Now That's What I Call Musicals"
+    },
+    {
+      "barcode": "794043166228",
+      "country": "XW",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2012-11-28",
+      "id": "dfe5667c-e58d-4af4-a2b1-685093cfde50",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "Digital Media",
+          "position": "1",
+          "track-count": 12,
+          "track-list": []
+        }
+      ],
+      "packaging": "None",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+            "iso-3166-1-code-list": [
+              "XW"
+            ],
+            "name": "[Worldwide]",
+            "sort-name": "[Worldwide]"
+          },
+          "date": "2012-11-28"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1980-04-04",
+        "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Soundtrack"
+        ],
+        "title": "Fame: The Original Soundtrack From the Motion Picture",
+        "type": "Soundtrack"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Fame: The Original Soundtrack From the Motion Picture"
+    },
+    {
+      "asin": "B00EOWVIU6",
+      "barcode": "3596972799525",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "22",
+        "front": "true"
+      },
+      "date": "2013-10-14",
+      "id": "315a13d6-9cec-46f3-bb42-6914791ddeca",
+      "medium-count": 10,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "title": "Tubes fran\u00e7ais",
+          "track-count": 15,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "title": "Tubes internationaux",
+          "track-count": 15,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "title": "Hommes des ann\u00e9es 80",
+          "track-count": 15,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "4",
+          "title": "Femmes des ann\u00e9es 80",
+          "track-count": 15,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "5",
+          "title": "Slows 80",
+          "track-count": 15,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "6",
+          "title": "Soir\u00e9e 80",
+          "track-count": 15,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "7",
+          "title": "Les perles des ann\u00e9es 80",
+          "track-count": 15,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "8",
+          "title": "Italo-dance 80",
+          "track-count": 15,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "9",
+          "title": "T\u00e9l\u00e9 80",
+          "track-count": 15,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "10",
+          "title": "Cin\u00e9 80",
+          "track-count": 15,
+          "track-list": []
+        }
+      ],
+      "packaging": "Cardboard/Paper Sleeve",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2013-10-14"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2013-10-14",
+        "id": "127f1f84-4f8a-4ef8-8e76-b5af6d9a5298",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Ann\u00e9es 80",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "mul",
+        "script": "Latn"
+      },
+      "title": "Ann\u00e9es 80"
+    },
+    {
+      "barcode": "00600753606803",
+      "cover-art-archive": {
+        "artwork": "false",
+        "back": "false",
+        "count": "0",
+        "front": "false"
+      },
+      "date": "2015-04-20",
+      "id": "5b0b78f5-e8e8-43c7-b8ed-06b3f52ce764",
+      "medium-count": 5,
+      "medium-list": [
+        {
+          "format": "Digital Media",
+          "position": "1",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "Digital Media",
+          "position": "2",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "Digital Media",
+          "position": "3",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "Digital Media",
+          "position": "4",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "Digital Media",
+          "position": "5",
+          "track-count": 19,
+          "track-list": []
+        }
+      ],
+      "packaging": "None",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "date": "2015-04-20"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2015-04-20",
+        "id": "925a29b5-64c2-406b-a02d-e9717aaa7c9e",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Ultratop 1001 Hits, Volume 2",
+        "type": "Compilation"
+      },
+      "status": "Withdrawn",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Ultratop 1001 Hits Vol. 2"
+    },
+    {
+      "asin": "B00Y1HLTCG",
+      "barcode": "3596973255020",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "2015-07-10",
+      "id": "885c9f75-c0b1-4e92-9cb1-79d3a168b174",
+      "medium-count": 5,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "title": "Hits Disco Funk",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "title": "Funk Hits",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "title": "Disco Hits",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "4",
+          "title": "Disco Funk 80",
+          "track-count": 21,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "5",
+          "title": "Disco Funk Party",
+          "track-count": 19,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2015-07-10"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2015-07-10",
+        "id": "cc68ff78-774e-4104-a664-22fda91b4321",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "100 Hits Disco Funk",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "100 Hits Disco Funk"
+    },
+    {
+      "asin": "B07WFJ9VTK",
+      "barcode": "3596973652423",
+      "country": "FR",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2019-10-15",
+      "id": "9aa94d11-0c1b-4c57-932e-facea935a4f3",
+      "medium-count": 4,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "4",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "08310658-51eb-3801-80de-5a0739207115",
+            "iso-3166-1-code-list": [
+              "FR"
+            ],
+            "name": "France",
+            "sort-name": "France"
+          },
+          "date": "2019-10-15"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2019-10-15",
+        "id": "47c24e3e-5e2c-4e5f-9162-17b6262e60c5",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Spirit of Disco Funk",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Spirit of Disco Funk"
+    },
+    {
+      "barcode": "794043166228",
+      "country": "XW",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2019",
+      "id": "6b5d4da1-1334-483c-9fb4-1559c07c9e11",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "Digital Media",
+          "position": "1",
+          "track-count": 12,
+          "track-list": []
+        }
+      ],
+      "packaging": "None",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+            "iso-3166-1-code-list": [
+              "XW"
+            ],
+            "name": "[Worldwide]",
+            "sort-name": "[Worldwide]"
+          },
+          "date": "2019"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1980-04-04",
+        "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Soundtrack"
+        ],
+        "title": "Fame: The Original Soundtrack From the Motion Picture",
+        "type": "Soundtrack"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Fame: The Original Soundtrack From the Motion Picture"
+    },
+    {
+      "barcode": "886448679004",
+      "country": "IE",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "1",
+        "front": "true"
+      },
+      "date": "2020-10-09",
+      "id": "6515f43d-e0cc-493c-b4a9-7669d05dbe50",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "Digital Media",
+          "position": "1",
+          "track-count": 100,
+          "track-list": []
+        }
+      ],
+      "packaging": "None",
+      "quality": "normal",
+      "release-event-count": 2,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "390b05d4-11ec-3bce-a343-703a366b34a5",
+            "iso-3166-1-code-list": [
+              "IE"
+            ],
+            "name": "Ireland",
+            "sort-name": "Ireland"
+          },
+          "date": "2020-10-09"
+        },
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-code-list": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "2020-10-09"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2020-10-09",
+        "id": "5b7783d2-d7ea-4ac8-8b1f-fec9c52a61de",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "NOW 100 Hits: 80s No.1s",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "NOW 100 Hits 80s No.1s"
+    },
+    {
+      "asin": "B096TRSSLV",
+      "barcode": "0194398889627",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "2021-07-16",
+      "id": "0d4b50f6-c7ef-410b-b12e-7426c54aaaa2",
+      "medium-count": 4,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "4",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-code-list": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "2021-07-16"
+        }
+      ],
+      "release-group": {
+        "disambiguation": "UK",
+        "first-release-date": "2021-07-16",
+        "id": "9e48da1b-ad11-4ad0-8b74-0062ce92f190",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "NOW That\u2019s What I Call Gold",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "NOW That\u2019s What I Call Gold"
+    },
+    {
+      "barcode": "196587656928",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "12",
+        "front": "true"
+      },
+      "date": "2022-11-11",
+      "id": "632a8e62-c89b-451e-b76a-ce41b7300bab",
+      "medium-count": 5,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "2",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "3",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "4",
+          "track-count": 20,
+          "track-list": []
+        },
+        {
+          "format": "CD",
+          "position": "5",
+          "track-count": 20,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-code-list": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "2022-11-11"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2022-11-11",
+        "id": "f2918afb-4eb5-4668-9adc-de0dc7f8b86f",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "NOW #1s: 70 Years of the Official Singles Chart",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "NOW #1s: 70 Years of the Official Singles Chart"
+    },
+    {
+      "barcode": "0196588422119",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "2023-12-08",
+      "id": "dabc0783-d36e-480c-9e0f-aecc9e421935",
+      "medium-count": 5,
+      "medium-list": [
+        {
+          "format": "12\" Vinyl",
+          "position": "1",
+          "track-count": 16,
+          "track-list": []
+        },
+        {
+          "format": "12\" Vinyl",
+          "position": "2",
+          "track-count": 16,
+          "track-list": []
+        },
+        {
+          "format": "12\" Vinyl",
+          "position": "3",
+          "track-count": 16,
+          "track-list": []
+        },
+        {
+          "format": "12\" Vinyl",
+          "position": "4",
+          "track-count": 16,
+          "track-list": []
+        },
+        {
+          "format": "12\" Vinyl",
+          "position": "5",
+          "track-count": 16,
+          "track-list": []
+        }
+      ],
+      "packaging": "Box",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-code-list": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "2023-12-08"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2023-12-08",
+        "id": "c3f45cbf-21d2-4823-aca4-2f3f6d6cb615",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "NOW Presents Disco",
+        "type": "Compilation"
+      },
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "NOW Presents Disco"
+    },
+    {
+      "barcode": "7772345677737",
+      "country": "GB",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "2",
+        "front": "true"
+      },
+      "date": "2024-09-06",
+      "id": "ba4f639a-a53a-4eee-9dc6-080f08fd6c85",
+      "medium-count": 5,
+      "medium-list": [
+        {
+          "format": "12\" Vinyl",
+          "position": "1",
+          "track-count": 15,
+          "track-list": []
+        },
+        {
+          "format": "12\" Vinyl",
+          "position": "2",
+          "track-count": 16,
+          "track-list": []
+        },
+        {
+          "format": "12\" Vinyl",
+          "position": "3",
+          "track-count": 15,
+          "track-list": []
+        },
+        {
+          "format": "12\" Vinyl",
+          "position": "4",
+          "track-count": 16,
+          "track-list": []
+        },
+        {
+          "format": "12\" Vinyl",
+          "position": "5",
+          "track-count": 16,
+          "track-list": []
+        }
+      ],
+      "packaging": "Cardboard/Paper Sleeve",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "iso-3166-1-code-list": [
+              "GB"
+            ],
+            "name": "United Kingdom",
+            "sort-name": "United Kingdom"
+          },
+          "date": "2024-09-06"
+        }
+      ],
+      "release-group": {
+        "first-release-date": "2024-09-06",
+        "id": "df1690ee-e8b8-48a6-aa90-7bc6d2e39e33",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "NOW Presents: The 80s",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "NOW Presents: The 80s"
+    },
+    {
+      "barcode": "",
+      "country": "AU",
+      "cover-art-archive": {
+        "artwork": "false",
+        "back": "false",
+        "count": "0",
+        "front": "false"
+      },
+      "id": "7d213572-9894-4e03-b190-3faf110fd215",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 16,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "106e0bec-b638-3b37-b731-f53d507dc00e",
+            "iso-3166-1-code-list": [
+              "AU"
+            ],
+            "name": "Australia",
+            "sort-name": "Australia"
+          }
+        }
+      ],
+      "release-group": {
+        "id": "1105a5da-8308-4a83-a16f-9e8ff7ec2a9c",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "70s & 80\u2019s Party Tracks 04, Part Four",
+        "type": "Compilation"
+      },
+      "status": "Promotion",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "70s & 80\u2019s Party Tracks 04, Part Four"
+    },
+    {
+      "barcode": "",
+      "country": "US",
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "true",
+        "count": "10",
+        "front": "true"
+      },
+      "disambiguation": "BMG club edition",
+      "id": "298ba664-89bd-4a81-8bfb-89549c13b558",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 9,
+          "track-list": []
+        }
+      ],
+      "packaging": "Jewel Case",
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "489ce91b-6658-3307-9877-795b68554c98",
+            "iso-3166-1-code-list": [
+              "US"
+            ],
+            "name": "United States",
+            "sort-name": "United States"
+          }
+        }
+      ],
+      "release-group": {
+        "first-release-date": "1980-04-04",
+        "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Soundtrack"
+        ],
+        "title": "Fame: The Original Soundtrack From the Motion Picture",
+        "type": "Soundtrack"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Fame: The Original Soundtrack From the Motion Picture"
+    },
+    {
+      "cover-art-archive": {
+        "artwork": "true",
+        "back": "false",
+        "count": "2",
+        "front": "true"
+      },
+      "id": "eaa4814e-a773-4c79-b43e-31dd25fb8631",
+      "medium-count": 2,
+      "medium-list": [
+        {
+          "position": "1",
+          "track-count": 15,
+          "track-list": []
+        },
+        {
+          "position": "2",
+          "track-count": 14,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-group": {
+        "id": "34d4c578-d860-3538-9e63-dcfb43e19e81",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Film Hits",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Film Hits"
+    },
+    {
+      "asin": "B000091FPD",
+      "barcode": "042284599627",
+      "country": "DE",
+      "cover-art-archive": {
+        "artwork": "false",
+        "back": "false",
+        "count": "0",
+        "front": "false"
+      },
+      "id": "19fbd2d5-854e-48a4-8b13-d7227c6ddc0d",
+      "medium-count": 1,
+      "medium-list": [
+        {
+          "format": "CD",
+          "position": "1",
+          "track-count": 12,
+          "track-list": []
+        }
+      ],
+      "quality": "normal",
+      "release-event-count": 1,
+      "release-event-list": [
+        {
+          "area": {
+            "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+            "iso-3166-1-code-list": [
+              "DE"
+            ],
+            "name": "Germany",
+            "sort-name": "Germany"
+          }
+        }
+      ],
+      "release-group": {
+        "id": "ba7f3b05-4961-46fd-a6a3-e222b5c98c95",
+        "primary-type": "Album",
+        "secondary-type-list": [
+          "Compilation"
+        ],
+        "title": "Going Back in Time, Vol.5",
+        "type": "Compilation"
+      },
+      "status": "Official",
+      "text-representation": {
+        "language": "eng",
+        "script": "Latn"
+      },
+      "title": "Going Back in Time, Vol.5"
+    }
+  ]
+}

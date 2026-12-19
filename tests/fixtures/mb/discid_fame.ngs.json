@@ -1,0 +1,1779 @@
+{
+  "disc": {
+    "id": "80RvF8TqaVGlOS3F2TLyhxTyV8o-",
+    "offset-count": 9,
+    "offset-list": [
+      182,
+      23822,
+      38357,
+      57232,
+      71737,
+      99570,
+      111707,
+      127025,
+      135370
+    ],
+    "release-count": 3,
+    "release-list": [
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael",
+              "type": "Person"
+            }
+          }
+        ],
+        "artist-credit-phrase": "Michael Gore",
+        "asin": "B000001F2B",
+        "country": "US",
+        "cover-art-archive": {
+          "artwork": "true",
+          "back": "false",
+          "count": "1",
+          "front": "true"
+        },
+        "date": "1990",
+        "id": "4bed0405-3896-412e-a8cf-9c7398001845",
+        "label-info-count": 2,
+        "label-info-list": [
+          {
+            "catalog-number": "800 034-2",
+            "label": {
+              "id": "1fc9f71a-8d08-4c02-ab13-fa752750ae44",
+              "label-code": "5337",
+              "name": "PolyGram",
+              "sort-name": "PolyGram",
+              "type": "Distributor"
+            }
+          },
+          {
+            "catalog-number": "P2-0034",
+            "label": {
+              "id": "1fc9f71a-8d08-4c02-ab13-fa752750ae44",
+              "label-code": "5337",
+              "name": "PolyGram",
+              "sort-name": "PolyGram",
+              "type": "Distributor"
+            }
+          }
+        ],
+        "medium-count": 1,
+        "medium-list": [
+          {
+            "disc-count": 3,
+            "disc-list": [
+              {
+                "id": "80RvF8TqaVGlOS3F2TLyhxTyV8o-",
+                "offset-count": 9,
+                "offset-list": [
+                  182,
+                  23822,
+                  38357,
+                  57232,
+                  71737,
+                  99570,
+                  111707,
+                  127025,
+                  135370
+                ],
+                "sectors": "157845"
+              },
+              {
+                "id": "_1ZRDIIYIvodFp4WY1EkG1Tk9Y0-",
+                "offset-count": 9,
+                "offset-list": [
+                  182,
+                  23870,
+                  38357,
+                  57245,
+                  71745,
+                  99595,
+                  111720,
+                  127045,
+                  135382
+                ],
+                "sectors": "157907"
+              },
+              {
+                "id": "goNRuT3g1zZpj_AJReyEZedfzaI-",
+                "offset-count": 9,
+                "offset-list": [
+                  182,
+                  23822,
+                  38357,
+                  57232,
+                  71732,
+                  99570,
+                  111707,
+                  127025,
+                  135370
+                ],
+                "sectors": "157845"
+              }
+            ],
+            "format": "CD",
+            "position": "1",
+            "track-count": 9,
+            "track-list": [
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                      "name": "Irene Cara",
+                      "sort-name": "Cara, Irene",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Irene Cara",
+                "id": "d837c6c6-5b85-35d6-8028-8bac38114862",
+                "length": "315200",
+                "number": "1",
+                "position": "1",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                        "name": "Irene Cara",
+                        "sort-name": "Cara, Irene",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Irene Cara",
+                  "disambiguation": "album version",
+                  "id": "ef710a29-456d-41ac-877a-88f089aa096e",
+                  "isrc-count": 5,
+                  "isrc-list": [
+                    "GBA078000010",
+                    "USNLR1200531",
+                    "USPR38007171",
+                    "USRHD0708664",
+                    "UST1C0002252"
+                  ],
+                  "length": "314000",
+                  "title": "Fame"
+                },
+                "track_or_recording_length": "315200"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                      "name": "Irene Cara",
+                      "sort-name": "Cara, Irene",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Irene Cara",
+                "id": "d62bba12-6ed7-3a4a-a9ef-b53370ff825b",
+                "length": "193800",
+                "number": "2",
+                "position": "2",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                        "name": "Irene Cara",
+                        "sort-name": "Cara, Irene",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Irene Cara",
+                  "id": "2061485c-01a2-45b4-a48b-0b93eadb7494",
+                  "isrc-count": 2,
+                  "isrc-list": [
+                    "USNLR1200532",
+                    "UST1C0002253"
+                  ],
+                  "length": "193000",
+                  "title": "Out Here on My Own"
+                },
+                "track_or_recording_length": "193800"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                      "name": "Irene Cara",
+                      "sort-name": "Cara, Irene",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Irene Cara",
+                "id": "376abe0a-02c0-31a7-97ad-4546cebcb9dd",
+                "length": "251666",
+                "number": "3",
+                "position": "3",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                        "name": "Irene Cara",
+                        "sort-name": "Cara, Irene",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Irene Cara",
+                  "id": "8dce2ac1-909e-4b9a-9b3d-e6246119e2a0",
+                  "isrc-count": 3,
+                  "isrc-list": [
+                    "GBAKW0201645",
+                    "USNLR1200533",
+                    "UST1C0002254"
+                  ],
+                  "length": "251666",
+                  "title": "Hot Lunch Jam"
+                },
+                "track_or_recording_length": "251666"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "23fce43f-0164-4d94-b8c1-5b235cd00e81",
+                      "name": "Paul McCrane",
+                      "sort-name": "McCrane, Paul",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Paul McCrane",
+                "id": "a368bab3-bd20-37d6-913b-bc5497f8be8a",
+                "length": "193400",
+                "number": "4",
+                "position": "4",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "23fce43f-0164-4d94-b8c1-5b235cd00e81",
+                        "name": "Paul McCrane",
+                        "sort-name": "McCrane, Paul",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Paul McCrane",
+                  "id": "1bb87705-f4b1-4b97-97b3-8d2cf0d05cbe",
+                  "isrc-count": 2,
+                  "isrc-list": [
+                    "USNLR1200534",
+                    "UST1C0002255"
+                  ],
+                  "length": "196000",
+                  "title": "Dogs in the Yard"
+                },
+                "track_or_recording_length": "193400"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "2a7d1905-f1a0-4d12-9b42-e870e325fc29",
+                      "name": "Linda Clifford",
+                      "sort-name": "Clifford, Linda",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Linda Clifford",
+                "id": "4d78e8ba-a74e-3027-a2c9-aae535c58c51",
+                "length": "371106",
+                "number": "5",
+                "position": "5",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "2a7d1905-f1a0-4d12-9b42-e870e325fc29",
+                        "name": "Linda Clifford",
+                        "sort-name": "Clifford, Linda",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Linda Clifford",
+                  "id": "4dc6e9ad-8191-48dc-b9d2-a39829ae8894",
+                  "isrc-count": 3,
+                  "isrc-list": [
+                    "GBAKW0201647",
+                    "USNLR1200535",
+                    "UST1C0002256"
+                  ],
+                  "length": "370866",
+                  "title": "Red Light"
+                },
+                "track_or_recording_length": "371106"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "23fce43f-0164-4d94-b8c1-5b235cd00e81",
+                      "name": "Paul McCrane",
+                      "sort-name": "McCrane, Paul",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Paul McCrane",
+                "id": "35b1fe03-7dc7-35b7-adbd-983743f2e57a",
+                "length": "161826",
+                "number": "6",
+                "position": "6",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "23fce43f-0164-4d94-b8c1-5b235cd00e81",
+                        "name": "Paul McCrane",
+                        "sort-name": "McCrane, Paul",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Paul McCrane",
+                  "id": "ed34078c-27b3-4754-8f8c-30c833ebefaf",
+                  "isrc-count": 2,
+                  "isrc-list": [
+                    "USNLR1200536",
+                    "UST1C0002257"
+                  ],
+                  "length": "161826",
+                  "title": "Is It Okay If I Call You Mine?"
+                },
+                "track_or_recording_length": "161826"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "fef7de99-ef3a-4052-9cc5-36621bf30228",
+                      "name": "Contemporary Gospel Chorus, The High School of Music and Art",
+                      "sort-name": "Contemporary Gospel Chorus, The High School of Music and Art",
+                      "type": "Choir"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Contemporary Gospel Chorus, The High School of Music and Art",
+                "id": "204bec01-e71f-3c4b-87ba-dda88284e822",
+                "length": "204240",
+                "number": "7",
+                "position": "7",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "fef7de99-ef3a-4052-9cc5-36621bf30228",
+                        "name": "Contemporary Gospel Chorus, The High School of Music and Art",
+                        "sort-name": "Contemporary Gospel Chorus, The High School of Music and Art",
+                        "type": "Choir"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Contemporary Gospel Chorus, The High School of Music and Art",
+                  "id": "6a67e5ba-0297-4a74-9b68-ba142df35d0f",
+                  "isrc-count": 2,
+                  "isrc-list": [
+                    "USNLR1200537",
+                    "UST1C0002258"
+                  ],
+                  "length": "203933",
+                  "title": "Never Alone"
+                },
+                "track_or_recording_length": "204240"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "disambiguation": "composer",
+                      "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                      "name": "Michael Gore",
+                      "sort-name": "Gore, Michael",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Michael Gore",
+                "id": "408b7b07-6dfa-37e3-966e-cd29a13d0cdb",
+                "length": "111266",
+                "number": "8",
+                "position": "8",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "disambiguation": "composer",
+                        "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                        "name": "Michael Gore",
+                        "sort-name": "Gore, Michael",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Michael Gore",
+                  "id": "d4774e60-f80c-4fec-b00c-6f5213787d70",
+                  "isrc-count": 2,
+                  "isrc-list": [
+                    "USNLR1200538",
+                    "UST1C0002259"
+                  ],
+                  "length": "111066",
+                  "title": "Ralph and Monty (dressing room piano)"
+                },
+                "track_or_recording_length": "111266"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "disambiguation": "US actress",
+                      "id": "747dc1d9-371d-458a-a9ab-e80990dde462",
+                      "name": "Laura Dean",
+                      "sort-name": "Dean, Laura",
+                      "type": "Person"
+                    }
+                  },
+                  ", ",
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                      "name": "Irene Cara",
+                      "sort-name": "Cara, Irene",
+                      "type": "Person"
+                    }
+                  },
+                  ", ",
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "23fce43f-0164-4d94-b8c1-5b235cd00e81",
+                      "name": "Paul McCrane",
+                      "sort-name": "McCrane, Paul",
+                      "type": "Person"
+                    }
+                  },
+                  ", ",
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "e2abeff4-8adb-4873-b3ae-c06305132f3b",
+                      "name": "Traci Parnell",
+                      "sort-name": "Parnell, Traci",
+                      "type": "Person"
+                    }
+                  },
+                  " & ",
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "410738a0-c517-4f1a-83ec-ce50930240cd",
+                      "name": "Eric Brockington",
+                      "sort-name": "Brockington, Eric",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Laura Dean, Irene Cara, Paul McCrane, Traci Parnell & Eric Brockington",
+                "id": "ece57190-2da9-3488-b821-f85882db6769",
+                "length": "299666",
+                "number": "9",
+                "position": "9",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "disambiguation": "US actress",
+                        "id": "747dc1d9-371d-458a-a9ab-e80990dde462",
+                        "name": "Laura Dean",
+                        "sort-name": "Dean, Laura",
+                        "type": "Person"
+                      }
+                    },
+                    ", ",
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                        "name": "Irene Cara",
+                        "sort-name": "Cara, Irene",
+                        "type": "Person"
+                      }
+                    },
+                    ", ",
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "23fce43f-0164-4d94-b8c1-5b235cd00e81",
+                        "name": "Paul McCrane",
+                        "sort-name": "McCrane, Paul",
+                        "type": "Person"
+                      }
+                    },
+                    ", ",
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "e2abeff4-8adb-4873-b3ae-c06305132f3b",
+                        "name": "Traci Parnell",
+                        "sort-name": "Parnell, Traci",
+                        "type": "Person"
+                      }
+                    },
+                    " & ",
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "410738a0-c517-4f1a-83ec-ce50930240cd",
+                        "name": "Eric Brockington",
+                        "sort-name": "Brockington, Eric",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Laura Dean, Irene Cara, Paul McCrane, Traci Parnell & Eric Brockington",
+                  "id": "0733e807-ce14-46fc-8dec-e4e642a9b21e",
+                  "isrc-count": 2,
+                  "isrc-list": [
+                    "USNLR1200539",
+                    "UST1C0002260"
+                  ],
+                  "length": "301000",
+                  "title": "I Sing the Body Electric"
+                },
+                "track_or_recording_length": "299666"
+              }
+            ]
+          }
+        ],
+        "quality": "normal",
+        "release-event-count": 1,
+        "release-event-list": [
+          {
+            "area": {
+              "id": "489ce91b-6658-3307-9877-795b68554c98",
+              "iso-3166-1-code-list": [
+                "US"
+              ],
+              "name": "United States",
+              "sort-name": "United States"
+            },
+            "date": "1990"
+          }
+        ],
+        "release-group": {
+          "artist-credit": [
+            {
+              "artist": {
+                "country": "US",
+                "disambiguation": "composer",
+                "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                "name": "Michael Gore",
+                "sort-name": "Gore, Michael",
+                "type": "Person"
+              }
+            }
+          ],
+          "artist-credit-phrase": "Michael Gore",
+          "first-release-date": "1980-04-04",
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "secondary-type-list": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture",
+          "type": "Soundtrack"
+        },
+        "status": "Official",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture"
+      },
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael",
+              "type": "Person"
+            }
+          }
+        ],
+        "artist-credit-phrase": "Michael Gore",
+        "asin": "B004LC7Z10",
+        "barcode": "3259180003425",
+        "country": "DE",
+        "cover-art-archive": {
+          "artwork": "true",
+          "back": "true",
+          "count": "3",
+          "front": "true"
+        },
+        "date": "1983",
+        "id": "c38c1dbf-0edb-4a77-a39a-a6c6eac4e459",
+        "label-info-count": 1,
+        "label-info-list": [
+          {
+            "catalog-number": "800 034-2",
+            "label": {
+              "id": "3930d173-b232-4ff8-b2f3-568651924d98",
+              "label-code": "2970",
+              "name": "RSO",
+              "sort-name": "RSO",
+              "type": "Original Production"
+            }
+          }
+        ],
+        "medium-count": 1,
+        "medium-list": [
+          {
+            "disc-count": 1,
+            "disc-list": [
+              {
+                "id": "80RvF8TqaVGlOS3F2TLyhxTyV8o-",
+                "offset-count": 9,
+                "offset-list": [
+                  182,
+                  23822,
+                  38357,
+                  57232,
+                  71737,
+                  99570,
+                  111707,
+                  127025,
+                  135370
+                ],
+                "sectors": "157845"
+              }
+            ],
+            "format": "CD",
+            "position": "1",
+            "track-count": 9,
+            "track-list": [
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                      "name": "Irene Cara",
+                      "sort-name": "Cara, Irene",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Irene Cara",
+                "id": "23c3892d-e92d-4645-a1ed-cbd1f6242dbe",
+                "length": "315200",
+                "number": "1",
+                "position": "1",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                        "name": "Irene Cara",
+                        "sort-name": "Cara, Irene",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Irene Cara",
+                  "disambiguation": "album version",
+                  "id": "ef710a29-456d-41ac-877a-88f089aa096e",
+                  "isrc-count": 5,
+                  "isrc-list": [
+                    "GBA078000010",
+                    "USNLR1200531",
+                    "USPR38007171",
+                    "USRHD0708664",
+                    "UST1C0002252"
+                  ],
+                  "length": "314000",
+                  "title": "Fame"
+                },
+                "track_or_recording_length": "315200"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                      "name": "Irene Cara",
+                      "sort-name": "Cara, Irene",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Irene Cara",
+                "id": "d4dd91c9-afe7-4809-b25b-05110ada96c3",
+                "length": "193800",
+                "number": "2",
+                "position": "2",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                        "name": "Irene Cara",
+                        "sort-name": "Cara, Irene",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Irene Cara",
+                  "id": "2061485c-01a2-45b4-a48b-0b93eadb7494",
+                  "isrc-count": 2,
+                  "isrc-list": [
+                    "USNLR1200532",
+                    "UST1C0002253"
+                  ],
+                  "length": "193000",
+                  "title": "Out Here on My Own"
+                },
+                "track_or_recording_length": "193800"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                      "name": "Irene Cara",
+                      "sort-name": "Cara, Irene",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Irene Cara",
+                "id": "36a81b67-c67d-4c67-9f0d-e1b03814bf1b",
+                "length": "251666",
+                "number": "3",
+                "position": "3",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                        "name": "Irene Cara",
+                        "sort-name": "Cara, Irene",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Irene Cara",
+                  "id": "8dce2ac1-909e-4b9a-9b3d-e6246119e2a0",
+                  "isrc-count": 3,
+                  "isrc-list": [
+                    "GBAKW0201645",
+                    "USNLR1200533",
+                    "UST1C0002254"
+                  ],
+                  "length": "251666",
+                  "title": "Hot Lunch Jam"
+                },
+                "track_or_recording_length": "251666"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "23fce43f-0164-4d94-b8c1-5b235cd00e81",
+                      "name": "Paul McCrane",
+                      "sort-name": "McCrane, Paul",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Paul McCrane",
+                "id": "b56b4bda-f3e9-416e-a45c-c16a18bb4b0b",
+                "length": "193400",
+                "number": "4",
+                "position": "4",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "23fce43f-0164-4d94-b8c1-5b235cd00e81",
+                        "name": "Paul McCrane",
+                        "sort-name": "McCrane, Paul",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Paul McCrane",
+                  "id": "1bb87705-f4b1-4b97-97b3-8d2cf0d05cbe",
+                  "isrc-count": 2,
+                  "isrc-list": [
+                    "USNLR1200534",
+                    "UST1C0002255"
+                  ],
+                  "length": "196000",
+                  "title": "Dogs in the Yard"
+                },
+                "track_or_recording_length": "193400"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "2a7d1905-f1a0-4d12-9b42-e870e325fc29",
+                      "name": "Linda Clifford",
+                      "sort-name": "Clifford, Linda",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Linda Clifford",
+                "id": "73e9a3a6-8dd1-474a-bfed-919882f92811",
+                "length": "371106",
+                "number": "5",
+                "position": "5",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "2a7d1905-f1a0-4d12-9b42-e870e325fc29",
+                        "name": "Linda Clifford",
+                        "sort-name": "Clifford, Linda",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Linda Clifford",
+                  "id": "4dc6e9ad-8191-48dc-b9d2-a39829ae8894",
+                  "isrc-count": 3,
+                  "isrc-list": [
+                    "GBAKW0201647",
+                    "USNLR1200535",
+                    "UST1C0002256"
+                  ],
+                  "length": "370866",
+                  "title": "Red Light"
+                },
+                "track_or_recording_length": "371106"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "23fce43f-0164-4d94-b8c1-5b235cd00e81",
+                      "name": "Paul McCrane",
+                      "sort-name": "McCrane, Paul",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Paul McCrane",
+                "id": "b98fa698-4ec3-4f39-855f-d64a42d428e4",
+                "length": "161826",
+                "number": "6",
+                "position": "6",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "23fce43f-0164-4d94-b8c1-5b235cd00e81",
+                        "name": "Paul McCrane",
+                        "sort-name": "McCrane, Paul",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Paul McCrane",
+                  "id": "ed34078c-27b3-4754-8f8c-30c833ebefaf",
+                  "isrc-count": 2,
+                  "isrc-list": [
+                    "USNLR1200536",
+                    "UST1C0002257"
+                  ],
+                  "length": "161826",
+                  "title": "Is It Okay If I Call You Mine?"
+                },
+                "track_or_recording_length": "161826"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "fef7de99-ef3a-4052-9cc5-36621bf30228",
+                      "name": "Contemporary Gospel Chorus, The High School of Music and Art",
+                      "sort-name": "Contemporary Gospel Chorus, The High School of Music and Art",
+                      "type": "Choir"
+                    },
+                    "name": "Contemporary Gospel Chorus of The High School of Music and Art"
+                  }
+                ],
+                "artist-credit-phrase": "Contemporary Gospel Chorus of The High School of Music and Art",
+                "id": "76293fb8-d741-4f40-8d9f-07840f0ef98b",
+                "length": "204240",
+                "number": "7",
+                "position": "7",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "fef7de99-ef3a-4052-9cc5-36621bf30228",
+                        "name": "Contemporary Gospel Chorus, The High School of Music and Art",
+                        "sort-name": "Contemporary Gospel Chorus, The High School of Music and Art",
+                        "type": "Choir"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Contemporary Gospel Chorus, The High School of Music and Art",
+                  "id": "6a67e5ba-0297-4a74-9b68-ba142df35d0f",
+                  "isrc-count": 2,
+                  "isrc-list": [
+                    "USNLR1200537",
+                    "UST1C0002258"
+                  ],
+                  "length": "203933",
+                  "title": "Never Alone"
+                },
+                "track_or_recording_length": "204240"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "disambiguation": "composer",
+                      "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                      "name": "Michael Gore",
+                      "sort-name": "Gore, Michael",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Michael Gore",
+                "id": "404a338e-ba54-4e07-a497-1a1d438da756",
+                "length": "111266",
+                "number": "8",
+                "position": "8",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "disambiguation": "composer",
+                        "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                        "name": "Michael Gore",
+                        "sort-name": "Gore, Michael",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Michael Gore",
+                  "id": "d4774e60-f80c-4fec-b00c-6f5213787d70",
+                  "isrc-count": 2,
+                  "isrc-list": [
+                    "USNLR1200538",
+                    "UST1C0002259"
+                  ],
+                  "length": "111066",
+                  "title": "Ralph and Monty (dressing room piano)"
+                },
+                "track_or_recording_length": "111266"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "disambiguation": "US actress",
+                      "id": "747dc1d9-371d-458a-a9ab-e80990dde462",
+                      "name": "Laura Dean",
+                      "sort-name": "Dean, Laura",
+                      "type": "Person"
+                    }
+                  },
+                  ", ",
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                      "name": "Irene Cara",
+                      "sort-name": "Cara, Irene",
+                      "type": "Person"
+                    }
+                  },
+                  ", ",
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "23fce43f-0164-4d94-b8c1-5b235cd00e81",
+                      "name": "Paul McCrane",
+                      "sort-name": "McCrane, Paul",
+                      "type": "Person"
+                    }
+                  },
+                  ", ",
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "e2abeff4-8adb-4873-b3ae-c06305132f3b",
+                      "name": "Traci Parnell",
+                      "sort-name": "Parnell, Traci",
+                      "type": "Person"
+                    }
+                  },
+                  " & ",
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "410738a0-c517-4f1a-83ec-ce50930240cd",
+                      "name": "Eric Brockington",
+                      "sort-name": "Brockington, Eric",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Laura Dean, Irene Cara, Paul McCrane, Traci Parnell & Eric Brockington",
+                "id": "fe275f34-cb2f-412f-924d-2e73684a65d3",
+                "length": "299666",
+                "number": "9",
+                "position": "9",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "disambiguation": "US actress",
+                        "id": "747dc1d9-371d-458a-a9ab-e80990dde462",
+                        "name": "Laura Dean",
+                        "sort-name": "Dean, Laura",
+                        "type": "Person"
+                      }
+                    },
+                    ", ",
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                        "name": "Irene Cara",
+                        "sort-name": "Cara, Irene",
+                        "type": "Person"
+                      }
+                    },
+                    ", ",
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "23fce43f-0164-4d94-b8c1-5b235cd00e81",
+                        "name": "Paul McCrane",
+                        "sort-name": "McCrane, Paul",
+                        "type": "Person"
+                      }
+                    },
+                    ", ",
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "e2abeff4-8adb-4873-b3ae-c06305132f3b",
+                        "name": "Traci Parnell",
+                        "sort-name": "Parnell, Traci",
+                        "type": "Person"
+                      }
+                    },
+                    " & ",
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "410738a0-c517-4f1a-83ec-ce50930240cd",
+                        "name": "Eric Brockington",
+                        "sort-name": "Brockington, Eric",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Laura Dean, Irene Cara, Paul McCrane, Traci Parnell & Eric Brockington",
+                  "id": "0733e807-ce14-46fc-8dec-e4e642a9b21e",
+                  "isrc-count": 2,
+                  "isrc-list": [
+                    "USNLR1200539",
+                    "UST1C0002260"
+                  ],
+                  "length": "301000",
+                  "title": "I Sing the Body Electric"
+                },
+                "track_or_recording_length": "299666"
+              }
+            ]
+          }
+        ],
+        "packaging": "Jewel Case",
+        "quality": "normal",
+        "release-event-count": 1,
+        "release-event-list": [
+          {
+            "area": {
+              "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+              "iso-3166-1-code-list": [
+                "DE"
+              ],
+              "name": "Germany",
+              "sort-name": "Germany"
+            },
+            "date": "1983"
+          }
+        ],
+        "release-group": {
+          "artist-credit": [
+            {
+              "artist": {
+                "country": "US",
+                "disambiguation": "composer",
+                "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                "name": "Michael Gore",
+                "sort-name": "Gore, Michael",
+                "type": "Person"
+              }
+            }
+          ],
+          "artist-credit-phrase": "Michael Gore",
+          "first-release-date": "1980-04-04",
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "secondary-type-list": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture",
+          "type": "Soundtrack"
+        },
+        "status": "Official",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture"
+      },
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael",
+              "type": "Person"
+            }
+          }
+        ],
+        "artist-credit-phrase": "Michael Gore",
+        "barcode": "042280003425",
+        "country": "DE",
+        "cover-art-archive": {
+          "artwork": "true",
+          "back": "true",
+          "count": "9",
+          "front": "true"
+        },
+        "date": "1980",
+        "id": "2ef7c278-1862-47b5-ac6b-839aa39052de",
+        "label-info-count": 1,
+        "label-info-list": [
+          {
+            "catalog-number": "800 034-2",
+            "label": {
+              "disambiguation": "British label, see annotation",
+              "id": "ce24ab18-1bd6-4293-a486-546d13d6a5e2",
+              "label-code": "309",
+              "name": "Polydor",
+              "sort-name": "Polydor",
+              "type": "Imprint"
+            }
+          }
+        ],
+        "medium-count": 1,
+        "medium-list": [
+          {
+            "disc-count": 1,
+            "disc-list": [
+              {
+                "id": "80RvF8TqaVGlOS3F2TLyhxTyV8o-",
+                "offset-count": 9,
+                "offset-list": [
+                  182,
+                  23822,
+                  38357,
+                  57232,
+                  71737,
+                  99570,
+                  111707,
+                  127025,
+                  135370
+                ],
+                "sectors": "157845"
+              }
+            ],
+            "format": "CD",
+            "position": "1",
+            "track-count": 9,
+            "track-list": [
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                      "name": "Irene Cara",
+                      "sort-name": "Cara, Irene",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Irene Cara",
+                "id": "caf640c5-3276-4d9f-880e-7658a34f34ee",
+                "length": "315200",
+                "number": "1",
+                "position": "1",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                        "name": "Irene Cara",
+                        "sort-name": "Cara, Irene",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Irene Cara",
+                  "disambiguation": "album version",
+                  "id": "ef710a29-456d-41ac-877a-88f089aa096e",
+                  "isrc-count": 5,
+                  "isrc-list": [
+                    "GBA078000010",
+                    "USNLR1200531",
+                    "USPR38007171",
+                    "USRHD0708664",
+                    "UST1C0002252"
+                  ],
+                  "length": "314000",
+                  "title": "Fame"
+                },
+                "track_or_recording_length": "315200"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                      "name": "Irene Cara",
+                      "sort-name": "Cara, Irene",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Irene Cara",
+                "id": "8b176a11-30e4-4059-a9ca-3298fb4ce993",
+                "length": "193800",
+                "number": "2",
+                "position": "2",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                        "name": "Irene Cara",
+                        "sort-name": "Cara, Irene",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Irene Cara",
+                  "id": "2061485c-01a2-45b4-a48b-0b93eadb7494",
+                  "isrc-count": 2,
+                  "isrc-list": [
+                    "USNLR1200532",
+                    "UST1C0002253"
+                  ],
+                  "length": "193000",
+                  "title": "Out Here on My Own"
+                },
+                "track_or_recording_length": "193800"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                      "name": "Irene Cara",
+                      "sort-name": "Cara, Irene",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Irene Cara",
+                "id": "dfb76475-904b-49e1-aa0d-7df881f1a893",
+                "length": "251666",
+                "number": "3",
+                "position": "3",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                        "name": "Irene Cara",
+                        "sort-name": "Cara, Irene",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Irene Cara",
+                  "id": "8dce2ac1-909e-4b9a-9b3d-e6246119e2a0",
+                  "isrc-count": 3,
+                  "isrc-list": [
+                    "GBAKW0201645",
+                    "USNLR1200533",
+                    "UST1C0002254"
+                  ],
+                  "length": "251666",
+                  "title": "Hot Lunch Jam"
+                },
+                "track_or_recording_length": "251666"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "23fce43f-0164-4d94-b8c1-5b235cd00e81",
+                      "name": "Paul McCrane",
+                      "sort-name": "McCrane, Paul",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Paul McCrane",
+                "id": "8b514b51-7fec-459a-98c3-0cdd8beb9e63",
+                "length": "193400",
+                "number": "4",
+                "position": "4",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "23fce43f-0164-4d94-b8c1-5b235cd00e81",
+                        "name": "Paul McCrane",
+                        "sort-name": "McCrane, Paul",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Paul McCrane",
+                  "id": "1bb87705-f4b1-4b97-97b3-8d2cf0d05cbe",
+                  "isrc-count": 2,
+                  "isrc-list": [
+                    "USNLR1200534",
+                    "UST1C0002255"
+                  ],
+                  "length": "196000",
+                  "title": "Dogs in the Yard"
+                },
+                "track_or_recording_length": "193400"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "2a7d1905-f1a0-4d12-9b42-e870e325fc29",
+                      "name": "Linda Clifford",
+                      "sort-name": "Clifford, Linda",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Linda Clifford",
+                "id": "66e5bb6e-75cb-4d25-9b48-0463f31d7ab4",
+                "length": "371106",
+                "number": "5",
+                "position": "5",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "2a7d1905-f1a0-4d12-9b42-e870e325fc29",
+                        "name": "Linda Clifford",
+                        "sort-name": "Clifford, Linda",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Linda Clifford",
+                  "id": "4dc6e9ad-8191-48dc-b9d2-a39829ae8894",
+                  "isrc-count": 3,
+                  "isrc-list": [
+                    "GBAKW0201647",
+                    "USNLR1200535",
+                    "UST1C0002256"
+                  ],
+                  "length": "370866",
+                  "title": "Red Light"
+                },
+                "track_or_recording_length": "371106"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "23fce43f-0164-4d94-b8c1-5b235cd00e81",
+                      "name": "Paul McCrane",
+                      "sort-name": "McCrane, Paul",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Paul McCrane",
+                "id": "64c45c01-8c18-46bb-9fed-05ea66ac6331",
+                "length": "161826",
+                "number": "6",
+                "position": "6",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "23fce43f-0164-4d94-b8c1-5b235cd00e81",
+                        "name": "Paul McCrane",
+                        "sort-name": "McCrane, Paul",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Paul McCrane",
+                  "id": "ed34078c-27b3-4754-8f8c-30c833ebefaf",
+                  "isrc-count": 2,
+                  "isrc-list": [
+                    "USNLR1200536",
+                    "UST1C0002257"
+                  ],
+                  "length": "161826",
+                  "title": "Is It Okay If I Call You Mine?"
+                },
+                "track_or_recording_length": "161826"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "fef7de99-ef3a-4052-9cc5-36621bf30228",
+                      "name": "Contemporary Gospel Chorus, The High School of Music and Art",
+                      "sort-name": "Contemporary Gospel Chorus, The High School of Music and Art",
+                      "type": "Choir"
+                    },
+                    "name": "Contemporary Gospel Chorus of The High School of Music and Art"
+                  }
+                ],
+                "artist-credit-phrase": "Contemporary Gospel Chorus of The High School of Music and Art",
+                "id": "e70a6d14-0690-431f-835c-005134731fbb",
+                "length": "204240",
+                "number": "7",
+                "position": "7",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "fef7de99-ef3a-4052-9cc5-36621bf30228",
+                        "name": "Contemporary Gospel Chorus, The High School of Music and Art",
+                        "sort-name": "Contemporary Gospel Chorus, The High School of Music and Art",
+                        "type": "Choir"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Contemporary Gospel Chorus, The High School of Music and Art",
+                  "id": "6a67e5ba-0297-4a74-9b68-ba142df35d0f",
+                  "isrc-count": 2,
+                  "isrc-list": [
+                    "USNLR1200537",
+                    "UST1C0002258"
+                  ],
+                  "length": "203933",
+                  "title": "Never Alone"
+                },
+                "track_or_recording_length": "204240"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "disambiguation": "composer",
+                      "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                      "name": "Michael Gore",
+                      "sort-name": "Gore, Michael",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Michael Gore",
+                "id": "1282b53c-2eb9-42be-8b67-22cb8120ca4e",
+                "length": "111266",
+                "number": "8",
+                "position": "8",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "disambiguation": "composer",
+                        "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                        "name": "Michael Gore",
+                        "sort-name": "Gore, Michael",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Michael Gore",
+                  "id": "d4774e60-f80c-4fec-b00c-6f5213787d70",
+                  "isrc-count": 2,
+                  "isrc-list": [
+                    "USNLR1200538",
+                    "UST1C0002259"
+                  ],
+                  "length": "111066",
+                  "title": "Ralph and Monty (dressing room piano)"
+                },
+                "track_or_recording_length": "111266"
+              },
+              {
+                "artist-credit": [
+                  {
+                    "artist": {
+                      "country": "US",
+                      "disambiguation": "US actress",
+                      "id": "747dc1d9-371d-458a-a9ab-e80990dde462",
+                      "name": "Laura Dean",
+                      "sort-name": "Dean, Laura",
+                      "type": "Person"
+                    }
+                  },
+                  ", ",
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                      "name": "Irene Cara",
+                      "sort-name": "Cara, Irene",
+                      "type": "Person"
+                    }
+                  },
+                  ", ",
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "23fce43f-0164-4d94-b8c1-5b235cd00e81",
+                      "name": "Paul McCrane",
+                      "sort-name": "McCrane, Paul",
+                      "type": "Person"
+                    }
+                  },
+                  ", ",
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "e2abeff4-8adb-4873-b3ae-c06305132f3b",
+                      "name": "Traci Parnell",
+                      "sort-name": "Parnell, Traci",
+                      "type": "Person"
+                    }
+                  },
+                  " & ",
+                  {
+                    "artist": {
+                      "country": "US",
+                      "id": "410738a0-c517-4f1a-83ec-ce50930240cd",
+                      "name": "Eric Brockington",
+                      "sort-name": "Brockington, Eric",
+                      "type": "Person"
+                    }
+                  }
+                ],
+                "artist-credit-phrase": "Laura Dean, Irene Cara, Paul McCrane, Traci Parnell & Eric Brockington",
+                "id": "1a39d007-79f1-420f-9a5c-5cc978cb32a5",
+                "length": "299666",
+                "number": "9",
+                "position": "9",
+                "recording": {
+                  "artist-credit": [
+                    {
+                      "artist": {
+                        "country": "US",
+                        "disambiguation": "US actress",
+                        "id": "747dc1d9-371d-458a-a9ab-e80990dde462",
+                        "name": "Laura Dean",
+                        "sort-name": "Dean, Laura",
+                        "type": "Person"
+                      }
+                    },
+                    ", ",
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                        "name": "Irene Cara",
+                        "sort-name": "Cara, Irene",
+                        "type": "Person"
+                      }
+                    },
+                    ", ",
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "23fce43f-0164-4d94-b8c1-5b235cd00e81",
+                        "name": "Paul McCrane",
+                        "sort-name": "McCrane, Paul",
+                        "type": "Person"
+                      }
+                    },
+                    ", ",
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "e2abeff4-8adb-4873-b3ae-c06305132f3b",
+                        "name": "Traci Parnell",
+                        "sort-name": "Parnell, Traci",
+                        "type": "Person"
+                      }
+                    },
+                    " & ",
+                    {
+                      "artist": {
+                        "country": "US",
+                        "id": "410738a0-c517-4f1a-83ec-ce50930240cd",
+                        "name": "Eric Brockington",
+                        "sort-name": "Brockington, Eric",
+                        "type": "Person"
+                      }
+                    }
+                  ],
+                  "artist-credit-phrase": "Laura Dean, Irene Cara, Paul McCrane, Traci Parnell & Eric Brockington",
+                  "id": "0733e807-ce14-46fc-8dec-e4e642a9b21e",
+                  "isrc-count": 2,
+                  "isrc-list": [
+                    "USNLR1200539",
+                    "UST1C0002260"
+                  ],
+                  "length": "301000",
+                  "title": "I Sing the Body Electric"
+                },
+                "track_or_recording_length": "299666"
+              }
+            ]
+          }
+        ],
+        "packaging": "Jewel Case",
+        "quality": "normal",
+        "release-event-count": 1,
+        "release-event-list": [
+          {
+            "area": {
+              "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+              "iso-3166-1-code-list": [
+                "DE"
+              ],
+              "name": "Germany",
+              "sort-name": "Germany"
+            },
+            "date": "1980"
+          }
+        ],
+        "release-group": {
+          "artist-credit": [
+            {
+              "artist": {
+                "country": "US",
+                "disambiguation": "composer",
+                "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                "name": "Michael Gore",
+                "sort-name": "Gore, Michael",
+                "type": "Person"
+              }
+            }
+          ],
+          "artist-credit-phrase": "Michael Gore",
+          "first-release-date": "1980-04-04",
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "secondary-type-list": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture",
+          "type": "Soundtrack"
+        },
+        "status": "Official",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture"
+      }
+    ],
+    "sectors": "157845"
+  }
+}

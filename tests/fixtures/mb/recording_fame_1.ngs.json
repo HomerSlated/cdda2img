@@ -1,0 +1,28 @@
+{
+  "recording": {
+    "artist-credit": [
+      {
+        "artist": {
+          "country": "US",
+          "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+          "name": "Irene Cara",
+          "sort-name": "Cara, Irene",
+          "type": "Person"
+        }
+      }
+    ],
+    "artist-credit-phrase": "Irene Cara",
+    "disambiguation": "album version",
+    "id": "ef710a29-456d-41ac-877a-88f089aa096e",
+    "isrc-count": 5,
+    "isrc-list": [
+      "GBA078000010",
+      "USNLR1200531",
+      "USPR38007171",
+      "USRHD0708664",
+      "UST1C0002252"
+    ],
+    "length": "314000",
+    "title": "Fame"
+  }
+}

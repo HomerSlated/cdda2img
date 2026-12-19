@@ -1179,10 +1179,12 @@ def lookup_release_group(rg_id: str) -> list[DiscMeta]:
             break
     parsed = release_format.keep(_parse_release(r) for r in raw)
 
-    def order(m: DiscMeta) -> tuple[bool, str]:
+    def order(m: DiscMeta) -> tuple[bool, str, str]:
         year = year_of(m.release_date)
         late = year is not None and not release_format.plausible_year(year)
-        return (late, m.release_date or "9999")
+        # The MBID breaks a tie: MusicBrainz's own order differs between its XML
+        # and JSON answers (two *Fame* CDs share 2003-04-22).
+        return (late, m.release_date or "9999", m.mb_release_id or "")
 
     return sorted(parsed, key=order)
 

@@ -1,0 +1,1645 @@
+{
+  "body": {
+    "release-count": 13,
+    "release-offset": 0,
+    "releases": [
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael",
+              "type": "Person",
+              "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+            },
+            "joinphrase": "",
+            "name": "Michael Gore"
+          }
+        ],
+        "asin": null,
+        "barcode": "",
+        "country": "US",
+        "cover-art-archive": {
+          "artwork": true,
+          "back": true,
+          "count": 10,
+          "darkened": false,
+          "front": true
+        },
+        "date": "",
+        "disambiguation": "BMG club edition",
+        "id": "298ba664-89bd-4a81-8bfb-89549c13b558",
+        "media": [
+          {
+            "format": "CD",
+            "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+            "id": "d7b339f9-0b69-3ef4-a1a8-f29d152d80b3",
+            "position": 1,
+            "title": "",
+            "track-count": 9
+          }
+        ],
+        "packaging": "Jewel Case",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "quality": "normal",
+        "relations": [
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": null,
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "discogs",
+            "type-id": "4a78823c-1c53-4176-a5f3-58026c76f2bc",
+            "url": {
+              "id": "080f7c04-fa14-417b-a791-d3866104b916",
+              "resource": "https://www.discogs.com/release/9408622"
+            }
+          }
+        ],
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "489ce91b-6658-3307-9877-795b68554c98",
+              "iso-3166-1-codes": [
+                "US"
+              ],
+              "name": "United States",
+              "sort-name": "United States",
+              "type": null,
+              "type-id": null
+            },
+            "date": ""
+          }
+        ],
+        "release-group": {
+          "artist-credit": [
+            {
+              "artist": {
+                "country": "US",
+                "disambiguation": "composer",
+                "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                "name": "Michael Gore",
+                "sort-name": "Gore, Michael",
+                "type": "Person",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+              },
+              "joinphrase": "",
+              "name": "Michael Gore"
+            }
+          ],
+          "disambiguation": "",
+          "first-release-date": "1980-04-04",
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+          "secondary-type-ids": [
+            "22a628ad-c082-3c4f-b1b6-d41665107b88"
+          ],
+          "secondary-types": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture"
+        },
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture"
+      },
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael",
+              "type": "Person",
+              "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+            },
+            "joinphrase": "",
+            "name": "Michael Gore"
+          }
+        ],
+        "asin": null,
+        "barcode": "042280003425",
+        "country": "DE",
+        "cover-art-archive": {
+          "artwork": true,
+          "back": true,
+          "count": 9,
+          "darkened": false,
+          "front": true
+        },
+        "date": "1980",
+        "disambiguation": "",
+        "id": "2ef7c278-1862-47b5-ac6b-839aa39052de",
+        "media": [
+          {
+            "format": "CD",
+            "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+            "id": "f420ec43-198e-3fd5-8510-ca9037971d27",
+            "position": 1,
+            "title": "",
+            "track-count": 9
+          }
+        ],
+        "packaging": "Jewel Case",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "quality": "normal",
+        "relations": [],
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+              "iso-3166-1-codes": [
+                "DE"
+              ],
+              "name": "Germany",
+              "sort-name": "Germany",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1980"
+          }
+        ],
+        "release-group": {
+          "artist-credit": [
+            {
+              "artist": {
+                "country": "US",
+                "disambiguation": "composer",
+                "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                "name": "Michael Gore",
+                "sort-name": "Gore, Michael",
+                "type": "Person",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+              },
+              "joinphrase": "",
+              "name": "Michael Gore"
+            }
+          ],
+          "disambiguation": "",
+          "first-release-date": "1980-04-04",
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+          "secondary-type-ids": [
+            "22a628ad-c082-3c4f-b1b6-d41665107b88"
+          ],
+          "secondary-types": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture"
+        },
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture"
+      },
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael",
+              "type": "Person",
+              "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+            },
+            "joinphrase": "",
+            "name": "Michael Gore"
+          }
+        ],
+        "asin": "B000001F2B",
+        "barcode": null,
+        "country": "US",
+        "cover-art-archive": {
+          "artwork": true,
+          "back": false,
+          "count": 1,
+          "darkened": false,
+          "front": true
+        },
+        "date": "1990",
+        "disambiguation": "",
+        "id": "4bed0405-3896-412e-a8cf-9c7398001845",
+        "media": [
+          {
+            "format": "CD",
+            "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+            "id": "83b72e97-7175-3778-9ce3-9307f1dd580a",
+            "position": 1,
+            "title": "",
+            "track-count": 9
+          }
+        ],
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "relations": [
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": null,
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "amazon asin",
+            "type-id": "4f2e710d-166c-480c-a293-2e2c8d658d87",
+            "url": {
+              "id": "553f81b6-afe2-49c3-9ecc-f899fb2e3363",
+              "resource": "https://www.amazon.com/gp/product/B000001F2B"
+            }
+          },
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": null,
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "discogs",
+            "type-id": "4a78823c-1c53-4176-a5f3-58026c76f2bc",
+            "url": {
+              "id": "92f75d0a-e01f-462e-ac68-02998e03887b",
+              "resource": "https://www.discogs.com/release/821736"
+            }
+          }
+        ],
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "489ce91b-6658-3307-9877-795b68554c98",
+              "iso-3166-1-codes": [
+                "US"
+              ],
+              "name": "United States",
+              "sort-name": "United States",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1990"
+          }
+        ],
+        "release-group": {
+          "artist-credit": [
+            {
+              "artist": {
+                "country": "US",
+                "disambiguation": "composer",
+                "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                "name": "Michael Gore",
+                "sort-name": "Gore, Michael",
+                "type": "Person",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+              },
+              "joinphrase": "",
+              "name": "Michael Gore"
+            }
+          ],
+          "disambiguation": "",
+          "first-release-date": "1980-04-04",
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+          "secondary-type-ids": [
+            "22a628ad-c082-3c4f-b1b6-d41665107b88"
+          ],
+          "secondary-types": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture"
+        },
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture"
+      },
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael",
+              "type": "Person",
+              "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+            },
+            "joinphrase": "",
+            "name": "Michael Gore"
+          }
+        ],
+        "asin": "B00008OP1Z",
+        "barcode": "081227386221",
+        "country": "US",
+        "cover-art-archive": {
+          "artwork": true,
+          "back": false,
+          "count": 1,
+          "darkened": false,
+          "front": true
+        },
+        "date": "2003-04-22",
+        "disambiguation": "remastered",
+        "id": "5cf1b0d9-748e-4e96-bb4f-e59242aa80ef",
+        "media": [
+          {
+            "format": "CD",
+            "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+            "id": "c9811508-2d14-33d6-b2ee-acad2717aa7c",
+            "position": 1,
+            "title": "",
+            "track-count": 12
+          }
+        ],
+        "packaging": "Keep Case",
+        "packaging-id": "bb14bb17-e8ad-375f-a3c6-b1f82fd2bcc4",
+        "quality": "normal",
+        "relations": [
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": null,
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "amazon asin",
+            "type-id": "4f2e710d-166c-480c-a293-2e2c8d658d87",
+            "url": {
+              "id": "356b846c-3bcc-41d2-89f5-115f12d6dece",
+              "resource": "https://www.amazon.com/gp/product/B00008OP1Z"
+            }
+          },
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": null,
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "discogs",
+            "type-id": "4a78823c-1c53-4176-a5f3-58026c76f2bc",
+            "url": {
+              "id": "03864ee2-4807-41f9-9633-cd1c17c43a66",
+              "resource": "https://www.discogs.com/release/7674945"
+            }
+          }
+        ],
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "489ce91b-6658-3307-9877-795b68554c98",
+              "iso-3166-1-codes": [
+                "US"
+              ],
+              "name": "United States",
+              "sort-name": "United States",
+              "type": null,
+              "type-id": null
+            },
+            "date": "2003-04-22"
+          }
+        ],
+        "release-group": {
+          "artist-credit": [
+            {
+              "artist": {
+                "country": "US",
+                "disambiguation": "composer",
+                "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                "name": "Michael Gore",
+                "sort-name": "Gore, Michael",
+                "type": "Person",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+              },
+              "joinphrase": "",
+              "name": "Michael Gore"
+            }
+          ],
+          "disambiguation": "",
+          "first-release-date": "1980-04-04",
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+          "secondary-type-ids": [
+            "22a628ad-c082-3c4f-b1b6-d41665107b88"
+          ],
+          "secondary-types": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture"
+        },
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture"
+      },
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael",
+              "type": "Person",
+              "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+            },
+            "joinphrase": "",
+            "name": "Michael Gore"
+          }
+        ],
+        "asin": null,
+        "barcode": "794043166228",
+        "country": "XW",
+        "cover-art-archive": {
+          "artwork": true,
+          "back": false,
+          "count": 1,
+          "darkened": false,
+          "front": true
+        },
+        "date": "2019",
+        "disambiguation": "",
+        "id": "6b5d4da1-1334-483c-9fb4-1559c07c9e11",
+        "media": [
+          {
+            "format": "Digital Media",
+            "format-id": "907a28d9-b3b2-3ef6-89a8-7b18d91d4794",
+            "id": "8f0f8451-5169-33bb-b5db-317eeadf42cc",
+            "position": 1,
+            "title": "",
+            "track-count": 12
+          }
+        ],
+        "packaging": "None",
+        "packaging-id": "119eba76-b343-3e02-a292-f0f00644bb9b",
+        "quality": "normal",
+        "relations": [
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": null,
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "free streaming",
+            "type-id": "08445ccf-7b99-4438-9f9a-fb9ac18099ee",
+            "url": {
+              "id": "0b724c74-3fea-4120-a777-82fda29963db",
+              "resource": "https://music.youtube.com/playlist?list=OLAK5uy_nRKuLeA2-lQ1JcSaaaged1irnWHwBROAQ"
+            }
+          },
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": null,
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "free streaming",
+            "type-id": "08445ccf-7b99-4438-9f9a-fb9ac18099ee",
+            "url": {
+              "id": "fb6bfe23-b20b-4f15-8504-fbc1a53d3709",
+              "resource": "https://open.spotify.com/album/0Dmq3geiHxPk20sTt8sXxy"
+            }
+          },
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": null,
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "free streaming",
+            "type-id": "08445ccf-7b99-4438-9f9a-fb9ac18099ee",
+            "url": {
+              "id": "35eb43f2-f2fb-44d1-8705-f7a03620a09e",
+              "resource": "https://www.deezer.com/album/90184612"
+            }
+          },
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": "2022-06-17",
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "purchase for download",
+            "type-id": "98e08c20-8402-4163-8970-53504bb6a1e4",
+            "url": {
+              "id": "041a5ea4-2949-4191-b67f-5f54d843c94e",
+              "resource": "https://mora.jp/package/43000008/794043166228/"
+            }
+          },
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": "2022-06-17",
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "purchase for download",
+            "type-id": "98e08c20-8402-4163-8970-53504bb6a1e4",
+            "url": {
+              "id": "d94b419f-c7b0-438b-9190-6d0230e36719",
+              "resource": "https://us.7digital.com/artist/various-artists/release/fame-original-motion-picture-soundtrack-9210385"
+            }
+          },
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": null,
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "purchase for download",
+            "type-id": "98e08c20-8402-4163-8970-53504bb6a1e4",
+            "url": {
+              "id": "4869ae9c-7618-4a39-8901-03bbc57e57e4",
+              "resource": "https://music.apple.com/us/album/1454593959"
+            }
+          },
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": null,
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "streaming",
+            "type-id": "320adf26-96fa-4183-9045-1f5f32f833cb",
+            "url": {
+              "id": "4869ae9c-7618-4a39-8901-03bbc57e57e4",
+              "resource": "https://music.apple.com/us/album/1454593959"
+            }
+          }
+        ],
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+              "iso-3166-1-codes": [
+                "XW"
+              ],
+              "name": "[Worldwide]",
+              "sort-name": "[Worldwide]",
+              "type": null,
+              "type-id": null
+            },
+            "date": "2019"
+          }
+        ],
+        "release-group": {
+          "artist-credit": [
+            {
+              "artist": {
+                "country": "US",
+                "disambiguation": "composer",
+                "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                "name": "Michael Gore",
+                "sort-name": "Gore, Michael",
+                "type": "Person",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+              },
+              "joinphrase": "",
+              "name": "Michael Gore"
+            }
+          ],
+          "disambiguation": "",
+          "first-release-date": "1980-04-04",
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+          "secondary-type-ids": [
+            "22a628ad-c082-3c4f-b1b6-d41665107b88"
+          ],
+          "secondary-types": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture"
+        },
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture"
+      },
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael",
+              "type": "Person",
+              "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+            },
+            "joinphrase": "",
+            "name": "Michael Gore"
+          }
+        ],
+        "asin": null,
+        "barcode": "",
+        "country": "GB",
+        "cover-art-archive": {
+          "artwork": true,
+          "back": true,
+          "count": 5,
+          "darkened": false,
+          "front": true
+        },
+        "date": "1980-04-04",
+        "disambiguation": "",
+        "id": "9cb04f84-53d9-4ac8-9b0e-e915d182968f",
+        "media": [
+          {
+            "format": "12\" Vinyl",
+            "format-id": "3e9080b0-5e6c-34ab-bd15-f526b6306a64",
+            "id": "a972b419-24f1-3eed-8707-5d96af662807",
+            "position": 1,
+            "title": "",
+            "track-count": 9
+          }
+        ],
+        "packaging": "Cardboard/Paper Sleeve",
+        "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+        "quality": "normal",
+        "relations": [],
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+              "iso-3166-1-codes": [
+                "GB"
+              ],
+              "name": "United Kingdom",
+              "sort-name": "United Kingdom",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1980-04-04"
+          }
+        ],
+        "release-group": {
+          "artist-credit": [
+            {
+              "artist": {
+                "country": "US",
+                "disambiguation": "composer",
+                "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                "name": "Michael Gore",
+                "sort-name": "Gore, Michael",
+                "type": "Person",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+              },
+              "joinphrase": "",
+              "name": "Michael Gore"
+            }
+          ],
+          "disambiguation": "",
+          "first-release-date": "1980-04-04",
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+          "secondary-type-ids": [
+            "22a628ad-c082-3c4f-b1b6-d41665107b88"
+          ],
+          "secondary-types": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture"
+        },
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture"
+      },
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael",
+              "type": "Person",
+              "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+            },
+            "joinphrase": "",
+            "name": "Michael Gore"
+          }
+        ],
+        "asin": null,
+        "barcode": "",
+        "country": "US",
+        "cover-art-archive": {
+          "artwork": true,
+          "back": false,
+          "count": 1,
+          "darkened": false,
+          "front": true
+        },
+        "date": "2003-04-22",
+        "disambiguation": "BMG club edition",
+        "id": "9f05ec02-a787-43b3-99cb-0ed85fa405ab",
+        "media": [
+          {
+            "format": "CD",
+            "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+            "id": "54397484-a556-3188-b33b-ccde069e19bc",
+            "position": 1,
+            "title": "",
+            "track-count": 12
+          }
+        ],
+        "packaging": "Jewel Case",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "quality": "normal",
+        "relations": [],
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "489ce91b-6658-3307-9877-795b68554c98",
+              "iso-3166-1-codes": [
+                "US"
+              ],
+              "name": "United States",
+              "sort-name": "United States",
+              "type": null,
+              "type-id": null
+            },
+            "date": "2003-04-22"
+          }
+        ],
+        "release-group": {
+          "artist-credit": [
+            {
+              "artist": {
+                "country": "US",
+                "disambiguation": "composer",
+                "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                "name": "Michael Gore",
+                "sort-name": "Gore, Michael",
+                "type": "Person",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+              },
+              "joinphrase": "",
+              "name": "Michael Gore"
+            }
+          ],
+          "disambiguation": "",
+          "first-release-date": "1980-04-04",
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+          "secondary-type-ids": [
+            "22a628ad-c082-3c4f-b1b6-d41665107b88"
+          ],
+          "secondary-types": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture"
+        },
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture"
+      },
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael",
+              "type": "Person",
+              "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+            },
+            "joinphrase": "",
+            "name": "Michael Gore"
+          }
+        ],
+        "asin": "B004LC7Z10",
+        "barcode": "3259180003425",
+        "country": "DE",
+        "cover-art-archive": {
+          "artwork": true,
+          "back": true,
+          "count": 3,
+          "darkened": false,
+          "front": true
+        },
+        "date": "1983",
+        "disambiguation": "",
+        "id": "c38c1dbf-0edb-4a77-a39a-a6c6eac4e459",
+        "media": [
+          {
+            "format": "CD",
+            "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+            "id": "77d2c30c-acb4-3c6d-9332-d6c3b774da71",
+            "position": 1,
+            "title": "",
+            "track-count": 9
+          }
+        ],
+        "packaging": "Jewel Case",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "quality": "normal",
+        "relations": [
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": null,
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "amazon asin",
+            "type-id": "4f2e710d-166c-480c-a293-2e2c8d658d87",
+            "url": {
+              "id": "241e5493-8508-4047-b61f-53486739aaee",
+              "resource": "https://www.amazon.de/gp/product/B004LC7Z10"
+            }
+          },
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": null,
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "discogs",
+            "type-id": "4a78823c-1c53-4176-a5f3-58026c76f2bc",
+            "url": {
+              "id": "706bb940-9583-4dc2-a047-90ef5cf739fc",
+              "resource": "https://www.discogs.com/release/6564157"
+            }
+          }
+        ],
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+              "iso-3166-1-codes": [
+                "DE"
+              ],
+              "name": "Germany",
+              "sort-name": "Germany",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1983"
+          }
+        ],
+        "release-group": {
+          "artist-credit": [
+            {
+              "artist": {
+                "country": "US",
+                "disambiguation": "composer",
+                "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                "name": "Michael Gore",
+                "sort-name": "Gore, Michael",
+                "type": "Person",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+              },
+              "joinphrase": "",
+              "name": "Michael Gore"
+            }
+          ],
+          "disambiguation": "",
+          "first-release-date": "1980-04-04",
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+          "secondary-type-ids": [
+            "22a628ad-c082-3c4f-b1b6-d41665107b88"
+          ],
+          "secondary-types": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture"
+        },
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture"
+      },
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael",
+              "type": "Person",
+              "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+            },
+            "joinphrase": "",
+            "name": "Michael Gore"
+          }
+        ],
+        "asin": null,
+        "barcode": "602527150307",
+        "country": "XE",
+        "cover-art-archive": {
+          "artwork": true,
+          "back": true,
+          "count": 3,
+          "darkened": false,
+          "front": true
+        },
+        "date": "2009",
+        "disambiguation": "",
+        "id": "dbd43a5b-9040-4176-ad4c-595e2e97360f",
+        "media": [
+          {
+            "format": "CD",
+            "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+            "id": "8fcab284-dcaf-39bc-92ef-e3083529d645",
+            "position": 1,
+            "title": "",
+            "track-count": 12
+          }
+        ],
+        "packaging": "Jewel Case",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "quality": "normal",
+        "relations": [
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": null,
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "discogs",
+            "type-id": "4a78823c-1c53-4176-a5f3-58026c76f2bc",
+            "url": {
+              "id": "f7c091b7-e2eb-44e8-9f24-13eef0f9fabf",
+              "resource": "https://www.discogs.com/release/7044600"
+            }
+          }
+        ],
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+              "iso-3166-1-codes": [
+                "XE"
+              ],
+              "name": "Europe",
+              "sort-name": "Europe",
+              "type": null,
+              "type-id": null
+            },
+            "date": "2009"
+          }
+        ],
+        "release-group": {
+          "artist-credit": [
+            {
+              "artist": {
+                "country": "US",
+                "disambiguation": "composer",
+                "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                "name": "Michael Gore",
+                "sort-name": "Gore, Michael",
+                "type": "Person",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+              },
+              "joinphrase": "",
+              "name": "Michael Gore"
+            }
+          ],
+          "disambiguation": "",
+          "first-release-date": "1980-04-04",
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+          "secondary-type-ids": [
+            "22a628ad-c082-3c4f-b1b6-d41665107b88"
+          ],
+          "secondary-types": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture"
+        },
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture"
+      },
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael",
+              "type": "Person",
+              "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+            },
+            "joinphrase": "",
+            "name": "Michael Gore"
+          }
+        ],
+        "asin": null,
+        "barcode": "",
+        "country": "US",
+        "cover-art-archive": {
+          "artwork": true,
+          "back": false,
+          "count": 1,
+          "darkened": false,
+          "front": true
+        },
+        "date": "1980",
+        "disambiguation": "",
+        "id": "dfb44f8a-c04c-41b9-a7cc-fb0043573937",
+        "media": [
+          {
+            "format": "12\" Vinyl",
+            "format-id": "3e9080b0-5e6c-34ab-bd15-f526b6306a64",
+            "id": "286146cc-699b-3e41-af60-943ca1dd0110",
+            "position": 1,
+            "title": "",
+            "track-count": 9
+          }
+        ],
+        "packaging": null,
+        "packaging-id": null,
+        "quality": "normal",
+        "relations": [
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": null,
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "discogs",
+            "type-id": "4a78823c-1c53-4176-a5f3-58026c76f2bc",
+            "url": {
+              "id": "df6cba74-847c-4660-91db-30d44b3f0810",
+              "resource": "https://www.discogs.com/release/570708"
+            }
+          }
+        ],
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "489ce91b-6658-3307-9877-795b68554c98",
+              "iso-3166-1-codes": [
+                "US"
+              ],
+              "name": "United States",
+              "sort-name": "United States",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1980"
+          }
+        ],
+        "release-group": {
+          "artist-credit": [
+            {
+              "artist": {
+                "country": "US",
+                "disambiguation": "composer",
+                "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                "name": "Michael Gore",
+                "sort-name": "Gore, Michael",
+                "type": "Person",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+              },
+              "joinphrase": "",
+              "name": "Michael Gore"
+            }
+          ],
+          "disambiguation": "",
+          "first-release-date": "1980-04-04",
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+          "secondary-type-ids": [
+            "22a628ad-c082-3c4f-b1b6-d41665107b88"
+          ],
+          "secondary-types": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture"
+        },
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture"
+      },
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael",
+              "type": "Person",
+              "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+            },
+            "joinphrase": "",
+            "name": "Michael Gore"
+          }
+        ],
+        "asin": null,
+        "barcode": "794043166228",
+        "country": "XW",
+        "cover-art-archive": {
+          "artwork": true,
+          "back": false,
+          "count": 1,
+          "darkened": false,
+          "front": true
+        },
+        "date": "2012-11-28",
+        "disambiguation": "",
+        "id": "dfe5667c-e58d-4af4-a2b1-685093cfde50",
+        "media": [
+          {
+            "format": "Digital Media",
+            "format-id": "907a28d9-b3b2-3ef6-89a8-7b18d91d4794",
+            "id": "a857f464-8277-34d1-b82a-9f1deb6e64a0",
+            "position": 1,
+            "title": "",
+            "track-count": 12
+          }
+        ],
+        "packaging": "None",
+        "packaging-id": "119eba76-b343-3e02-a292-f0f00644bb9b",
+        "quality": "normal",
+        "relations": [
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": null,
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "purchase for download",
+            "type-id": "98e08c20-8402-4163-8970-53504bb6a1e4",
+            "url": {
+              "id": "4163760f-977b-4b0b-ae79-c18650e6792a",
+              "resource": "https://us.7digital.com/artist/various-artists/release/fame-the-original-soundtrack-from-the-motion-picture-3641879"
+            }
+          },
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": null,
+            "direction": "forward",
+            "end": null,
+            "ended": true,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "purchase for download",
+            "type-id": "98e08c20-8402-4163-8970-53504bb6a1e4",
+            "url": {
+              "id": "1daf42e1-8667-4984-954b-aa2e71a20180",
+              "resource": "https://itunes.apple.com/us/album/id583110271"
+            }
+          }
+        ],
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+              "iso-3166-1-codes": [
+                "XW"
+              ],
+              "name": "[Worldwide]",
+              "sort-name": "[Worldwide]",
+              "type": null,
+              "type-id": null
+            },
+            "date": "2012-11-28"
+          }
+        ],
+        "release-group": {
+          "artist-credit": [
+            {
+              "artist": {
+                "country": "US",
+                "disambiguation": "composer",
+                "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                "name": "Michael Gore",
+                "sort-name": "Gore, Michael",
+                "type": "Person",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+              },
+              "joinphrase": "",
+              "name": "Michael Gore"
+            }
+          ],
+          "disambiguation": "",
+          "first-release-date": "1980-04-04",
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+          "secondary-type-ids": [
+            "22a628ad-c082-3c4f-b1b6-d41665107b88"
+          ],
+          "secondary-types": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture"
+        },
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture"
+      },
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael",
+              "type": "Person",
+              "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+            },
+            "joinphrase": "",
+            "name": "Michael Gore"
+          }
+        ],
+        "asin": null,
+        "barcode": "",
+        "country": "FR",
+        "cover-art-archive": {
+          "artwork": false,
+          "back": false,
+          "count": 0,
+          "darkened": false,
+          "front": false
+        },
+        "date": "1980",
+        "disambiguation": "",
+        "id": "e11d28a4-ffd4-4eb4-95fb-b60d0ef672b3",
+        "media": [
+          {
+            "format": "12\" Vinyl",
+            "format-id": "3e9080b0-5e6c-34ab-bd15-f526b6306a64",
+            "id": "d1a54bd6-05d1-43b0-8d84-aeead3da456e",
+            "position": 1,
+            "title": "",
+            "track-count": 9
+          }
+        ],
+        "packaging": "Cardboard/Paper Sleeve",
+        "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+        "quality": "normal",
+        "relations": [
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": null,
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "discogs",
+            "type-id": "4a78823c-1c53-4176-a5f3-58026c76f2bc",
+            "url": {
+              "id": "4854653e-2ab8-4e61-9550-22386614d77e",
+              "resource": "https://www.discogs.com/release/1377341"
+            }
+          }
+        ],
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "08310658-51eb-3801-80de-5a0739207115",
+              "iso-3166-1-codes": [
+                "FR"
+              ],
+              "name": "France",
+              "sort-name": "France",
+              "type": null,
+              "type-id": null
+            },
+            "date": "1980"
+          }
+        ],
+        "release-group": {
+          "artist-credit": [
+            {
+              "artist": {
+                "country": "US",
+                "disambiguation": "composer",
+                "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                "name": "Michael Gore",
+                "sort-name": "Gore, Michael",
+                "type": "Person",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+              },
+              "joinphrase": "",
+              "name": "Michael Gore"
+            }
+          ],
+          "disambiguation": "",
+          "first-release-date": "1980-04-04",
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+          "secondary-type-ids": [
+            "22a628ad-c082-3c4f-b1b6-d41665107b88"
+          ],
+          "secondary-types": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture"
+        },
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame : Bande originale du film"
+      },
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "composer",
+              "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+              "name": "Michael Gore",
+              "sort-name": "Gore, Michael",
+              "type": "Person",
+              "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+            },
+            "joinphrase": "",
+            "name": "Michael Gore"
+          }
+        ],
+        "asin": null,
+        "barcode": "081227386221",
+        "country": "XE",
+        "cover-art-archive": {
+          "artwork": true,
+          "back": true,
+          "count": 5,
+          "darkened": false,
+          "front": true
+        },
+        "date": "2003",
+        "disambiguation": "",
+        "id": "f3e02113-da15-4ae4-bfe6-50798353d09d",
+        "media": [
+          {
+            "format": "CD",
+            "format-id": "9712d52a-4509-3d4b-a1a2-67c88c643e31",
+            "id": "c821449f-7203-34fb-b920-643d6955a437",
+            "position": 1,
+            "title": "",
+            "track-count": 12
+          }
+        ],
+        "packaging": "Jewel Case",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "quality": "normal",
+        "relations": [
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": null,
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "discogs",
+            "type-id": "4a78823c-1c53-4176-a5f3-58026c76f2bc",
+            "url": {
+              "id": "51a1c24f-5cca-4236-b939-2a83e6859367",
+              "resource": "https://www.discogs.com/release/3192354"
+            }
+          },
+          {
+            "attribute-ids": {},
+            "attribute-values": {},
+            "attributes": [],
+            "begin": null,
+            "direction": "forward",
+            "end": null,
+            "ended": false,
+            "source-credit": "",
+            "target-credit": "",
+            "target-type": "url",
+            "type": "discogs",
+            "type-id": "4a78823c-1c53-4176-a5f3-58026c76f2bc",
+            "url": {
+              "id": "f61fdfa6-757b-4996-8267-5453e2b469d2",
+              "resource": "https://www.discogs.com/release/7607079"
+            }
+          }
+        ],
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+              "iso-3166-1-codes": [
+                "XE"
+              ],
+              "name": "Europe",
+              "sort-name": "Europe",
+              "type": null,
+              "type-id": null
+            },
+            "date": "2003"
+          }
+        ],
+        "release-group": {
+          "artist-credit": [
+            {
+              "artist": {
+                "country": "US",
+                "disambiguation": "composer",
+                "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                "name": "Michael Gore",
+                "sort-name": "Gore, Michael",
+                "type": "Person",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+              },
+              "joinphrase": "",
+              "name": "Michael Gore"
+            }
+          ],
+          "disambiguation": "",
+          "first-release-date": "1980-04-04",
+          "id": "06b6db80-51ef-3d21-81e1-150c246fc6c9",
+          "primary-type": "Album",
+          "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+          "secondary-type-ids": [
+            "22a628ad-c082-3c4f-b1b6-d41665107b88"
+          ],
+          "secondary-types": [
+            "Soundtrack"
+          ],
+          "title": "Fame: The Original Soundtrack From the Motion Picture"
+        },
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "title": "Fame: The Original Soundtrack From the Motion Picture"
+      }
+    ]
+  },
+  "status": 200
+}

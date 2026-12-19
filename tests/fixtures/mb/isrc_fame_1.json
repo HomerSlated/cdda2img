@@ -1,0 +1,31 @@
+{
+  "body": {
+    "isrc": "GBA078000010",
+    "recordings": [
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "disambiguation": "",
+              "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+              "name": "Irene Cara",
+              "sort-name": "Cara, Irene",
+              "type": "Person",
+              "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+            },
+            "joinphrase": "",
+            "name": "Irene Cara"
+          }
+        ],
+        "disambiguation": "album version",
+        "first-release-date": "1980-04-04",
+        "id": "ef710a29-456d-41ac-877a-88f089aa096e",
+        "length": 314000,
+        "title": "Fame",
+        "video": false
+      }
+    ]
+  },
+  "status": 200
+}

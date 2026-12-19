@@ -1,0 +1,37 @@
+{
+  "release": {
+    "asin": "B004LC7Z10",
+    "barcode": "3259180003425",
+    "country": "DE",
+    "cover-art-archive": {
+      "artwork": "true",
+      "back": "true",
+      "count": "3",
+      "front": "true"
+    },
+    "date": "1983",
+    "id": "c38c1dbf-0edb-4a77-a39a-a6c6eac4e459",
+    "packaging": "Jewel Case",
+    "quality": "normal",
+    "release-event-count": 1,
+    "release-event-list": [
+      {
+        "area": {
+          "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+          "iso-3166-1-code-list": [
+            "DE"
+          ],
+          "name": "Germany",
+          "sort-name": "Germany"
+        },
+        "date": "1983"
+      }
+    ],
+    "status": "Official",
+    "text-representation": {
+      "language": "eng",
+      "script": "Latn"
+    },
+    "title": "Fame: The Original Soundtrack From the Motion Picture"
+  }
+}

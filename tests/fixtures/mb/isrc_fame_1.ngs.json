@@ -1,0 +1,1014 @@
+{
+  "isrc": {
+    "id": "GBA078000010",
+    "recording-count": 1,
+    "recording-list": [
+      {
+        "artist-credit": [
+          {
+            "artist": {
+              "country": "US",
+              "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+              "name": "Irene Cara",
+              "sort-name": "Cara, Irene",
+              "type": "Person"
+            }
+          }
+        ],
+        "artist-credit-phrase": "Irene Cara",
+        "disambiguation": "album version",
+        "id": "ef710a29-456d-41ac-877a-88f089aa096e",
+        "length": "314000",
+        "release-count": 101,
+        "release-list": [
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "composer",
+                  "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                  "name": "Michael Gore",
+                  "sort-name": "Gore, Michael",
+                  "type": "Person"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Michael Gore",
+            "barcode": "",
+            "country": "GB",
+            "date": "1980-04-04",
+            "id": "9cb04f84-53d9-4ac8-9b0e-e915d182968f",
+            "packaging": "Cardboard/Paper Sleeve",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+                  "iso-3166-1-code-list": [
+                    "GB"
+                  ],
+                  "name": "United Kingdom",
+                  "sort-name": "United Kingdom"
+                },
+                "date": "1980-04-04"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "Fame: The Original Soundtrack From the Motion Picture"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "composer",
+                  "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                  "name": "Michael Gore",
+                  "sort-name": "Gore, Michael",
+                  "type": "Person"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Michael Gore",
+            "barcode": "",
+            "country": "FR",
+            "date": "1980",
+            "id": "e11d28a4-ffd4-4eb4-95fb-b60d0ef672b3",
+            "packaging": "Cardboard/Paper Sleeve",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "08310658-51eb-3801-80de-5a0739207115",
+                  "iso-3166-1-code-list": [
+                    "FR"
+                  ],
+                  "name": "France",
+                  "sort-name": "France"
+                },
+                "date": "1980"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "Fame : Bande originale du film"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "composer",
+                  "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                  "name": "Michael Gore",
+                  "sort-name": "Gore, Michael",
+                  "type": "Person"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Michael Gore",
+            "barcode": "",
+            "country": "US",
+            "date": "1980",
+            "id": "dfb44f8a-c04c-41b9-a7cc-fb0043573937",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "489ce91b-6658-3307-9877-795b68554c98",
+                  "iso-3166-1-code-list": [
+                    "US"
+                  ],
+                  "name": "United States",
+                  "sort-name": "United States"
+                },
+                "date": "1980"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "Fame: The Original Soundtrack From the Motion Picture"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "composer",
+                  "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                  "name": "Michael Gore",
+                  "sort-name": "Gore, Michael",
+                  "type": "Person"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Michael Gore",
+            "barcode": "042280003425",
+            "country": "DE",
+            "date": "1980",
+            "id": "2ef7c278-1862-47b5-ac6b-839aa39052de",
+            "packaging": "Jewel Case",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+                  "iso-3166-1-code-list": [
+                    "DE"
+                  ],
+                  "name": "Germany",
+                  "sort-name": "Germany"
+                },
+                "date": "1980"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "Fame: The Original Soundtrack From the Motion Picture"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "id": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+                  "name": "Irene Cara",
+                  "sort-name": "Cara, Irene",
+                  "type": "Person"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Irene Cara",
+            "barcode": "",
+            "country": "NL",
+            "date": "1983",
+            "id": "16a48d80-988d-4601-bd9f-5d4c53054f6f",
+            "packaging": "Cardboard/Paper Sleeve",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "ef1b7cc0-cd26-36f4-8ea0-04d9623786c7",
+                  "iso-3166-1-code-list": [
+                    "NL"
+                  ],
+                  "name": "Netherlands",
+                  "sort-name": "Netherlands"
+                },
+                "date": "1983"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "Fame (Special Remix)"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "composer",
+                  "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                  "name": "Michael Gore",
+                  "sort-name": "Gore, Michael",
+                  "type": "Person"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Michael Gore",
+            "barcode": "3259180003425",
+            "country": "DE",
+            "date": "1983",
+            "id": "c38c1dbf-0edb-4a77-a39a-a6c6eac4e459",
+            "packaging": "Jewel Case",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+                  "iso-3166-1-code-list": [
+                    "DE"
+                  ],
+                  "name": "Germany",
+                  "sort-name": "Germany"
+                },
+                "date": "1983"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "Fame: The Original Soundtrack From the Motion Picture"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "disambiguation": "add compilations to this artist",
+                  "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                  "name": "Various Artists",
+                  "sort-name": "Various Artists",
+                  "type": "Other"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Various Artists",
+            "barcode": "042281133725",
+            "country": "DE",
+            "date": "1983",
+            "id": "35e989f6-4be9-4cce-9d8a-c1a01ff5f4f9",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+                  "iso-3166-1-code-list": [
+                    "DE"
+                  ],
+                  "name": "Germany",
+                  "sort-name": "Germany"
+                },
+                "date": "1983"
+              }
+            ],
+            "status": "Promotion",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "Sampler U.S.A.: Popular Repertoire"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "disambiguation": "add compilations to this artist",
+                  "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                  "name": "Various Artists",
+                  "sort-name": "Various Artists",
+                  "type": "Other"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Various Artists",
+            "barcode": "042281605529",
+            "country": "US",
+            "date": "1984-11",
+            "id": "05d0c51b-168b-4d84-ad31-4df2d0bf4f8e",
+            "packaging": "Jewel Case",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "489ce91b-6658-3307-9877-795b68554c98",
+                  "iso-3166-1-code-list": [
+                    "US"
+                  ],
+                  "name": "United States",
+                  "sort-name": "United States"
+                },
+                "date": "1984-11"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "Hear the Light Volume II"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "disambiguation": "add compilations to this artist",
+                  "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                  "name": "Various Artists",
+                  "sort-name": "Various Artists",
+                  "type": "Other"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Various Artists",
+            "country": "NL",
+            "date": "1989",
+            "id": "857c6369-8caf-4b97-af88-b412ced53c4c",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "ef1b7cc0-cd26-36f4-8ea0-04d9623786c7",
+                  "iso-3166-1-code-list": [
+                    "NL"
+                  ],
+                  "name": "Netherlands",
+                  "sort-name": "Netherlands"
+                },
+                "date": "1989"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "mul",
+              "script": "Latn"
+            },
+            "title": "25 jaar Top 40 hits, deel 5: \u201981\u2013\u201984"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "country": "US",
+                  "disambiguation": "composer",
+                  "id": "132afd11-b826-4518-8cca-7bea6b65fd41",
+                  "name": "Michael Gore",
+                  "sort-name": "Gore, Michael",
+                  "type": "Person"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Michael Gore",
+            "country": "US",
+            "date": "1990",
+            "id": "4bed0405-3896-412e-a8cf-9c7398001845",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "489ce91b-6658-3307-9877-795b68554c98",
+                  "iso-3166-1-code-list": [
+                    "US"
+                  ],
+                  "name": "United States",
+                  "sort-name": "United States"
+                },
+                "date": "1990"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "Fame: The Original Soundtrack From the Motion Picture"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "disambiguation": "add compilations to this artist",
+                  "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                  "name": "Various Artists",
+                  "sort-name": "Various Artists",
+                  "type": "Other"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Various Artists",
+            "barcode": "077779531721",
+            "country": "AU",
+            "date": "1990",
+            "id": "a2a7752a-9879-42b7-9bbc-79d7a05ecf06",
+            "packaging": "Fatbox",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "106e0bec-b638-3b37-b731-f53d507dc00e",
+                  "iso-3166-1-code-list": [
+                    "AU"
+                  ],
+                  "name": "Australia",
+                  "sort-name": "Australia"
+                },
+                "date": "1990"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "The 80\u2019s Collection, Volume Two"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "disambiguation": "add compilations to this artist",
+                  "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                  "name": "Various Artists",
+                  "sort-name": "Various Artists",
+                  "type": "Other"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Various Artists",
+            "barcode": "042284526722",
+            "country": "DE",
+            "date": "1991",
+            "id": "3246ec4d-89c6-4066-b6b7-fa6735a700a8",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+                  "iso-3166-1-code-list": [
+                    "DE"
+                  ],
+                  "name": "Germany",
+                  "sort-name": "Germany"
+                },
+                "date": "1991"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "Action Kino Hits"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "disambiguation": "add compilations to this artist",
+                  "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                  "name": "Various Artists",
+                  "sort-name": "Various Artists",
+                  "type": "Other"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Various Artists",
+            "barcode": "",
+            "date": "1992",
+            "id": "e80c6446-93da-40c4-8fd1-b9db9295bdd1",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "date": "1992"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "nld",
+              "script": "Latn"
+            },
+            "title": "25 jaar Number 1 Hits"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "disambiguation": "add compilations to this artist",
+                  "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                  "name": "Various Artists",
+                  "sort-name": "Various Artists",
+                  "type": "Other"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Various Artists",
+            "barcode": "731451542022",
+            "country": "FR",
+            "date": "1992",
+            "id": "ec2205f7-5949-46f8-8470-a1588f694800",
+            "packaging": "Jewel Case",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "08310658-51eb-3801-80de-5a0739207115",
+                  "iso-3166-1-code-list": [
+                    "FR"
+                  ],
+                  "name": "France",
+                  "sort-name": "France"
+                },
+                "date": "1992"
+              }
+            ],
+            "status": "Promotion",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "Cin\u00e9 Hits: Les Plus Grandes Musiques de films"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "disambiguation": "add compilations to this artist",
+                  "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                  "name": "Various Artists",
+                  "sort-name": "Various Artists",
+                  "type": "Other"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Various Artists",
+            "barcode": "5099747263125",
+            "country": "NL",
+            "date": "1992",
+            "id": "169d3a7a-408f-4a04-9d02-e4785df6ea1c",
+            "packaging": "Jewel Case",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "ef1b7cc0-cd26-36f4-8ea0-04d9623786c7",
+                  "iso-3166-1-code-list": [
+                    "NL"
+                  ],
+                  "name": "Netherlands",
+                  "sort-name": "Netherlands"
+                },
+                "date": "1992"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "Nr 1 Hits Uit de Top 40: 1965-1991"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "disambiguation": "add compilations to this artist",
+                  "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                  "name": "Various Artists",
+                  "sort-name": "Various Artists",
+                  "type": "Other"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Various Artists",
+            "barcode": "743211411929",
+            "country": "FR",
+            "date": "1993",
+            "id": "618efc8c-ddfc-4571-a988-99817586689c",
+            "packaging": "Jewel Case",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "08310658-51eb-3801-80de-5a0739207115",
+                  "iso-3166-1-code-list": [
+                    "FR"
+                  ],
+                  "name": "France",
+                  "sort-name": "France"
+                },
+                "date": "1993"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "Cin\u00e9 Dancing"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "disambiguation": "add compilations to this artist",
+                  "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                  "name": "Various Artists",
+                  "sort-name": "Various Artists",
+                  "type": "Other"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Various Artists",
+            "barcode": "0077778937425",
+            "country": "ZA",
+            "date": "1993",
+            "disambiguation": "South Africa",
+            "id": "6b3982ac-40ff-4883-bbb8-6ecde961102c",
+            "packaging": "Jewel Case",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "50cc7852-862e-30ae-aa82-385fe7135b7f",
+                  "iso-3166-1-code-list": [
+                    "ZA"
+                  ],
+                  "name": "South Africa",
+                  "sort-name": "South Africa"
+                },
+                "date": "1993"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "The Best Years of Your Life, Volume 1"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "disambiguation": "add compilations to this artist",
+                  "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                  "name": "Various Artists",
+                  "sort-name": "Various Artists",
+                  "type": "Other"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Various Artists",
+            "barcode": "731452021724",
+            "country": "US",
+            "date": "1994",
+            "id": "23e76eef-c4ea-4e90-a788-3a9f993e6eb1",
+            "packaging": "Jewel Case",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "489ce91b-6658-3307-9877-795b68554c98",
+                  "iso-3166-1-code-list": [
+                    "US"
+                  ],
+                  "name": "United States",
+                  "sort-name": "United States"
+                },
+                "date": "1994"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "Disco Nights, Volume 1: Divas of Dance"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "disambiguation": "add compilations to this artist",
+                  "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                  "name": "Various Artists",
+                  "sort-name": "Various Artists",
+                  "type": "Other"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Various Artists",
+            "barcode": "731453502420",
+            "country": "NL",
+            "date": "1995",
+            "id": "60f235b7-409d-4890-b181-798fa9970571",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "ef1b7cc0-cd26-36f4-8ea0-04d9623786c7",
+                  "iso-3166-1-code-list": [
+                    "NL"
+                  ],
+                  "name": "Netherlands",
+                  "sort-name": "Netherlands"
+                },
+                "date": "1995"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "30 Jaar Radio 3 FM 1975-1984"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "disambiguation": "add compilations to this artist",
+                  "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                  "name": "Various Artists",
+                  "sort-name": "Various Artists",
+                  "type": "Other"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Various Artists",
+            "barcode": "011301512628",
+            "country": "US",
+            "date": "1995",
+            "id": "6c6e4073-305e-46db-855d-0a8cf58f7806",
+            "packaging": "Other",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "489ce91b-6658-3307-9877-795b68554c98",
+                  "iso-3166-1-code-list": [
+                    "US"
+                  ],
+                  "name": "United States",
+                  "sort-name": "United States"
+                },
+                "date": "1995"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "Dance Fever: The Best of Disco"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "disambiguation": "add compilations to this artist",
+                  "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                  "name": "Various Artists",
+                  "sort-name": "Various Artists",
+                  "type": "Other"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Various Artists",
+            "barcode": "7393758339281",
+            "country": "SE",
+            "date": "1995",
+            "id": "650e2f01-4205-441a-90f2-a37ece5282c9",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "23d10872-f5ae-3f0c-bf55-332788a16ecb",
+                  "iso-3166-1-code-list": [
+                    "SE"
+                  ],
+                  "name": "Sweden",
+                  "sort-name": "Sweden"
+                },
+                "date": "1995"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "Most Wanted Movie Hits"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "disambiguation": "add compilations to this artist",
+                  "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                  "name": "Various Artists",
+                  "sort-name": "Various Artists",
+                  "type": "Other"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Various Artists",
+            "barcode": "731452592828",
+            "country": "DK",
+            "date": "1995",
+            "id": "b2662e14-0ea7-4439-a1c7-9a4cfa6332ec",
+            "packaging": "Jewel Case",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "4757b525-2a60-324a-b060-578765d2c993",
+                  "iso-3166-1-code-list": [
+                    "DK"
+                  ],
+                  "name": "Denmark",
+                  "sort-name": "Denmark"
+                },
+                "date": "1995"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "Most Wanted Movie Hits"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "disambiguation": "add compilations to this artist",
+                  "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                  "name": "Various Artists",
+                  "sort-name": "Various Artists",
+                  "type": "Other"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Various Artists",
+            "country": "FR",
+            "date": "1995",
+            "id": "12aef762-4318-4192-843c-c2f17cf6509b",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "08310658-51eb-3801-80de-5a0739207115",
+                  "iso-3166-1-code-list": [
+                    "FR"
+                  ],
+                  "name": "France",
+                  "sort-name": "France"
+                },
+                "date": "1995"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "Pop\u2019n\u2019Rock 80, Volume 1"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "disambiguation": "add compilations to this artist",
+                  "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                  "name": "Various Artists",
+                  "sort-name": "Various Artists",
+                  "type": "Other"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Various Artists",
+            "barcode": "",
+            "country": "DK",
+            "date": "1995",
+            "id": "8ba182c7-872d-4d39-bef5-2942278f89bb",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "4757b525-2a60-324a-b060-578765d2c993",
+                  "iso-3166-1-code-list": [
+                    "DK"
+                  ],
+                  "name": "Denmark",
+                  "sort-name": "Denmark"
+                },
+                "date": "1995"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "The Very Best of Pop Music 1982-83"
+          },
+          {
+            "artist-credit": [
+              {
+                "artist": {
+                  "disambiguation": "add compilations to this artist",
+                  "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                  "name": "Various Artists",
+                  "sort-name": "Various Artists",
+                  "type": "Other"
+                }
+              }
+            ],
+            "artist-credit-phrase": "Various Artists",
+            "barcode": "6001210871835",
+            "country": "ZA",
+            "date": "1996-07-31",
+            "id": "f9a9f80d-8498-4bde-9b41-270d57c65df9",
+            "packaging": "Fatbox",
+            "quality": "normal",
+            "release-event-count": 1,
+            "release-event-list": [
+              {
+                "area": {
+                  "id": "50cc7852-862e-30ae-aa82-385fe7135b7f",
+                  "iso-3166-1-code-list": [
+                    "ZA"
+                  ],
+                  "name": "South Africa",
+                  "sort-name": "South Africa"
+                },
+                "date": "1996-07-31"
+              }
+            ],
+            "status": "Official",
+            "text-representation": {
+              "language": "eng",
+              "script": "Latn"
+            },
+            "title": "40 Years of Number 1s"
+          }
+        ],
+        "title": "Fame"
+      }
+    ]
+  }
+}
