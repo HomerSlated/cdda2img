@@ -6084,6 +6084,7 @@ def _settle_identity_after_menu(
         else:
             disc = _pair_after_pick(disc, provenance, candidates, tui=tui)
     _settle_discogs_master(disc)
+    _adopt_various_artists(disc, provenance, candidates, mb_result.meta)
     _require_discogs_release(provenance, archival=archival)
     _rejudge_original_release(
         disc,
@@ -6097,6 +6098,45 @@ def _settle_identity_after_menu(
         disc = _settle_release_year(disc, provenance, ask=reopen is not None, gap=gap)
         _require_identity_complete(disc, provenance, gap=gap, asked=reopen is not None)
     return disc
+
+
+def _adopt_various_artists(
+    disc: RBIDisc,
+    provenance: dict[str, str],
+    candidates: list[DiscMeta],
+    meta: DiscMeta | None,
+) -> None:
+    """A settled pair whose Discogs release credits "Various" while MusicBrainz
+    credits one artist is recorded under "Various Artists", when everything else
+    matches (a strong field agrees and nothing contradicts; kgr, 2026-12-19:
+    *Fame*, credited by MusicBrainz to its composer, "which is incorrect on a
+    multi-artist release"). Each track keeps its own performer. PROV
+    ``album_artist_various=<discogs release>``."""
+    from cdda2img import discogs_lookup
+    from cdda2img import release_match as rm
+
+    if not (disc.mb_release_id and disc.discogs_release_id) or rm.is_various(
+        disc.artist
+    ):
+        return
+    pressing = _candidate(candidates, disc.mb_release_id)
+    if (
+        pressing is None
+        and meta is not None
+        and meta.mb_release_id == disc.mb_release_id
+    ):
+        pressing = meta
+    if pressing is None:
+        return
+    details = discogs_lookup.release_details(disc.discogs_release_id)
+    if details is None or not any(rm.is_various(a) for a in details.artists):
+        return
+    if not rm.compare(
+        rm.record_from_meta(pressing), rm.record_from_details(details)
+    ).sufficient:
+        return
+    disc.artist = rm.VARIOUS_ARTISTS
+    provenance["album_artist_various"] = str(disc.discogs_release_id)
 
 
 def _original_fields(disc: RBIDisc) -> tuple[bool, str | None, int | None]:

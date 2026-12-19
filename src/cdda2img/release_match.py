@@ -298,7 +298,34 @@ def _cmp_title(a: ReleaseRecord, b: ReleaseRecord) -> Outcome:
     return _names_contradict(a.title, b.title)
 
 
+#: Credits meaning "several artists": Discogs' "Various", MusicBrainz's "Various
+#: Artists", and their usual spellings, as :func:`_words` leaves them.
+_VARIOUS = frozenset({
+    frozenset({"various"}),
+    frozenset({"various", "artists"}),
+    frozenset({"va"}),
+    frozenset({"v", "a"}),
+    frozenset({"verschiedene", "interpreten"}),
+    frozenset({"artistes", "divers"}),
+    frozenset({"varios", "artistas"}),
+    frozenset({"artisti", "vari"}),
+})
+
+#: The album artist a multi-artist release is recorded under: MusicBrainz's.
+VARIOUS_ARTISTS = "Various Artists"
+
+
+def is_various(name: str | None) -> bool:
+    """*name* credits several artists rather than one."""
+    return any(w in _VARIOUS for w in _alternatives(name))
+
+
 def _cmp_artist(a: ReleaseRecord, b: ReleaseRecord) -> Outcome:
+    """A "Various" credit contradicts no artist (kgr, 2026-12-19): on a soundtrack
+    MusicBrainz may credit the composer (*Fame*: Michael Gore) where Discogs
+    credits "Various", and both describe one release."""
+    if is_various(a.artist) or is_various(b.artist):
+        return "absent"
     return _names_contradict(a.artist, b.artist)
 
 
