@@ -864,8 +864,16 @@ def _record_discogs_pick(provenance: dict[str, str], ctl) -> None:
     provenance["discogs_release"] = str(picked)
     provenance["discogs_release_via"] = "master_versions"
     provenance["discogs_master"] = filters
-    if ctl.discogs_fields:
-        provenance["discogs_overwrote"] = ",".join(ctl.discogs_fields)
+    # PROV matches the final decision (kgr, 2026-12-19): a field the pick wrote
+    # and the user then changed in the menu is the user's, not Discogs'.
+    kept = [f for f, v in ctl.discogs_fields.items() if getattr(ctl.disc, f) == v]
+    edited = [f for f in ctl.discogs_fields if f not in kept]
+    provenance.pop("discogs_overwrote", None)
+    provenance.pop("discogs_overridden_by_user", None)
+    if kept:
+        provenance["discogs_overwrote"] = ",".join(kept)
+    if edited:
+        provenance["discogs_overridden_by_user"] = ",".join(edited)
     provenance.pop("discogs_release_barcode", None)
 
 

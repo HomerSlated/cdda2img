@@ -435,13 +435,49 @@ def test_a_pick_overwrites_only_the_fields_discogs_states() -> None:
 
 
 @pytest.mark.usefixtures("discogs")
+def test_a_field_edited_after_the_pick_is_the_user_s() -> None:
+    """kgr, 2026-12-19: PROV matches the final decision. The pick wrote four
+    fields; the user then typed another catalogue number in the menu, so that one
+    is no longer Discogs'."""
+    from cdda2img.metadata_menu import _record_discogs_pick
+
+    ctl = _ctl(_mb_pressing_disc())
+    for keys in ("", "1", "2", "a"):
+        _step(ctl, keys)
+    ctl.disc.catalog_number = "CDV 2345 (the label on the disc)"
+    prov = {"discogs_overridden_by_user": "label"}  # a stale earlier record goes
+    _record_discogs_pick(prov, ctl)
+    assert prov["discogs_overwrote"] == "label,country,release_date"
+    assert prov["discogs_overridden_by_user"] == "catalog_number"
+
+
+@pytest.mark.usefixtures("discogs")
+def test_every_field_edited_leaves_no_overwrite_claim() -> None:
+    from cdda2img.metadata_menu import _record_discogs_pick
+
+    ctl = _ctl(_mb_pressing_disc())
+    for keys in ("", "1", "2", "a"):
+        _step(ctl, keys)
+    for name in ("label", "catalog_number", "country", "release_date"):
+        setattr(ctl.disc, name, "edited")
+    prov: dict[str, str] = {}
+    _record_discogs_pick(prov, ctl)
+    assert "discogs_overwrote" not in prov
+    assert (
+        prov["discogs_overridden_by_user"]
+        == "label,catalog_number,country,release_date"
+    )
+    assert prov["discogs_release"] == "5222631"  # the pick itself still stands
+
+
+@pytest.mark.usefixtures("discogs")
 def test_quit_puts_the_overwritten_fields_back() -> None:
     ctl = _ctl(_mb_pressing_disc())
     for keys in ("", "1", "2", "a", "q"):
         _step(ctl, keys)
     assert ctl.disc.label == "Virgin Records"
     assert ctl.disc.release_date == "1985-02"
-    assert ctl.discogs_fields == ()
+    assert ctl.discogs_fields == {}
 
 
 def test_a_pick_with_no_details_changes_only_the_ids(discogs, monkeypatch) -> None:
@@ -451,7 +487,7 @@ def test_a_pick_with_no_details_changes_only_the_ids(discogs, monkeypatch) -> No
         _step(ctl, keys)
     assert ctl.disc.discogs_release_id == 5222631
     assert ctl.disc.label == "Virgin Records"
-    assert ctl.discogs_fields == ()
+    assert ctl.discogs_fields == {}
 
 
 # ---- digital media lists the master's File versions (kgr, 2026-11-26) --------------

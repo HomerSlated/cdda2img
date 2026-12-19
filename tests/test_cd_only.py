@@ -280,3 +280,21 @@ def test_picking_a_pre_cd_dated_release_asks_for_its_year(monkeypatch) -> None:
     picked = DiscMeta(mb_release_id="2ef7c278", album="Fame", release_date="1980")
     mm._apply_selected_release(disc, picked)
     assert (disc.original_release_found, disc.original_release_year) == (True, 1983)
+
+
+def test_a_replaced_year_leaves_the_discogs_claims(monkeypatch) -> None:
+    """The year Discogs wrote (1980) was replaced from MusicBrainz's plausible
+    one: discogs_overwrote and release_adopted no longer claim it."""
+    from cdda2img import cdda2img as cli
+
+    monkeypatch.setattr("cdda2img.discogs_lookup.release_year", lambda _r: 1980)
+    disc, prov = _dated("1980")
+    prov.update(
+        discogs_overwrote="label,release_date", release_adopted="release_date:discogs"
+    )
+    pressing = DiscMeta(mb_release_id="c38c1dbf", release_date="1983")
+    cli._plausible_release_date(disc, prov, [pressing], None)
+    assert disc.release_date == "1983"
+    assert prov["discogs_overwrote"] == "label"
+    assert "release_adopted" not in prov
+    assert prov["release_date_source"] == "mb"

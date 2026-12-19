@@ -1420,7 +1420,7 @@ class DiscogsMasterScreen(Screen):
         self.cpage = 0
         self.ypage = 0
         self.hits: list = []  # discogs_lookup.MasterHit, master phase
-        self._entry: tuple[RBIDisc, tuple[int, str] | None, tuple[str, ...]] | None = (
+        self._entry: tuple[RBIDisc, tuple[int, str] | None, dict[str, str]] | None = (
             None
         )
 
@@ -1883,7 +1883,7 @@ class DiscogsReleaseDetailScreen(Screen):
             **fields,
         )
         ctl.discogs_pick = (self.version.release_id, self.parent.filters())
-        ctl.discogs_fields = tuple(fields)
+        ctl.discogs_fields = dict(fields)
         ctl.banner = (
             f"Discogs release set to {self.version.release_id}. "
             "[s] keeps it, [q] discards it."
@@ -1967,8 +1967,10 @@ class MenuController:
         # The id travels with it so a release set afterwards by another route
         # ([u] reset, Fetch -> Discogs) is not credited to the screen.
         self.discogs_pick: tuple[int, str] | None = None
-        # The RBIDisc fields that pick overwrote (PROV `discogs_overwrote`).
-        self.discogs_fields: tuple[str, ...] = ()
+        # The RBIDisc fields that pick overwrote, with the values it wrote: a field
+        # the user changed afterwards is no longer Discogs' (PROV
+        # `discogs_overwrote` / `discogs_overridden_by_user`).
+        self.discogs_fields: dict[str, str] = {}
         self.discogs_barcode_hit = discogs_barcode_hit
         self.discogs_fmt = discogs_fmt
         if pressing_only:

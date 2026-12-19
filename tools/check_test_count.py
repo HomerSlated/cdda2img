@@ -30,7 +30,7 @@ import sys
 import pytest
 
 #: Minimum tests the suite must collect. 1733 collected on 2026-08-29.
-FLOOR = 3053
+FLOOR = 3056
 
 
 class _Counter:

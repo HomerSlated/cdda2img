@@ -6151,6 +6151,19 @@ def _plausible_release_date(
         provenance["release_date_source"] = fixed[0]
     else:
         disc.release_date = None
+    # The year Discogs supplied is no longer the disc's (PROV matches the final
+    # decision): release_date_source / release_date_infeasible say what is.
+    _drop_from_prov_list(provenance, "discogs_overwrote", "release_date")
+    _drop_from_prov_list(provenance, "release_adopted", "release_date:discogs")
+
+
+def _drop_from_prov_list(provenance: dict[str, str], key: str, item: str) -> None:
+    """Remove *item* from the comma-separated PROV *key*; the key goes when empty."""
+    items = [i for i in provenance.get(key, "").split(",") if i and i != item]
+    if items:
+        provenance[key] = ",".join(items)
+    else:
+        provenance.pop(key, None)
 
 
 def _adopt_various_artists(
