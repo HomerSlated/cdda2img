@@ -113,7 +113,7 @@ def _browse_releases_for_recording(
     release browse does not return. Returns ``[]`` on any MB failure: the caller
     then degrades to a recording-level result rather than losing the match entirely.
     """
-    import musicbrainzngs  # type: ignore[import-untyped]
+    from cdda2img import mb_client
 
     releases: list[dict] = []
     total = 0
@@ -121,7 +121,7 @@ def _browse_releases_for_recording(
         try:
             result = query_log.call(
                 "MusicBrainz",
-                musicbrainzngs.browse_releases,
+                mb_client.browse_releases,
                 recording=recording_id,
                 includes=["release-groups", "media"],
                 limit=_BROWSE_PAGE_SIZE,
@@ -156,8 +156,7 @@ def _chain_to_mb(top: list, *, verbose: bool = False) -> list[DiscMeta]:
 
     Returns DiscMeta items per unique release; falls back to artist/title-only on MB error.
     """
-    import musicbrainzngs  # type: ignore[import-untyped]
-
+    from cdda2img import mb_client
     from cdda2img.lookup_result import TrackMeta
     from cdda2img.mb_lookup import _artist_credit_name
 
@@ -168,7 +167,7 @@ def _chain_to_mb(top: list, *, verbose: bool = False) -> list[DiscMeta]:
         try:
             mb_result = query_log.call(
                 "MusicBrainz",
-                musicbrainzngs.get_recording_by_id,
+                mb_client.get_recording_by_id,
                 recording_id,
                 # Recording-level fields only. "releases"/"media" used to ride
                 # along here; they were moved to _browse_releases_for_recording

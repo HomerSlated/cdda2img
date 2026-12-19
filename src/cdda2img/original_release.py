@@ -306,19 +306,18 @@ def _fetch_release_group(rg_id: str):  # type: ignore[no-untyped-def]
 
     Centralised so the network/error handling is isolated from the logic.
     """
-    import musicbrainzngs  # type: ignore[import-untyped]
-
+    from cdda2img import mb_client
     from cdda2img.mb_lookup import _setup_useragent
 
     _setup_useragent()
     try:
         result = query_log.call(
             "MusicBrainz",
-            musicbrainzngs.get_release_group_by_id,
+            mb_client.get_release_group_by_id,
             rg_id,
             includes=["releases"],
         )
-    except (musicbrainzngs.ResponseError, musicbrainzngs.NetworkError) as exc:
+    except (mb_client.ResponseError, mb_client.NetworkError) as exc:
         log.debug("MB release-group lookup %s failed: %s", rg_id, exc)
         return None
     return result.get("release-group") or None

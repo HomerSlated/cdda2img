@@ -1013,7 +1013,7 @@ def test_release_identity_reads_formats_and_the_discogs_link(monkeypatch) -> Non
     }
     monkeypatch.setattr(mb_lookup, "_setup_useragent", lambda: None)
     monkeypatch.setattr(
-        mb_lookup.musicbrainzngs,
+        mb_lookup.mb_client,
         "get_release_by_id",
         lambda *_a, **_k: {"release": release},
     )
@@ -1025,10 +1025,10 @@ def test_release_identity_raises_on_an_outage(monkeypatch) -> None:
     from cdda2img import mb_lookup
 
     def down(*_a, **_k):
-        raise mb_lookup.musicbrainzngs.NetworkError("down")
+        raise mb_lookup.mb_client.NetworkError("down")
 
     monkeypatch.setattr(mb_lookup, "_setup_useragent", lambda: None)
-    monkeypatch.setattr(mb_lookup.musicbrainzngs, "get_release_by_id", down)
+    monkeypatch.setattr(mb_lookup.mb_client, "get_release_by_id", down)
     with pytest.raises(mb_lookup.MBLookupError):
         mb_lookup.release_identity(_TOCA)
 

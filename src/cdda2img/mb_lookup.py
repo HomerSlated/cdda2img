@@ -33,9 +33,7 @@ from collections.abc import Callable
 from dataclasses import replace
 from typing import NamedTuple
 
-import musicbrainzngs  # type: ignore[import-untyped]
-
-from cdda2img import query_log, release_format
+from cdda2img import mb_client, query_log, release_format
 from cdda2img.lookup_result import (
     DiscMeta,
     TrackMeta,
@@ -171,15 +169,10 @@ def _setup_useragent() -> None:
     from cdda2img.config import load_config
 
     cfg = load_config()
-    musicbrainzngs.set_useragent(
-        "cdda2img",
-        importlib.metadata.version("cdda2img"),
-        cfg.contact_email or None,
+    # R15: the rate limit is pinned inside (one request per second).
+    mb_client.configure(
+        "cdda2img", importlib.metadata.version("cdda2img"), cfg.contact_email or None
     )
-    # R15: pin the rate limit explicitly so the project does not silently
-    # inherit a future library default change. MB's documented limit is
-    # 1 request per second per host.
-    musicbrainzngs.set_rate_limit(limit_or_interval=1.0, new_requests=1)
     _useragent_set = True
 
 
@@ -538,7 +531,7 @@ def lookup_disc_id(disc: RBIDisc) -> list[DiscMeta]:
     try:
         result = query_log.call(
             "MusicBrainz",
-            musicbrainzngs.get_releases_by_discid,
+            mb_client.get_releases_by_discid,
             disc_id_str,
             # NB: do NOT add "discids" here. It is a valid include on the
             # /release endpoint, but the /discid endpoint rejects it with HTTP
@@ -571,7 +564,7 @@ def lookup_disc_id(disc: RBIDisc) -> list[DiscMeta]:
                 # from the menu — see PressingScreen.
             ],
         )
-    except musicbrainzngs.ResponseError as exc:
+    except mb_client.ResponseError as exc:
         # A 404 is a legitimate "disc not in MB". Anything else (e.g. a 400 from
         # a bad include, a 5xx) is NOT a real negative — surface it loudly so a
         # request-shape regression can never again masquerade as "no match".
@@ -580,7 +573,7 @@ def lookup_disc_id(disc: RBIDisc) -> list[DiscMeta]:
             log.debug("MusicBrainz disc ID %s not found (404)", disc_id_str)
             return []
         raise MBLookupError(_mb_error_reason(exc), exc) from exc
-    except musicbrainzngs.NetworkError as exc:
+    except mb_client.NetworkError as exc:
         raise MBLookupError(_mb_error_reason(exc), exc) from exc
     releases = (result.get("disc") or {}).get("release-list") or []
     # Not filtered by format (release_format): MusicBrainz attaches a disc ID
@@ -606,7 +599,7 @@ def _fetch_release_raw(release_id: str) -> dict | None:
     try:
         result = query_log.call(
             "MusicBrainz",
-            musicbrainzngs.get_release_by_id,
+            mb_client.get_release_by_id,
             release_id,
             includes=[
                 "artists",
@@ -617,7 +610,7 @@ def _fetch_release_raw(release_id: str) -> dict | None:
                 "artist-credits",
             ],
         )
-    except (musicbrainzngs.ResponseError, musicbrainzngs.NetworkError) as exc:
+    except (mb_client.ResponseError, mb_client.NetworkError) as exc:
         log.debug("MusicBrainz release lookup for %s failed: %s", release_id, exc)
         return None
     return result.get("release") or None
@@ -697,11 +690,11 @@ def discogs_link_and_barcode(release_id: str) -> tuple[int | None, str | None]:
     try:
         result = query_log.call(
             "MusicBrainz",
-            musicbrainzngs.get_release_by_id,
+            mb_client.get_release_by_id,
             release_id,
             includes=["url-rels"],
         )
-    except (musicbrainzngs.ResponseError, musicbrainzngs.NetworkError) as exc:
+    except (mb_client.ResponseError, mb_client.NetworkError) as exc:
         log.debug("MusicBrainz url-rels lookup for %s failed: %s", release_id, exc)
         return None, None
 
@@ -736,16 +729,16 @@ def mb_releases_linking_discogs(discogs_release_id: int) -> list[str] | None:
     try:
         result = query_log.call(
             "MusicBrainz",
-            musicbrainzngs.browse_urls,
+            mb_client.browse_urls,
             resource=url,
             includes=["release-rels"],
         )
-    except musicbrainzngs.ResponseError as exc:
+    except mb_client.ResponseError as exc:
         if getattr(getattr(exc, "cause", None), "code", None) == 404:
             return []
         log.debug("MusicBrainz URL lookup for %s failed: %s", url, exc)
         return None
-    except musicbrainzngs.NetworkError as exc:
+    except mb_client.NetworkError as exc:
         log.debug("MusicBrainz URL lookup for %s failed: %s", url, exc)
         return None
     rels = (result.get("url") or {}).get("release-relation-list") or []
@@ -770,11 +763,11 @@ def discogs_master_of_release_group(release_group_id: str) -> int | None:
     try:
         result = query_log.call(
             "MusicBrainz",
-            musicbrainzngs.get_release_group_by_id,
+            mb_client.get_release_group_by_id,
             release_group_id,
             includes=["url-rels"],
         )
-    except (musicbrainzngs.ResponseError, musicbrainzngs.NetworkError) as exc:
+    except (mb_client.ResponseError, mb_client.NetworkError) as exc:
         log.debug("MusicBrainz group url-rels for %s failed: %s", release_group_id, exc)
         return None
     group = result.get("release-group") or {}
@@ -811,13 +804,13 @@ def release_group_releases(release_group_id: str) -> list[GroupRelease] | None:
         try:
             result = query_log.call(
                 "MusicBrainz",
-                musicbrainzngs.browse_releases,
+                mb_client.browse_releases,
                 release_group=release_group_id,
                 includes=["media", "url-rels"],
                 limit=100,
                 offset=len(out),
             )
-        except (musicbrainzngs.ResponseError, musicbrainzngs.NetworkError) as exc:
+        except (mb_client.ResponseError, mb_client.NetworkError) as exc:
             log.debug("MusicBrainz group browse %s failed: %s", release_group_id, exc)
             return None
         batch = result.get("release-list") or []
@@ -861,11 +854,11 @@ def recording_isrcs(recording_id: str) -> tuple[str, ...] | None:
     try:
         result = query_log.call(
             "MusicBrainz",
-            musicbrainzngs.get_recording_by_id,
+            mb_client.get_recording_by_id,
             recording_id,
             includes=["isrcs"],
         )
-    except (musicbrainzngs.ResponseError, musicbrainzngs.NetworkError) as exc:
+    except (mb_client.ResponseError, mb_client.NetworkError) as exc:
         log.debug("MusicBrainz recording %s failed: %s", recording_id, exc)
         return None
     codes = (result.get("recording") or {}).get("isrc-list") or []
@@ -888,11 +881,11 @@ def release_group_summary(release_group_id: str) -> ReleaseGroupSummary | None:
     try:
         result = query_log.call(
             "MusicBrainz",
-            musicbrainzngs.get_release_group_by_id,
+            mb_client.get_release_group_by_id,
             release_group_id,
             includes=["artists", "url-rels"],
         )
-    except (musicbrainzngs.ResponseError, musicbrainzngs.NetworkError) as exc:
+    except (mb_client.ResponseError, mb_client.NetworkError) as exc:
         log.debug("MusicBrainz release group %s failed: %s", release_group_id, exc)
         return None
     group = result.get("release-group") or {}
@@ -933,11 +926,11 @@ def release_identity(release_id: str) -> ReleaseIdentity:
     try:
         result = query_log.call(
             "MusicBrainz",
-            musicbrainzngs.get_release_by_id,
+            mb_client.get_release_by_id,
             release_id,
             includes=["media", "url-rels"],
         )
-    except (musicbrainzngs.ResponseError, musicbrainzngs.NetworkError) as exc:
+    except (mb_client.ResponseError, mb_client.NetworkError) as exc:
         raise MBLookupError(_mb_error_reason(exc), exc) from exc
     release = result.get("release") or {}
     formats = tuple((m.get("format") or "") for m in release.get("medium-list") or [])
@@ -986,9 +979,9 @@ def search_releases(query: str, limit: int = 25) -> list[DiscMeta]:
     log.debug("MusicBrainz text search: %r", query)
     try:
         result = query_log.call(
-            "MusicBrainz", musicbrainzngs.search_releases, query, limit=limit
+            "MusicBrainz", mb_client.search_releases, query, limit=limit
         )
-    except (musicbrainzngs.ResponseError, musicbrainzngs.NetworkError) as exc:
+    except (mb_client.ResponseError, mb_client.NetworkError) as exc:
         log.debug("MusicBrainz text search failed: %s", exc)
         return []
     return release_format.keep(
@@ -1002,9 +995,9 @@ def search_releases_by_barcode(barcode: str, limit: int = 25) -> list[DiscMeta]:
     log.debug("MusicBrainz barcode search: %r", barcode)
     try:
         result = query_log.call(
-            "MusicBrainz", musicbrainzngs.search_releases, barcode=barcode, limit=limit
+            "MusicBrainz", mb_client.search_releases, barcode=barcode, limit=limit
         )
-    except (musicbrainzngs.ResponseError, musicbrainzngs.NetworkError) as exc:
+    except (mb_client.ResponseError, mb_client.NetworkError) as exc:
         log.debug("MusicBrainz barcode search failed: %s", exc)
         return []
     return release_format.keep(
@@ -1171,13 +1164,13 @@ def lookup_release_group(rg_id: str) -> list[DiscMeta]:
         try:
             result = query_log.call(
                 "MusicBrainz",
-                musicbrainzngs.browse_releases,
+                mb_client.browse_releases,
                 release_group=rg_id,
                 includes=["media", "artist-credits", "release-groups"],
                 limit=100,
                 offset=len(raw),
             )
-        except (musicbrainzngs.ResponseError, musicbrainzngs.NetworkError) as exc:
+        except (mb_client.ResponseError, mb_client.NetworkError) as exc:
             log.debug("MusicBrainz release group browse failed: %s", exc)
             return []
         batch = result.get("release-list") or []
@@ -1221,7 +1214,7 @@ def _browse_releases_for_recording(recording_id: str) -> list[dict]:
         try:
             result = query_log.call(
                 "MusicBrainz",
-                musicbrainzngs.browse_releases,
+                mb_client.browse_releases,
                 recording=recording_id,
                 # "media": each release's formats, so non-CD releases can be
                 # dropped (release_format); acoustid_lookup's twin asks the same.
@@ -1230,9 +1223,9 @@ def _browse_releases_for_recording(recording_id: str) -> list[dict]:
                 offset=len(releases),
             )
         except (
-            musicbrainzngs.ResponseError,
-            musicbrainzngs.NetworkError,
-            musicbrainzngs.InvalidIncludeError,
+            mb_client.ResponseError,
+            mb_client.NetworkError,
+            mb_client.InvalidIncludeError,
         ) as exc:
             log.debug("MB release browse for %s failed: %s", recording_id, exc)
             return releases
@@ -1301,14 +1294,14 @@ def lookup_isrc(isrc: str) -> list[DiscMeta]:
     try:
         result = query_log.call(
             "MusicBrainz",
-            musicbrainzngs.get_recordings_by_isrc,
+            mb_client.get_recordings_by_isrc,
             isrc,
             includes=["artists", "releases"],
         )
     except (
-        musicbrainzngs.ResponseError,
-        musicbrainzngs.NetworkError,
-        musicbrainzngs.InvalidIncludeError,
+        mb_client.ResponseError,
+        mb_client.NetworkError,
+        mb_client.InvalidIncludeError,
     ) as exc:
         log.debug("MusicBrainz ISRC lookup for %s failed: %s", isrc, exc)
         return []
@@ -1876,7 +1869,7 @@ def fetch_annotation(release_id: str) -> str | None:
     try:
         result = query_log.call(
             "MusicBrainz",
-            musicbrainzngs.get_release_by_id,
+            mb_client.get_release_by_id,
             release_id,
             includes=["annotation"],
         )

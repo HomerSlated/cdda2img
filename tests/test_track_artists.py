@@ -114,13 +114,13 @@ def test_both_release_fetches_ask_for_track_credits() -> None:
     ``inc=artist-credits``, and both endpoints accept it (checked live,
     2026-12-19, /discid and /release on *Fame*)."""
     with patch(
-        "musicbrainzngs.get_releases_by_discid", return_value={"disc": {}}
+        "cdda2img.mb_client.get_releases_by_discid", return_value={"disc": {}}
     ) as gd:
         lookup_disc_id(_disc())
     assert "artist-credits" in gd.call_args.kwargs["includes"]
 
     with patch(
-        "musicbrainzngs.get_release_by_id", return_value={"release": _release([])}
+        "cdda2img.mb_client.get_release_by_id", return_value={"release": _release([])}
     ) as gr:
         lookup_release("c38c1dbf-0edb-4a77-a39a-a6c6eac4e459")
     assert "artist-credits" in gr.call_args.kwargs["includes"]

@@ -102,7 +102,9 @@ def test_text_search_keeps_cds_only() -> None:
         _release("e11d28a4", '12" Vinyl', "1980"),
         _release("c38c1dbf", "CD", "1983"),
     ]
-    with patch("musicbrainzngs.search_releases", return_value={"release-list": rows}):
+    with patch(
+        "cdda2img.mb_client.search_releases", return_value={"release-list": rows}
+    ):
         assert [m.mb_release_id for m in search_releases("q")] == ["c38c1dbf"]
         with rf.digital_scope():
             assert [m.mb_release_id for m in search_releases("q")] == ["c38c1dbf"]
@@ -112,7 +114,7 @@ def test_the_isrc_browse_asks_for_formats() -> None:
     from cdda2img.mb_lookup import _browse_releases_for_recording
 
     with patch(
-        "musicbrainzngs.browse_releases",
+        "cdda2img.mb_client.browse_releases",
         return_value={"release-list": [], "release-count": 0},
     ) as browse:
         _browse_releases_for_recording("rec")
@@ -261,7 +263,7 @@ def test_the_picker_lists_cd_releases_a_pre_cd_date_last() -> None:
         _release("c38c1dbf", "CD", "1983"),
     ]
     with patch(
-        "musicbrainzngs.browse_releases",
+        "cdda2img.mb_client.browse_releases",
         return_value={"release-list": rows, "release-count": 4},
     ) as browse:
         got = [m.mb_release_id for m in lookup_release_group("06b6db80")]

@@ -840,8 +840,8 @@ def test_acoustid_fingerprint_chains_to_mb():
     with (
         patch.dict("os.environ", {"ACOUSTID_API_KEY": "fake"}),
         patch("acoustid.match", return_value=iter(match_data)),
-        patch("musicbrainzngs.get_recording_by_id", return_value=mb_resp),
-        patch("musicbrainzngs.browse_releases", return_value=browse),
+        patch("cdda2img.mb_client.get_recording_by_id", return_value=mb_resp),
+        patch("cdda2img.mb_client.browse_releases", return_value=browse),
     ):
         results = acoustid_lookup.fingerprint_and_lookup(Path("/fake/track.wav"))
 
@@ -876,8 +876,8 @@ def test_acoustid_chain_drops_malformed_isrc():
     with (
         patch.dict("os.environ", {"ACOUSTID_API_KEY": "fake"}),
         patch("acoustid.match", return_value=iter(match_data)),
-        patch("musicbrainzngs.get_recording_by_id", return_value=mb_resp),
-        patch("musicbrainzngs.browse_releases", return_value=browse),
+        patch("cdda2img.mb_client.get_recording_by_id", return_value=mb_resp),
+        patch("cdda2img.mb_client.browse_releases", return_value=browse),
     ):
         results = acoustid_lookup.fingerprint_and_lookup(Path("/fake/track.wav"))
 
@@ -913,8 +913,8 @@ def test_acoustid_chain_uses_only_valid_recording_includes():
     with (
         patch.dict("os.environ", {"ACOUSTID_API_KEY": "fake"}),
         patch("acoustid.match", return_value=iter(match_data)),
-        patch("musicbrainzngs.get_recording_by_id", return_value=mb_resp) as gr,
-        patch("musicbrainzngs.browse_releases", return_value=browse),
+        patch("cdda2img.mb_client.get_recording_by_id", return_value=mb_resp) as gr,
+        patch("cdda2img.mb_client.browse_releases", return_value=browse),
     ):
         results = acoustid_lookup.fingerprint_and_lookup(Path("/fake/track.wav"))
 
@@ -948,8 +948,8 @@ def test_acoustid_chain_uses_only_valid_browse_includes():
     with (
         patch.dict("os.environ", {"ACOUSTID_API_KEY": "fake"}),
         patch("acoustid.match", return_value=iter(match_data)),
-        patch("musicbrainzngs.get_recording_by_id", return_value=mb_resp),
-        patch("musicbrainzngs.browse_releases", return_value=browse) as br,
+        patch("cdda2img.mb_client.get_recording_by_id", return_value=mb_resp),
+        patch("cdda2img.mb_client.browse_releases", return_value=browse) as br,
     ):
         results = acoustid_lookup.fingerprint_and_lookup(Path("/fake/track.wav"))
 
@@ -995,8 +995,8 @@ def test_acoustid_chain_populates_trk_from_media_include():
     with (
         patch.dict("os.environ", {"ACOUSTID_API_KEY": "fake"}),
         patch("acoustid.match", return_value=iter(match_data)),
-        patch("musicbrainzngs.get_recording_by_id", return_value=mb_resp),
-        patch("musicbrainzngs.browse_releases", return_value=browse) as br,
+        patch("cdda2img.mb_client.get_recording_by_id", return_value=mb_resp),
+        patch("cdda2img.mb_client.browse_releases", return_value=browse) as br,
     ):
         results = acoustid_lookup.fingerprint_and_lookup(Path("/fake/track.wav"))
 
@@ -1018,7 +1018,7 @@ def test_acoustid_fingerprint_falls_back_on_mb_failure():
         patch.dict("os.environ", {"ACOUSTID_API_KEY": "fake"}),
         patch("acoustid.match", return_value=iter(match_data)),
         patch(
-            "musicbrainzngs.get_recording_by_id",
+            "cdda2img.mb_client.get_recording_by_id",
             side_effect=musicbrainzngs.NetworkError("timeout"),
         ),
     ):
@@ -1074,9 +1074,9 @@ def test_acoustid_fingerprint_deduplicates_releases():
     with (
         patch.dict("os.environ", {"ACOUSTID_API_KEY": "fake"}),
         patch("acoustid.match", return_value=iter(match_data)),
-        patch("musicbrainzngs.get_recording_by_id", side_effect=mb_side_effect),
+        patch("cdda2img.mb_client.get_recording_by_id", side_effect=mb_side_effect),
         patch(
-            "musicbrainzngs.browse_releases",
+            "cdda2img.mb_client.browse_releases",
             return_value=_mb_browse_response(shared_release),
         ),
     ):
@@ -1110,7 +1110,7 @@ def test_browse_releases_pages_past_the_first_hundred():
         calls.append(kwargs["offset"])
         return page1 if kwargs["offset"] == 0 else page2
 
-    with patch("musicbrainzngs.browse_releases", side_effect=browse):
+    with patch("cdda2img.mb_client.browse_releases", side_effect=browse):
         out = _browse_releases_for_recording("rec-1")
 
     assert len(out) == 150
@@ -1127,7 +1127,7 @@ def test_browse_releases_stops_on_an_empty_page():
     responses = [page1, empty]
 
     with patch(
-        "musicbrainzngs.browse_releases", side_effect=lambda **_k: responses.pop(0)
+        "cdda2img.mb_client.browse_releases", side_effect=lambda **_k: responses.pop(0)
     ) as br:
         out = _browse_releases_for_recording("rec-1")
 
@@ -1151,7 +1151,7 @@ def test_browse_releases_page_cap_warns_rather_than_truncating_silently():
     )
 
     with (
-        patch("musicbrainzngs.browse_releases", return_value=full_page) as br,
+        patch("cdda2img.mb_client.browse_releases", return_value=full_page) as br,
         patch.object(logging.getLogger("cdda2img.acoustid_lookup"), "warning") as warn,
     ):
         out = _browse_releases_for_recording("rec-1")
@@ -1178,9 +1178,9 @@ def test_browse_releases_failure_degrades_to_recording_level():
     with (
         patch.dict("os.environ", {"ACOUSTID_API_KEY": "fake"}),
         patch("acoustid.match", return_value=iter(match_data)),
-        patch("musicbrainzngs.get_recording_by_id", return_value=mb_resp),
+        patch("cdda2img.mb_client.get_recording_by_id", return_value=mb_resp),
         patch(
-            "musicbrainzngs.browse_releases",
+            "cdda2img.mb_client.browse_releases",
             side_effect=musicbrainzngs.NetworkError("timeout"),
         ),
     ):

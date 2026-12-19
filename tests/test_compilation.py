@@ -326,7 +326,7 @@ def test_recording_isrcs_parses_and_validates(monkeypatch) -> None:
 
     monkeypatch.setattr(mb_lookup, "_setup_useragent", lambda: None)
     monkeypatch.setattr(
-        mb_lookup.musicbrainzngs,
+        mb_lookup.mb_client,
         "get_recording_by_id",
         lambda rid, includes: {
             "recording": {"isrc-list": ["USAAA0000001", "not-an-isrc"]}

@@ -174,8 +174,8 @@ def test_gate_is_reachable_through_the_real_acoustid_chain() -> None:
     with (
         patch.dict("os.environ", {"ACOUSTID_API_KEY": "fake"}),
         patch("acoustid.match", return_value=iter([(0.9, "rec-1", "T", "A")])),
-        patch("musicbrainzngs.get_recording_by_id", return_value=recording),
-        patch("musicbrainzngs.browse_releases", return_value=browse),
+        patch("cdda2img.mb_client.get_recording_by_id", return_value=recording),
+        patch("cdda2img.mb_client.browse_releases", return_value=browse),
     ):
         hits = acoustid_lookup.fingerprint_and_lookup(Path("/fake/t.wav"))
 

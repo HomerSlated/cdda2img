@@ -350,7 +350,9 @@ _MOCK_MB_RESPONSE = {
 
 def test_lookup_disc_id_single_match():
     disc = _make_disc(tracks=[(1, 0, 18000)])
-    with patch("musicbrainzngs.get_releases_by_discid", return_value=_MOCK_MB_RESPONSE):
+    with patch(
+        "cdda2img.mb_client.get_releases_by_discid", return_value=_MOCK_MB_RESPONSE
+    ):
         results = lookup_disc_id(disc)
     assert len(results) == 1
     r = results[0]
@@ -383,7 +385,7 @@ def test_lookup_disc_id_network_error_raises_and_is_not_cached():
 
     disc = _make_disc(tracks=[(1, 0, 18000)])
     with patch(
-        "musicbrainzngs.get_releases_by_discid",
+        "cdda2img.mb_client.get_releases_by_discid",
         side_effect=musicbrainzngs.NetworkError("timeout"),
     ) as mock_mb:
         with pytest.raises(MBLookupError) as info:
@@ -402,7 +404,7 @@ def test_lookup_disc_id_404_is_an_empty_answer_asked_each_time():
 
     disc = _make_disc(tracks=[(1, 0, 18000)])
     err = musicbrainzngs.ResponseError(cause=_http_error(404))
-    with patch("musicbrainzngs.get_releases_by_discid", side_effect=err) as mock_mb:
+    with patch("cdda2img.mb_client.get_releases_by_discid", side_effect=err) as mock_mb:
         assert lookup_disc_id(disc) == []
         assert lookup_disc_id(disc) == []
     assert mock_mb.call_count == 2
@@ -426,7 +428,7 @@ def test_lookup_disc_id_other_failures_raise_with_the_http_code(make_exc, reason
     disc = _make_disc(tracks=[(1, 0, 18000)])
     with (
         patch(
-            "musicbrainzngs.get_releases_by_discid",
+            "cdda2img.mb_client.get_releases_by_discid",
             side_effect=make_exc(musicbrainzngs),
         ),
         pytest.raises(MBLookupError) as info,
@@ -470,7 +472,7 @@ def test_prepopulate_a_genuine_miss_still_tries_the_isrc_fallback():
 def test_lookup_disc_id_empty_disc():
     """A disc with no tracks returns [] without making any network call."""
     disc = _make_disc(tracks=[])
-    with patch("musicbrainzngs.get_releases_by_discid") as mock_mb:
+    with patch("cdda2img.mb_client.get_releases_by_discid") as mock_mb:
         results = lookup_disc_id(disc)
     mock_mb.assert_not_called()
     assert results == []
@@ -632,7 +634,9 @@ def test_lookup_disc_id_populates_disc_position():
             ],
         }
     }
-    with patch("musicbrainzngs.get_releases_by_discid", return_value=boxset_response):
+    with patch(
+        "cdda2img.mb_client.get_releases_by_discid", return_value=boxset_response
+    ):
         results = lookup_disc_id(disc)
     assert len(results) == 1
     r = results[0]
@@ -1513,7 +1517,7 @@ def test_lookup_disc_id_omits_discids_include():
         captured["includes"] = includes
         return {"disc": {"release-list": []}}
 
-    with patch("musicbrainzngs.get_releases_by_discid", side_effect=_fake):
+    with patch("cdda2img.mb_client.get_releases_by_discid", side_effect=_fake):
         lookup_disc_id(disc)
     assert "discids" not in captured["includes"]
 
@@ -1541,7 +1545,7 @@ def test_lookup_disc_id_400_is_loud_not_a_clean_negative(caplog):
     err = musicbrainzngs.ResponseError(cause=_Cause())
 
     with (
-        patch("musicbrainzngs.get_releases_by_discid", side_effect=err),
+        patch("cdda2img.mb_client.get_releases_by_discid", side_effect=err),
         caplog.at_level(logging.WARNING, logger="cdda2img.mb_lookup"),
     ):
         with pytest.raises(MBLookupError) as info:
@@ -1997,7 +2001,7 @@ def test_lookup_disc_id_asks_every_time(monkeypatch: pytest.MonkeyPatch) -> None
     monkeypatch.setattr(
         mb_lookup, "_parse_release", lambda _r, _disc_id=None: DiscMeta(album="A")
     )
-    monkeypatch.setattr(mb_lookup.musicbrainzngs, "get_releases_by_discid", _fake)
+    monkeypatch.setattr(mb_lookup.mb_client, "get_releases_by_discid", _fake)
 
     disc = RBIDisc(album="x", artist="y")
     r1 = mb_lookup.lookup_disc_id(disc)
@@ -2020,7 +2024,7 @@ def test_a_404_is_asked_again_too(monkeypatch: pytest.MonkeyPatch) -> None:
 
     monkeypatch.setattr(mb_lookup, "disc_id_from_rbi", lambda _d: "DISCID-404")
     monkeypatch.setattr(mb_lookup, "_setup_useragent", lambda: None)
-    monkeypatch.setattr(mb_lookup.musicbrainzngs, "get_releases_by_discid", _raise_404)
+    monkeypatch.setattr(mb_lookup.mb_client, "get_releases_by_discid", _raise_404)
 
     disc = RBIDisc(album="x", artist="y")
     assert mb_lookup.lookup_disc_id(disc) == []
@@ -2044,7 +2048,7 @@ def test_lookup_disc_id_does_not_cache_network_error(
 
     monkeypatch.setattr(mb_lookup, "disc_id_from_rbi", lambda _d: "DISCID-NET")
     monkeypatch.setattr(mb_lookup, "_setup_useragent", lambda: None)
-    monkeypatch.setattr(mb_lookup.musicbrainzngs, "get_releases_by_discid", _raise_net)
+    monkeypatch.setattr(mb_lookup.mb_client, "get_releases_by_discid", _raise_net)
 
     disc = RBIDisc(album="x", artist="y")
     # It raises rather than returning [] (2026-09-13), and must still not be cached.
@@ -2423,7 +2427,7 @@ def test_discogs_link_and_barcode_extracts_id_and_barcode():
             {"type": "discogs", "target": "https://www.discogs.com/release/1198146"},
         ],
     )
-    with patch("musicbrainzngs.get_release_by_id", return_value=resp):
+    with patch("cdda2img.mb_client.get_release_by_id", return_value=resp):
         discogs_id, barcode = discogs_link_and_barcode("some-mbid")
     assert discogs_id == 1198146
     assert barcode == "0042284229821"
@@ -2435,7 +2439,7 @@ def test_discogs_link_and_barcode_release_url_with_slug():
         "042284229821",
         [{"type": "discogs", "target": "https://www.discogs.com/release/1198146-U2"}],
     )
-    with patch("musicbrainzngs.get_release_by_id", return_value=resp):
+    with patch("cdda2img.mb_client.get_release_by_id", return_value=resp):
         discogs_id, _ = discogs_link_and_barcode("some-mbid")
     assert discogs_id == 1198146
 
@@ -2446,7 +2450,7 @@ def test_discogs_link_and_barcode_no_discogs_release_link():
         "042284229821",
         [{"type": "discogs", "target": "https://www.discogs.com/master/12345"}],
     )
-    with patch("musicbrainzngs.get_release_by_id", return_value=resp):
+    with patch("cdda2img.mb_client.get_release_by_id", return_value=resp):
         discogs_id, barcode = discogs_link_and_barcode("some-mbid")
     assert discogs_id is None
     assert barcode == "0042284229821"
@@ -2457,7 +2461,7 @@ def test_discogs_link_and_barcode_no_barcode():
         None,
         [{"type": "discogs", "target": "https://www.discogs.com/release/1198146"}],
     )
-    with patch("musicbrainzngs.get_release_by_id", return_value=resp):
+    with patch("cdda2img.mb_client.get_release_by_id", return_value=resp):
         discogs_id, barcode = discogs_link_and_barcode("some-mbid")
     assert discogs_id == 1198146
     assert barcode is None
@@ -2467,7 +2471,7 @@ def test_discogs_link_and_barcode_network_error_returns_none_none():
     import musicbrainzngs
 
     err = musicbrainzngs.NetworkError("timeout")
-    with patch("musicbrainzngs.get_release_by_id", side_effect=err):
+    with patch("cdda2img.mb_client.get_release_by_id", side_effect=err):
         assert discogs_link_and_barcode("some-mbid") == (None, None)
 
 
@@ -2511,7 +2515,7 @@ def test_fetch_annotation_never_raises_on_a_network_failure():
     from cdda2img.mb_lookup import fetch_annotation
 
     with patch(
-        "musicbrainzngs.get_release_by_id",
+        "cdda2img.mb_client.get_release_by_id",
         side_effect=musicbrainzngs.NetworkError("boom"),
     ):
         assert fetch_annotation("rel-1") is None
@@ -2543,7 +2547,7 @@ def test_disc_id_includes_exclude_annotation():
         ],
     )
     with patch(
-        "musicbrainzngs.get_releases_by_discid", return_value={"disc": {}}
+        "cdda2img.mb_client.get_releases_by_discid", return_value={"disc": {}}
     ) as gd:
         lookup_disc_id(disc)
 
@@ -2570,7 +2574,7 @@ def test_isrc_includes_exclude_release_groups():
     from cdda2img.mb_lookup import lookup_isrc
 
     with patch(
-        "musicbrainzngs.get_recordings_by_isrc", return_value={"isrc": {}}
+        "cdda2img.mb_client.get_recordings_by_isrc", return_value={"isrc": {}}
     ) as gr:
         lookup_isrc("GBUM71029604")
 
@@ -2596,7 +2600,7 @@ def test_lookup_isrc_survives_an_invalid_include():
     from cdda2img.mb_lookup import lookup_isrc
 
     with patch(
-        "musicbrainzngs.get_recordings_by_isrc",
+        "cdda2img.mb_client.get_recordings_by_isrc",
         side_effect=musicbrainzngs.InvalidIncludeError("Bad includes: nope"),
     ):
         assert lookup_isrc("GBUM71029604") == []
@@ -2637,8 +2641,8 @@ def test_lookup_isrc_pages_past_the_embedded_25_release_cap():
         }
 
     with (
-        patch("musicbrainzngs.get_recordings_by_isrc", return_value=isrc_resp),
-        patch("musicbrainzngs.browse_releases", side_effect=fake_browse) as br,
+        patch("cdda2img.mb_client.get_recordings_by_isrc", return_value=isrc_resp),
+        patch("cdda2img.mb_client.browse_releases", side_effect=fake_browse) as br,
     ):
         results = lookup_isrc("GBUM71029604")
 
@@ -2665,9 +2669,9 @@ def test_lookup_isrc_browse_failure_degrades_to_empty_not_raise():
         }
     }
     with (
-        patch("musicbrainzngs.get_recordings_by_isrc", return_value=isrc_resp),
+        patch("cdda2img.mb_client.get_recordings_by_isrc", return_value=isrc_resp),
         patch(
-            "musicbrainzngs.browse_releases",
+            "cdda2img.mb_client.browse_releases",
             side_effect=musicbrainzngs.NetworkError("boom"),
         ),
     ):
@@ -2698,8 +2702,8 @@ def test_lookup_isrc_page_cap_warns_when_it_binds(caplog):
         }
 
     with (
-        patch("musicbrainzngs.get_recordings_by_isrc", return_value=isrc_resp),
-        patch("musicbrainzngs.browse_releases", side_effect=fake_browse),
+        patch("cdda2img.mb_client.get_recordings_by_isrc", return_value=isrc_resp),
+        patch("cdda2img.mb_client.browse_releases", side_effect=fake_browse),
         caplog.at_level(logging.WARNING, logger="cdda2img.mb_lookup"),
     ):
         lookup_isrc("GBUM71029604")
@@ -2725,7 +2729,7 @@ def test_discogs_master_of_release_group_reads_the_master_link():
         {"type": "discogs", "target": "https://www.discogs.com/master/98041"},
         {"type": "wikidata", "target": "https://www.wikidata.org/wiki/Q682910"},
     ])
-    with patch("musicbrainzngs.get_release_group_by_id", return_value=resp) as call:
+    with patch("cdda2img.mb_client.get_release_group_by_id", return_value=resp) as call:
         assert discogs_master_of_release_group("86b4651b") == 98041
     assert call.call_args.kwargs["includes"] == ["url-rels"]
 
@@ -2736,7 +2740,7 @@ def test_discogs_master_of_release_group_ignores_a_release_link():
     resp = _group_response([
         {"type": "discogs", "target": "https://www.discogs.com/release/5222631"}
     ])
-    with patch("musicbrainzngs.get_release_group_by_id", return_value=resp):
+    with patch("cdda2img.mb_client.get_release_group_by_id", return_value=resp):
         assert discogs_master_of_release_group("rg") is None
 
 
@@ -2746,7 +2750,7 @@ def test_discogs_master_of_release_group_is_none_on_a_failed_lookup():
     from cdda2img.mb_lookup import discogs_master_of_release_group
 
     with patch(
-        "musicbrainzngs.get_release_group_by_id",
+        "cdda2img.mb_client.get_release_group_by_id",
         side_effect=musicbrainzngs.NetworkError("down"),
     ):
         assert discogs_master_of_release_group("rg") is None
@@ -2771,7 +2775,7 @@ def test_the_reverse_link_names_the_linking_releases():
             ]
         }
     }
-    with patch("musicbrainzngs.browse_urls", return_value=resp) as call:
+    with patch("cdda2img.mb_client.browse_urls", return_value=resp) as call:
         got = mb_releases_linking_discogs(2750309)
     assert got == ["584fc120-881f-4711-b3fe-e1cb097e40a4"]
     assert (
@@ -2790,10 +2794,10 @@ def test_the_reverse_link_404_is_an_answer_and_a_failure_is_not():
     not_found = musicbrainzngs.ResponseError(
         cause=urllib.error.HTTPError("u", 404, "Not Found", {}, None)  # type: ignore[arg-type]
     )
-    with patch("musicbrainzngs.browse_urls", side_effect=not_found):
+    with patch("cdda2img.mb_client.browse_urls", side_effect=not_found):
         assert mb_releases_linking_discogs(5222631) == []
     with patch(
-        "musicbrainzngs.browse_urls", side_effect=musicbrainzngs.NetworkError("x")
+        "cdda2img.mb_client.browse_urls", side_effect=musicbrainzngs.NetworkError("x")
     ):
         assert mb_releases_linking_discogs(5222631) is None
 
